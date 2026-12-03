@@ -1,0 +1,63 @@
+{
+  "name": "coauthored",
+  "version": "1.0.0",
+  "description": "Your 2026 agentic coding year, recovered and read out as an offline, privacy-first flight recorder report.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "bin": {
+    "coauthored": "./dist/cli/cli/index.js"
+  },
+  "files": [
+    "dist/cli",
+    "dist/web",
+    "README.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "keywords": [
+    "ai-coding",
+    "wrapped",
+    "claude-code",
+    "codex",
+    "opencode",
+    "gemini-cli",
+    "cursor",
+    "privacy-first",
+    "local-first",
+    "cli"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.cli.json --noEmit && tsc -p tsconfig.web.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "build:web": "vite build --config vite.config.ts",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "build": "npm run build:cli && npm run build:web",
+    "test": "npm run build:test && node --test dist/test/test/**/*.test.js",
+    "test:all": "npm run build && npm run test",
+    "dev:web": "vite --config vite.config.ts",
+    "dev:demo": "vite --config vite.demo.config.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/redaction-35": "^5.3.0",
+    "@fontsource/redaction-50": "^5.3.0",
+    "@fontsource/redaction-70": "^5.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  }
+}

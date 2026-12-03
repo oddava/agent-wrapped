@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "noEmit": true
+  },
+  "include": [
+    "src/report/**/*.ts",
+    "src/analytics/demo-fixtures.ts",
+    "src/analytics/report-builder.ts",
+    "src/analytics/pricing.ts",
+    "src/analytics/models.ts",
+    "src/analytics/anchors.ts",
+    "src/analytics/time.ts",
+    "src/analytics/insights.ts",
+    "src/analytics/archetypes.ts",
+    "src/analytics/helicorder.ts",
+    "src/analytics/fdr.ts",
+    "src/analytics/probable-cause.ts",
+    "src/ingest/types.ts",
+    "src/web/**/*.ts",
+    "src/web/**/*.tsx"
+  ]
+}
