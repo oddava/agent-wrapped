@@ -58,7 +58,7 @@ const TEMPLATE = (year, receipt) => `
       <button type="button" class="act" id="words" hidden aria-expanded="false" aria-controls="wordstats">Word stats</button>
       <button type="button" class="act" id="replay" hidden>Replay</button>
     </div>
-    <div class="wordstats" id="wordstats" role="group" aria-label="Word stats on your card" hidden></div>
+    <div class="wordstats" id="wordstats" role="group" aria-label="Word stats on your card" data-no-tap hidden></div>
     <section class="drawer" id="drawer" aria-label="Your phrases" hidden></section>
     <div class="tapfx" id="tapfx" aria-hidden="true"></div>
     <div class="paused-badge" id="paused-badge" aria-hidden="true" hidden>Paused</div>
