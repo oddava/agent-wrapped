@@ -1,0 +1,17 @@
+K2-GREP
+Date: 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable)
+Operator pick: v1.png
+All retained source PNGs are unmodified. Colour values were sampled from the source. Unresolved constraints are listed below.
+
+v1.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F3EFE8, #F4EFE8, #F4F0E9, #F3EFE7, #F3EEE7.
+Retries submitted: 1. Retained attempt: 2.
+Source fills vary slightly from the specified RGB values; no visible gradient at plate scale. Small single open lenses and short limbs; the widest body stretches the capsule proportion.
+
+v2.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F4F0E8, #F4EFE8, #F3EFE8, #F4F0E9, #F3F0E8.
+Retries submitted: 1. Retained attempt: 2.
+Source fills vary slightly from the specified RGB values; no visible gradient at plate scale. Two lenses and stalks are substantially oversize.
+
+v3.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F4F0E9, #F3F0E9, #F3EFE8, #F3EFE9, #F3F0E8.
+Retries submitted: 1. Retained attempt: 2.
+Source fills vary slightly from the specified RGB values; no visible gradient at plate scale. The fourth body is squat and the first lens stalk is long.

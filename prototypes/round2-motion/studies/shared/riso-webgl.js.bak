@@ -1,0 +1,153 @@
+// Real-time riso compositor for the OVERPRINT route.
+// Each ink is a Canvas2D plate (drawn at half resolution every frame):
+//   R channel = solid coverage, G channel = halftone tone (0..1).
+// A fragment shader thresholds the upsampled plate (ink-spread edges), screens the tone
+// as AM dots at a per-ink angle, applies per-ink misregistration, drum-coverage texture
+// and grain, and multiplies the inks over paper like a real overprint.
+// Textures from production/round2/art/textures (authored by the art director).
+
+const VS = `attribute vec2 p; varying vec2 uv; void main(){ uv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
+const FS = `precision highp float;
+varying vec2 uv;
+uniform sampler2D P0, P1, P2, P3, COV;
+uniform vec2 res; uniform vec2 off0, off1, off2, off3; uniform vec3 ink0, ink1, ink2, ink3; uniform vec4 angs; uniform float cell;
+uniform vec3 paperCol; uniform float boil; uniform vec4 onv;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float ht(float tone, vec2 f, float a){
+  float c = cos(a), s = sin(a);
+  vec2 q = vec2(c*f.x + s*f.y, -s*f.x + c*f.y) / cell;
+  vec2 g = fract(q) - 0.5;
+  float d = length(g) / 0.7071;
+  float r = sqrt(clamp(tone, 0., 1.));
+  return clamp((r - d) * cell * 0.5 + 0.5, 0., 1.) * step(0.02, tone);
+}
+float plate(vec4 v, vec2 frag, float a, float seed){
+  float solid = smoothstep(0.38, 0.62, v.r + (hash(floor(frag/2.)+seed)-0.5)*0.12);
+  float h = ht(v.g, frag, a);
+  float c = max(solid, h);
+  float dc = texture2D(COV, frag / 1400. + vec2(seed*0.13, seed*0.29)).r;
+  float speck = step(0.955, hash(floor(frag/1.6) + seed*7.0 + boil));
+  return c * (0.80 + 0.20*dc) * (1.0 - 0.85*speck);
+}
+void main(){
+  vec3 col = paperCol;
+  float g = hash(floor(gl_FragCoord.xy) + boil*3.1);
+  col *= 0.97 + 0.03*g;
+  vec2 f0 = gl_FragCoord.xy + off0; float c0 = plate(texture2D(P0, f0 / res), f0, angs.x, 1.0 + boil) * onv.x;
+  vec2 f1 = gl_FragCoord.xy + off1; float c1 = plate(texture2D(P1, f1 / res), f1, angs.y, 2.0 + boil) * onv.y;
+  vec2 f2 = gl_FragCoord.xy + off2; float c2 = plate(texture2D(P2, f2 / res), f2, angs.z, 3.0 + boil) * onv.z;
+  vec2 f3 = gl_FragCoord.xy + off3; float c3 = plate(texture2D(P3, f3 / res), f3, angs.w, 4.0 + boil) * onv.w;
+  col *= mix(vec3(1.), ink0, c0);
+  col *= mix(vec3(1.), ink1, c1);
+  col *= mix(vec3(1.), ink2, c2);
+  col *= mix(vec3(1.), ink3, c3);
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+export const INKS = {
+  yellow: [255, 232, 0], pink: [255, 72, 176], blue: [0, 120, 191], black: [34, 30, 32],
+};
+
+export function createRiso(parent, W, H, { order = ['yellow', 'pink', 'blue', 'black'], scale = 0.5, cell = 9 } = {}) {
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  Object.assign(cv.style, { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px' });
+  parent.appendChild(cv);
+  const gl = cv.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+
+  const pw = Math.round(W * scale), ph = Math.round(H * scale);
+  const plates = {};
+  const texs = [];
+  order.forEach((name, i) => {
+    const c = document.createElement('canvas');
+    c.width = pw; c.height = ph;
+    const ctx = c.getContext('2d', { willReadFrequently: false });
+    ctx.scale(scale, scale);
+    plates[name] = { canvas: c, ctx, i };
+    const tx = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + i);
+    gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U('P' + i), i);
+    texs.push(tx);
+  });
+  // coverage texture
+  const covTex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE4);
+  gl.bindTexture(gl.TEXTURE_2D, covTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([200, 200, 200, 255]));
+  gl.uniform1i(U('COV'), 4);
+  const covImg = new Image();
+  const ready = new Promise((r) => { covImg.onload = r; covImg.onerror = r; });
+  covImg.src = '/production/round2/art/textures/riso-coverage-flood.png';
+  covImg.onload = () => {
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, covTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, covImg);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  };
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.uniform2f(U('res'), W, H);
+  gl.uniform1f(U('cell'), cell);
+  gl.uniform3f(U('paperCol'), 242 / 255, 237 / 255, 228 / 255);
+  order.forEach((n, i) => gl.uniform3fv(U('ink' + i), INKS[n].map((v) => v / 255)));
+  gl.uniform4fv(U('angs'), order.map((n) => ({ yellow: 0.0, pink: 0.26, blue: 1.31, black: 0.79 })[n]));
+
+  return {
+    canvas: cv, plates, ready,
+    /** Clear all plates. */
+    begin() {
+      for (const p of Object.values(plates)) {
+        p.ctx.save(); p.ctx.setTransform(1, 0, 0, 1, 0, 0);
+        p.ctx.globalCompositeOperation = 'source-over';
+        p.ctx.fillStyle = '#000'; p.ctx.fillRect(0, 0, pw, ph); p.ctx.restore();
+        p.ctx.globalCompositeOperation = 'lighter';
+      }
+    },
+    /** offsets: {ink: [dx, dy]} misregistration in px; boil: integer seed; on: {ink: 0..1} */
+    end({ offsets = {}, boil = 0, on = {} } = {}) {
+      order.forEach((n, i) => {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, texs[i]);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, plates[n].canvas);
+      });
+      order.forEach((n, i) => gl.uniform2fv(U('off' + i), offsets[n] || [0, 0]));
+      gl.uniform4fv(U('onv'), order.map((n) => on[n] ?? 1));
+      gl.uniform1f(U('boil'), boil);
+      gl.viewport(0, 0, W, H);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    },
+  };
+}
+
+// ---- plate drawing helpers ------------------------------------------------------
+export const SOLID = '#ff0000';
+export const tone = (v) => `rgb(0, ${Math.round(Math.max(0, Math.min(1, v)) * 255)}, 0)`;
+/** Erase a shape from a plate (knockout). fn(ctx) draws the shape. */
+export function knock(plate, fn) {
+  const c = plate.ctx;
+  c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#fff'; c.strokeStyle = '#fff'; fn(c); c.restore();
+  c.globalCompositeOperation = 'lighter';
+}
+export function draw(plate, fn) {
+  const c = plate.ctx;
+  c.save(); c.globalCompositeOperation = 'lighter'; fn(c); c.restore();
+}

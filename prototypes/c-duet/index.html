@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coauthored — duet</title>
+<link rel="stylesheet" href="./duet.css">
+</head>
+<body>
+<main id="theatre" aria-live="polite">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="script"></div>
+  <figure id="plate" hidden>
+    <img id="plate-img" alt="">
+    <figcaption>
+      <button id="save" type="button">Save plate <kbd>S</kbd></button>
+    </figcaption>
+  </figure>
+</main>
+<nav id="transport" aria-label="Playback">
+  <button id="prev" type="button" aria-label="Previous scene">&larr;</button>
+  <span id="slate">I</span>
+  <button id="next" type="button" aria-label="Next scene">&rarr;</button>
+  <button id="pause" type="button" aria-label="Pause">pause</button>
+  <button id="sound" type="button" aria-pressed="false">sound off</button>
+</nav>
+<script src="./duet.js"></script>
+</body>
+</html>

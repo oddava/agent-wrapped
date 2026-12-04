@@ -1,0 +1,64 @@
+{
+ "layout": "390x844",
+ "query": "fixture=partial&keep=1",
+ "frames": 1779,
+ "heldFrames": 1177,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "harnesses: of sessions · 13 sessions · 13 days",
+   14.5
+  ],
+  [
+   "harnesses: of sessions · 34 sessions · 15 days",
+   14.6
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "mainevent: What were you building?",
+   16.1
+  ],
+  [
+   "mainevent: We don’t know. We only counted.",
+   16.1
+  ],
+  [
+   "identity: Peak daily activity was ≈",
+   16.6
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "harnesses: of sessions · 13 sessions · 13 days",
+   14.5
+  ],
+  [
+   "harnesses: of sessions · 34 sessions · 15 days",
+   14.6
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "mainevent: What were you building?",
+   16.1
+  ],
+  [
+   "mainevent: We don’t know. We only counted.",
+   16.1
+  ],
+  [
+   "identity: Peak daily activity was ≈",
+   16.6
+  ]
+ ]
+}

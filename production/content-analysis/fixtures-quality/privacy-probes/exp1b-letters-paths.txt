@@ -1,0 +1,18 @@
+
+[letters-only lowercase 24] redact= "login as deploy with password ▮ now"
+  private: phrases:login as deploy | words:login | words:deploy
+
+[letters-only uppercase 32 line] redact= "the recovery code\n▮"
+  private: phrases:recovery code | words:recovery | words:code
+
+[alnum 24 (control)] redact= "login as deploy with password ▮ now"
+  private: phrases:login as deploy | words:login | words:deploy
+
+[posix path spaces] redact= "check ▮"
+  private: (none)
+
+[icloud path] redact= "see ▮"
+  private: (none)
+
+[bare signed url] redact= "fetch ▮/reset?▮ again"
+  private: (none)

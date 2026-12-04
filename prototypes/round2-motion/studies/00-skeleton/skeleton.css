@@ -1,0 +1,13 @@
+.stage { --ink: #0d0d0d; --orange: #ff5a1f; --blue: #2335ff; --yellow: #ffe23d; --night: #0b1033; --paper: #f4efe6; }
+.ground, .fill, .wall { position: absolute; left: 0; top: 0; }
+.ground { width: 100%; height: 100%; }
+.fill { width: 100%; bottom: 0; top: auto; background: var(--yellow); }
+.wall { top: 0; height: 100%; background: var(--ink); }
+.status { font-family: 'Martian'; font-weight: 500; font-size: 44px; white-space: nowrap; color: #f4efe6; transform-origin: 0 50%; }
+.status .spin { display: inline-block; color: var(--orange); width: 1.1em; }
+.card { font-family: 'Bricolage'; font-weight: 800; font-stretch: 75%; letter-spacing: -0.03em; white-space: nowrap; line-height: 0.86; text-transform: uppercase; }
+.card .w { display: inline-block; }
+.small { font-family: 'Bricolage'; font-weight: 700; font-stretch: 85%; text-transform: none; letter-spacing: -0.01em; }
+.mono { font-family: 'Martian'; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.rack { color: var(--ink); }
+.label { font-family: 'Martian'; font-weight: 700; font-size: 38px; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em; }

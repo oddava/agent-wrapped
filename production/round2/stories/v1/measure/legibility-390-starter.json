@@ -1,0 +1,64 @@
+{
+ "layout": "390x844",
+ "query": "fixture=starter",
+ "frames": 1104,
+ "heldFrames": 677,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "summary: Nov 18 – Nov 29",
+   23.8
+  ],
+  [
+   "quiz: 1 h?",
+   29
+  ],
+  [
+   "quiz: 2 h?",
+   29
+  ],
+  [
+   "quiz: 5 h+?",
+   29
+  ],
+  [
+   "ourturn: Now we compact",
+   32
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "summary: Nov 18 – Nov 29",
+   23.8
+  ],
+  [
+   "quiz: 1 h?",
+   29
+  ],
+  [
+   "quiz: 2 h?",
+   29
+  ],
+  [
+   "quiz: 5 h+?",
+   29
+  ],
+  [
+   "ourturn: Now we compact",
+   32
+  ]
+ ]
+}

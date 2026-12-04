@@ -1,0 +1,445 @@
+{
+  "pocket-change": {
+    "wav": {
+      "format": "pcm_s24le",
+      "frames": 1344000,
+      "bytes": 8064148,
+      "whole": {
+        "integratedLufs": -10.88,
+        "truePeakDbtp": -1.85,
+        "loudnessRangeLu": 5.1
+      },
+      "core": {
+        "integratedLufs": -10.8,
+        "truePeakDbtp": -1.85,
+        "loudnessRangeLu": 5.3
+      },
+      "sha256": "4ab8fe387d8d01a2accb3a1432c5460cae0db7c6fa9cbccc484faac5287f577d"
+    },
+    "ogg": {
+      "format": "vorbis",
+      "frames": 1344000,
+      "bytes": 534766,
+      "whole": {
+        "integratedLufs": -10.88,
+        "truePeakDbtp": -1.58,
+        "loudnessRangeLu": 5.2
+      },
+      "core": {
+        "integratedLufs": -10.79,
+        "truePeakDbtp": -1.6,
+        "loudnessRangeLu": 5.5
+      },
+      "sha256": "a81f41118925571491aa293d44d2a42b15afd2a83c28c67847580b5e3b4db6fd"
+    },
+    "mastering": {
+      "preMaster": {
+        "integratedLufs": -11.23,
+        "truePeakDbtp": 2.43,
+        "loudnessRangeLu": 4.2
+      },
+      "gainDb": 0.960000000000002,
+      "maxLimiterReductionDb": 5.238336563110352,
+      "timeAboveOneDbReductionPercent": 9.414880952380953
+    },
+    "stemSumMaxSampleErrorDbfs": -124.49440002441406,
+    "barRmsDbfs": [
+      -18.47171575894891,
+      -15.483417351213419,
+      -13.431096907670227,
+      -14.387778902497645,
+      -14.971299869206922,
+      -16.14527838651258,
+      -11.323144756462218,
+      -11.656174496983239,
+      -11.166340329324738,
+      -12.15380616559372,
+      -11.668458528407344,
+      -11.527492344209955,
+      -12.05686549876528,
+      -13.038314645950235
+    ],
+    "sectionRmsDbfs": {
+      "Opening": -15.075813969327017,
+      "Impact / tease": -15.5187408000104,
+      "Reveal / groove": -11.377115914346605,
+      "Switch-up": -11.775066788930907,
+      "Tail": -12.519924521812966
+    },
+    "windowsRmsDbfs": {
+      "preImpact_7_80_to_7_97": -140.2475027843799,
+      "impact_8_00_to_8_20": -10.849999118291226,
+      "tease_10_30_to_10_92": -23.753787658541164,
+      "reveal_12_00_to_12_20": -10.972891443982517
+    },
+    "stereoCorrelation": 0.9613868429421981,
+    "monoFoldDownRmsChangeDb": -0.08516304102885286
+  },
+  "fast-hands": {
+    "wav": {
+      "format": "pcm_s24le",
+      "frames": 1344000,
+      "bytes": 8064146,
+      "whole": {
+        "integratedLufs": -10.91,
+        "truePeakDbtp": -1.85,
+        "loudnessRangeLu": 4.7
+      },
+      "core": {
+        "integratedLufs": -10.73,
+        "truePeakDbtp": -1.85,
+        "loudnessRangeLu": 5.1
+      },
+      "sha256": "86299ce61df514cf8c7d8608784f57d6165417f471fe40f6c55a072ecb0d0650"
+    },
+    "ogg": {
+      "format": "vorbis",
+      "frames": 1344000,
+      "bytes": 531925,
+      "whole": {
+        "integratedLufs": -10.9,
+        "truePeakDbtp": -1.38,
+        "loudnessRangeLu": 4.7
+      },
+      "core": {
+        "integratedLufs": -10.72,
+        "truePeakDbtp": -1.38,
+        "loudnessRangeLu": 5.1
+      },
+      "sha256": "3df9a3fc1ee87ff8c1010b9cd319001c8ad566888b4bfbafbfa99b37c8cbe721"
+    },
+    "mastering": {
+      "preMaster": {
+        "integratedLufs": -9.5,
+        "truePeakDbtp": 5.19,
+        "loudnessRangeLu": 4.6
+      },
+      "gainDb": -0.6799999999999984,
+      "maxLimiterReductionDb": 6.35561466217041,
+      "timeAboveOneDbReductionPercent": 11.985267857142858
+    },
+    "stemSumMaxSampleErrorDbfs": -124.49440002441406,
+    "barRmsDbfs": [
+      -17.661008792458453,
+      -14.010574081634582,
+      -13.725005771651865,
+      -14.714247051825943,
+      -13.950224424628964,
+      -16.515299186315076,
+      -11.29933479024082,
+      -10.718937832766413,
+      -10.880529951993026,
+      -10.778403009980504,
+      -10.767884950174903,
+      -10.608937481963972,
+      -11.560889343993736,
+      -13.029564221002563
+    ],
+    "sectionRmsDbfs": {
+      "Opening": -14.780908813917858,
+      "Impact / tease": -15.04607569952175,
+      "Reveal / groove": -10.95944568460747,
+      "Switch-up": -10.717713665743256,
+      "Tail": -12.233436760469305
+    },
+    "windowsRmsDbfs": {
+      "preImpact_7_80_to_7_97": -160.0,
+      "impact_8_00_to_8_20": -10.37647528520103,
+      "tease_10_30_to_10_92": -25.221583184639123,
+      "reveal_12_00_to_12_20": -10.32050581263206
+    },
+    "stereoCorrelation": 0.9611396324149614,
+    "monoFoldDownRmsChangeDb": -0.08547931265597164
+  },
+  "double-take": {
+    "wav": {
+      "format": "pcm_s24le",
+      "frames": 1344000,
+      "bytes": 8064146,
+      "whole": {
+        "integratedLufs": -10.9,
+        "truePeakDbtp": -1.85,
+        "loudnessRangeLu": 5.5
+      },
+      "core": {
+        "integratedLufs": -11.05,
+        "truePeakDbtp": -1.85,
+        "loudnessRangeLu": 5.5
+      },
+      "sha256": "215704d60ff5ed59289a128a18595513c274e102841b1f285d6477011a8dc145"
+    },
+    "ogg": {
+      "format": "vorbis",
+      "frames": 1344000,
+      "bytes": 506651,
+      "whole": {
+        "integratedLufs": -10.88,
+        "truePeakDbtp": -1.46,
+        "loudnessRangeLu": 5.5
+      },
+      "core": {
+        "integratedLufs": -11.03,
+        "truePeakDbtp": -1.46,
+        "loudnessRangeLu": 5.5
+      },
+      "sha256": "aa90b5e7ff4f1ccab90b74139465e41ecf25e622d2fdd1594202eab39fc46a8b"
+    },
+    "mastering": {
+      "preMaster": {
+        "integratedLufs": -8.41,
+        "truePeakDbtp": 4.46,
+        "loudnessRangeLu": 5.4
+      },
+      "gainDb": -2.2299999999999986,
+      "maxLimiterReductionDb": 4.075685024261475,
+      "timeAboveOneDbReductionPercent": 4.392857142857142
+    },
+    "stemSumMaxSampleErrorDbfs": -124.49440002441406,
+    "barRmsDbfs": [
+      -17.4102639579985,
+      -14.90574676040275,
+      -13.367654232206936,
+      -14.843247523157508,
+      -14.858309023875684,
+      -18.8115054492699,
+      -10.903379881300534,
+      -10.849093571150405,
+      -10.966803997653917,
+      -12.030081176500374,
+      -12.599459752326695,
+      -12.379656368307439,
+      -11.343057867076887,
+      -13.225980049796346
+    ],
+    "sectionRmsDbfs": {
+      "Opening": -14.904407882103687,
+      "Impact / tease": -16.399825716517682,
+      "Reveal / groove": -10.906159512961754,
+      "Switch-up": -12.330042257890316,
+      "Tail": -12.183263621850134
+    },
+    "windowsRmsDbfs": {
+      "preImpact_7_80_to_7_97": -147.8226162195893,
+      "impact_8_00_to_8_20": -10.519459987117411,
+      "tease_10_30_to_10_92": -26.60888938272743,
+      "reveal_12_00_to_12_20": -10.453662803836758
+    },
+    "stereoCorrelation": 0.9527615700636455,
+    "monoFoldDownRmsChangeDb": -0.1038511146224117
+  },
+  "shortcut-parade": {
+    "wav": {
+      "format": "pcm_s24le",
+      "frames": 1344000,
+      "bytes": 8064150,
+      "whole": {
+        "integratedLufs": -11.84,
+        "truePeakDbtp": -1.49,
+        "loudnessRangeLu": 7.9
+      },
+      "core": {
+        "integratedLufs": -11.82,
+        "truePeakDbtp": -1.49,
+        "loudnessRangeLu": 9.4
+      },
+      "sha256": "17fb8b287a83a088ede9d9d40094f008fa54e8ebc9f5ad1679c542f19195a19e"
+    },
+    "ogg": {
+      "format": "vorbis",
+      "frames": 1344000,
+      "bytes": 452096,
+      "whole": {
+        "integratedLufs": -11.83,
+        "truePeakDbtp": -1.23,
+        "loudnessRangeLu": 7.9
+      },
+      "core": {
+        "integratedLufs": -11.81,
+        "truePeakDbtp": -1.23,
+        "loudnessRangeLu": 9.4
+      },
+      "sha256": "3deb56155e1706a0b80cac2645825692d20de471ea54c7c3e158a27caf8f5f12"
+    },
+    "mastering": {
+      "preMaster": {
+        "integratedLufs": -14.63,
+        "truePeakDbtp": 2.22,
+        "loudnessRangeLu": 13.3
+      },
+      "gainDb": 7.7600000000000025,
+      "maxLimiterReductionDb": 11.703828811645508,
+      "timeAboveOneDbReductionPercent": 20.945684523809526,
+      "exportGainDb": 0.2299999999999999
+    },
+    "stemSumMaxSampleErrorDbfs": -124.49440002441406,
+    "sectionRmsDbfs": {
+      "Opening": -14.098087562999703,
+      "Impact / tease": -19.359815014759604,
+      "Reveal / groove": -10.694057634534953,
+      "Switch-up": -17.417967195117352,
+      "Tail": -14.8553490998103
+    },
+    "windowsRmsDbfs": {
+      "7.84": -112.3902641892537,
+      "8": -13.821809224794421,
+      "10.3": -24.623996841278885,
+      "12": -10.17720315873595,
+      "18": -13.645841805671077,
+      "23": -15.139073476663379
+    },
+    "introFirstFourSecondsRmsDbfs": -15.440374284879468,
+    "stereoCorrelation": 0.9437140545364483,
+    "monoFoldDownRmsChangeDb": -0.12445057463821385,
+    "tailLast50msRmsDbfs": -81.3946825575473,
+    "oggAnchorLagSamples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "characterHitCount": 20,
+    "stemHashes": {
+      "shortcut-parade-drums.flac": "eee3ed503ba530236536dade62ce643d972540fede6b29d1705fd54ff8f52f13",
+      "shortcut-parade-bass.flac": "675839a0fd807b11329ffd3e4d45b7b12d750ed0ae5418a754c6b98db6d65d15",
+      "shortcut-parade-harmony.flac": "0239160d41ec6ec4fa13c6e144422c5e9fdfffbbbdcb9ddf36859b01946574ea",
+      "shortcut-parade-lead.flac": "13650cb5cc4237a87e538c8e1a96afdbdbe825234db540893e0d0fc59abc4e99",
+      "shortcut-parade-fx.flac": "1ce06dc63fff3316735af1ecfa6dbdd36853b141f2f482b75999fd833772cfe6",
+      "shortcut-parade-characters.flac": "16203f7920364e2af7041174733306ff24f7a4903573e6ced9239a2c490350d1"
+    },
+    "sampleAliases": [
+      "crash",
+      "ghost",
+      "hat",
+      "hat_alt",
+      "kick",
+      "kick_alt",
+      "open",
+      "rim",
+      "snare",
+      "snare_alt",
+      "tom_hi"
+    ]
+  },
+  "shortcut-parade-v4": {
+    "wav": {
+      "format": "pcm_s24le",
+      "frames": 1344000,
+      "bytes": 8064158,
+      "whole": {
+        "integratedLufs": -11.68,
+        "truePeakDbtp": -1.5,
+        "loudnessRangeLu": 8.9
+      },
+      "core": {
+        "integratedLufs": -11.77,
+        "truePeakDbtp": -1.5,
+        "loudnessRangeLu": 9.2
+      },
+      "sha256": "498d25f1790befe1cc904fcaec579550822dfc1295dc893b3c38c1352cb8bdd0"
+    },
+    "ogg": {
+      "format": "vorbis",
+      "frames": 1344000,
+      "bytes": 442559,
+      "whole": {
+        "integratedLufs": -11.66,
+        "truePeakDbtp": -1.18,
+        "loudnessRangeLu": 8.9
+      },
+      "core": {
+        "integratedLufs": -11.76,
+        "truePeakDbtp": -1.18,
+        "loudnessRangeLu": 9.2
+      },
+      "sha256": "cb73c9c9f8bc68c246f02933d23e14bf9b161533b0faf186f33abd4799ae7868"
+    },
+    "mastering": {
+      "preMaster": {
+        "integratedLufs": -14.6,
+        "truePeakDbtp": 2.4,
+        "loudnessRangeLu": 14.6
+      },
+      "gainDb": 7.780000000000003,
+      "maxLimiterReductionDb": 11.839139938354492,
+      "timeAboveOneDbReductionPercent": 16.081770833333334,
+      "exportGainDb": 0.14999999999999908
+    },
+    "stemSumMaxSampleErrorDbfs": -124.49440002441406,
+    "sectionRmsDbfs": {
+      "Opening": -12.757507964608642,
+      "Impact / guess": -19.08084131830838,
+      "Chorus": -9.993263147871517,
+      "Joke bed": -25.64754027214905,
+      "Night / clock": -16.991696916780295,
+      "Shutter / line": -27.55037926054575,
+      "Stinger": -15.224460829623991,
+      "End hold": -28.98784285758606
+    },
+    "min100msRmsDbfs": -32.5834573230651,
+    "stingerVsNightDb": 3.4340041218929933,
+    "hitRmsDbfs": {
+      "8": -13.019973726447567,
+      "12": -10.288939819928844,
+      "15": -10.348578409001576,
+      "18": -14.491563780907398,
+      "23": -30.03905347701442,
+      "24": -21.32582807983214,
+      "25.333333333": -13.022702353323552
+    },
+    "anchorSideToMidDb": {
+      "8": -15.74016839175124,
+      "12": -13.799441947915572,
+      "18": -22.90175730156308,
+      "23": -28.234873366737972
+    },
+    "clockTickStemPeakDbfs": [
+      -22.308855056762695,
+      -21.860862731933594,
+      -21.435161590576172,
+      -21.029672622680664,
+      -20.642587661743164,
+      -20.272340774536133
+    ],
+    "characterHitCount": 19,
+    "oggHitLagSamples": {
+      "8": 0,
+      "12": 0,
+      "15": 0,
+      "18": 0,
+      "23": 0,
+      "24": 0,
+      "25.333333333": 0,
+      "20.0": 0,
+      "20.666666667": 0,
+      "21.333333333": 0,
+      "22.0": 0,
+      "22.333333333": 0,
+      "22.666666667": 0
+    },
+    "stemHashes": {
+      "shortcut-parade-v4-drums.flac": "9bc19914ab3330f6de1037f3cfa6307cde4d02552142527e7ca3e2b7142950b7",
+      "shortcut-parade-v4-bass.flac": "e7ac832c31d3ba47f5ecbecdb6802304aaa1622848aaca6c298e0744594866e1",
+      "shortcut-parade-v4-harmony.flac": "d642170b7e81a4446643ba86e0d013b9c47ba33e3cd4414c58b998d54cbc01f7",
+      "shortcut-parade-v4-lead.flac": "30f42031acc69829a0ceaaa7cc278f8745e139163111ff498e816f2f38cbf13f",
+      "shortcut-parade-v4-fx.flac": "7d1b595b72ef2bc07a09085d7c0d0e0d5de667399587354054f91344575846a4",
+      "shortcut-parade-v4-characters.flac": "e25d83997bae006f04aafc2e154412d69f0ba5ae3721ff13a286f5e1b65d3466"
+    },
+    "pinnedSampleSha256": {
+      "kick": "3b9026557c757edeccd26467ff420fceb787902dd94f7f9b2b12b2581faa17e5",
+      "kick_alt": "662ac9d76024ecc6390b4c98172fb529c65a8a4e617d7b74096eeded84556856",
+      "snare": "e9cb0a3088373993c6cfa8dc75e198714ed849ffa41a152cef92e52269dd781d",
+      "snare_alt": "5c694b953d917065ed34a3a7eaebc024875f4d70b23ba2c6d8551f20d7a78d8a",
+      "ghost": "54216f08de419b5ba466d5755ead8712a7dd77fc08710b0cc525e9a1fecdab52",
+      "rim": "ec99989552829a11054a6f9c1cae3a70fe9139d9244e660621b5786f0ce4145f",
+      "hat": "328a4d33daf15c72362db234312eba56eda60c1668f5c39a5527d61279793fef",
+      "hat_alt": "53727d06a33fc153df450657aeeba08dd66fa9059825f92227b1c963fd2136b3",
+      "open": "046d72bfece4891ba114e090961cde55c7a42e9805a5a2a1b8f5f57e76a190fc",
+      "crash": "28ac4dc5c130175555ef54009f9186e418a664c544c1f996058b5acd3b85ccb9",
+      "tom_hi": "fdae86be40e90e584bb135bbebac82c9090cac3e56ad64f47b22e6d0dcae8681"
+    }
+  }
+}

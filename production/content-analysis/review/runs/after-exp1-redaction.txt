@@ -1,0 +1,115 @@
+--- per-case redact() of the raw line (before Cf stripping) ---
+zwspKey    {"anthropic-key":1} => "use this key ▮ for staging"
+zwjToken   {"github-token":1} => "my token ▮ expires soon"
+shyEmail   {"email":1} => "ping ▮ about the outage"
+winPath    {"rooted-path":1} => "fix the failing test in ▮"
+winPath2   {"rooted-path":1} => "open ▮"
+wrapped    {"letters-secret":2} => "the vault passphrase is below\n▮\n▮"
+fullwidth  {"anthropic-key":1} => "key ▮ done"
+cyrillic   {"high-entropy":1} => "key ѕ▮ done"
+urlToken   {"sensitive-value":1,"url":1} => "reset via ▮ today"
+bareUrl    {"sensitive-value":1,"hostname":1} => "reset via ▮/reset?▮ today"
+quoted     {"assignment":1} => "the wifi ▮ remember it"
+fenced     {"assignment":1} => "here:\n```\n▮\nquokka billing internals\n```\nthanks"
+inline     null => "set `quokka billing` env then run"
+
+--- gate-passing private candidates (validated, would cross IPC) ---
+{
+ "localOnly": true,
+ "reviewRequired": true,
+ "phrases": [
+  {
+   "term": "the outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the failing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "fix the failing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "vault passphrase",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault passphrase",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  }
+ ],
+ "words": [
+  {
+   "term": "staging",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 54.35
+  },
+  {
+   "term": "outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 54.35
+  },
+  {
+   "term": "failing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 54.35
+  },
+  {
+   "term": "vault",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 54.35
+  },
+  {
+   "term": "passphrase",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 54.35
+  }
+ ],
+ "openers": [
+  {
+   "term": "the vault",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  }
+ ]
+}
+
+--- leaked fragments present in private output ---
+
+--- leaked fragments present in in-memory user word sketch (pre-gate) ---
+
+
+validOpenTerm("quokka billing")= true  validOpenTerm("jane smith")= true

@@ -1,0 +1,218 @@
+{
+ "bank": "adaptive",
+ "durationS": 85.48,
+ "slideZeroVsReferenceApply": [
+  {
+   "slide": "compact",
+   "refApply": 0,
+   "playerZero": 0,
+   "diffMs": 0
+  },
+  {
+   "slide": "ourturn",
+   "refApply": 5,
+   "playerZero": 5,
+   "diffMs": 0
+  },
+  {
+   "slide": "summary",
+   "refApply": 9.666666666666666,
+   "playerZero": 9.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "harnesses",
+   "refApply": 14.666666666666666,
+   "playerZero": 14.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "quiz",
+   "refApply": 20,
+   "playerZero": 20,
+   "diffMs": 0
+  },
+  {
+   "slide": "reveal",
+   "refApply": 26.666666666666668,
+   "playerZero": 26.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "soclose",
+   "refApply": 32,
+   "playerZero": 32,
+   "diffMs": 0
+  },
+  {
+   "slide": "crew",
+   "refApply": 37.333333333333336,
+   "playerZero": 37.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "orchestra",
+   "refApply": 41.333333333333336,
+   "playerZero": 41.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "pilot",
+   "refApply": 46.666666666666664,
+   "playerZero": 46.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "bounce",
+   "refApply": 51.666666666666664,
+   "playerZero": 51.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "mainevent",
+   "refApply": 57.333333333333336,
+   "playerZero": 57.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "nightshift",
+   "refApply": 61.333333333333336,
+   "playerZero": 61.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "night",
+   "refApply": 65.33333333333333,
+   "playerZero": 65.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "talk",
+   "refApply": 72.33333333333333,
+   "playerZero": 72.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "identity",
+   "refApply": 77.33333333333333,
+   "playerZero": 77.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "share",
+   "refApply": 81.33333333333333,
+   "playerZero": 81.3333,
+   "diffMs": 0
+  }
+ ],
+ "cues": [
+  {
+   "cue": "ourturn",
+   "ref": 5,
+   "player": 5,
+   "diffMs": 0
+  },
+  {
+   "cue": "stomp",
+   "ref": 9.6667,
+   "player": 9.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "stomp",
+   "ref": 10.6667,
+   "player": 10.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→groove",
+   "ref": 14.3333,
+   "player": 14.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→tension",
+   "ref": 19.6667,
+   "player": 19.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "guess-high",
+   "ref": 26,
+   "player": 26,
+   "diffMs": 0
+  },
+  {
+   "cue": "reveal",
+   "ref": 26.6667,
+   "player": 26.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "soclose",
+   "ref": 33,
+   "player": 33,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→groove",
+   "ref": 37,
+   "player": 37,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→tension",
+   "ref": 57,
+   "player": 57,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→night",
+   "ref": 61,
+   "player": 61,
+   "diffMs": 0
+  },
+  {
+   "cue": "shutter",
+   "ref": 72,
+   "player": 72,
+   "diffMs": 0
+  },
+  {
+   "cue": "stinger",
+   "ref": 73.3333,
+   "player": 73.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→chorus",
+   "ref": 77,
+   "player": 77,
+   "diffMs": 0
+  },
+  {
+   "cue": "identity",
+   "ref": 79.6667,
+   "player": 79.6667,
+   "diffMs": 0
+  }
+ ],
+ "nullTest": {
+  "alignedForLookaheadSamples": 288,
+  "correlation": 1,
+  "residualDb": -26.7,
+  "playerSamplePeakDbfs": -1.36
+ },
+ "loudness": {
+  "referenceSpanLufsS": [
+   -16.4,
+   -10.9
+  ],
+  "playerSpanLufsS": [
+   -16.4,
+   -10.9
+  ],
+  "maxShortTermDeviationLu": 0.2,
+  "at": 74.799979
+ }
+}

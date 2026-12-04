@@ -1,0 +1,32 @@
+=== v1 attempt 1, v2 attempt 1, v3 attempt 1 ===
+## Shared shape grammar (applies to EVERY request)
+1. **One primitive body each.** The body is a single, clean geometric solid with large rounded corners. The head and body are the same shape: no separate neck or head.
+2. **Species eyes.** Two small, vertical, rounded bars, like a blinking text cursor (▮▮). Placed in the upper third, set slightly wide. No pupils, no highlights, no sparkles, no eyelashes, no eyebrows, no big shiny anime eyes. The default has no mouth. A mouth, when it appears, is a tiny line or dot.
+3. **Limbs are small and solid.** Short stubby capsule arms and short legs, about 15% of body height. No rubber hose, no noodle arms, no gloves, no visible fingers.
+4. **Flat colour.** One solid body colour per character, from this ink set only: riso blue `#0078BF`, fluorescent pink `#FF48B0`, bright red `#F15060`, black `#16161A`, yellow `#FFE800`, green `#00A95C`. Features in black or off-white `#F4F1EA`. A single darker tone of the body colour is allowed for limbs.
+5. **Banned:** black comic outlines, starbursts, speed lines, halftone pop-art, gradients, glow, gloss highlights, 3D sheen (except in the K5 toy-photo request), blush stickers, hearts, sparkles, pastel, chibi proportions with tiny bodies and huge heads, robot parts (bolts, antennas with balls, screens for faces), text, watermark, signature, background scenery.
+6. **Output:** 2048 × 2048 PNG on a flat background (stated per request), 3 variants per request. Generated fresh. No style-of named living artists. Record model, date and exact prompt next to the files.
+
+K1 · Silhouette thumbnails. Generate one fresh variant as a square 2048 × 2048 PNG.
+A sheet of 30 small solid black silhouettes on a pure white background, arranged in a 6 × 5 grid with generous spacing. Each silhouette is a different exploration of a small mascot character whose body is a single rounded geometric shape (capsule, squircle, wedge, Y-shaped two-pronged body, stacked slabs, circle) with very short stubby legs and short stubby arms. Variations explore proportion (tall, wide, squat), posture (lean, tilt, mid-step, arms up), and ONE distinctive silhouette break per figure (a bent antenna with a ring, a cross plaster on one corner, a pointed front, two tall prongs, a stepped stack, a single spiral curl). Pure flat black, no interior detail, no outlines, no text. Clean vector-like edges, designer toy proportions.
+
+For this silhouette-only plate the request-specific pure white background, solid black bodies and absence of interior detail take precedence. Make exactly six columns and five rows, with exactly one distinct mascot in each cell. Use the listed signature breaks as the only exceptions to the shared ban on antenna-like robot parts.
+
+=== v1 attempt 2 [selected], v2 attempt 2 [selected], v3 attempt 2 [selected] ===
+## Shared shape grammar (applies to EVERY request)
+1. **One primitive body each.** The body is a single, clean geometric solid with large rounded corners. The head and body are the same shape: no separate neck or head.
+2. **Species eyes.** Two small, vertical, rounded bars, like a blinking text cursor (▮▮). Placed in the upper third, set slightly wide. No pupils, no highlights, no sparkles, no eyelashes, no eyebrows, no big shiny anime eyes. The default has no mouth. A mouth, when it appears, is a tiny line or dot.
+3. **Limbs are small and solid.** Short stubby capsule arms and short legs, about 15% of body height. No rubber hose, no noodle arms, no gloves, no visible fingers.
+4. **Flat colour.** One solid body colour per character, from this ink set only: riso blue `#0078BF`, fluorescent pink `#FF48B0`, bright red `#F15060`, black `#16161A`, yellow `#FFE800`, green `#00A95C`. Features in black or off-white `#F4F1EA`. A single darker tone of the body colour is allowed for limbs.
+5. **Banned:** black comic outlines, starbursts, speed lines, halftone pop-art, gradients, glow, gloss highlights, 3D sheen (except in the K5 toy-photo request), blush stickers, hearts, sparkles, pastel, chibi proportions with tiny bodies and huge heads, robot parts (bolts, antennas with balls, screens for faces), text, watermark, signature, background scenery.
+6. **Output:** 2048 × 2048 PNG on a flat background (stated per request), 3 variants per request. Generated fresh. No style-of named living artists. Record model, date and exact prompt next to the files.
+
+K1 · Silhouette thumbnails. Generate one fresh variant as a square 2048 × 2048 PNG.
+A sheet of 30 small solid black silhouettes on a pure white background, arranged in a 6 × 5 grid with generous spacing. Each silhouette is a different exploration of a small mascot character whose body is a single rounded geometric shape (capsule, squircle, wedge, Y-shaped two-pronged body, stacked slabs, circle) with very short stubby legs and short stubby arms. Variations explore proportion (tall, wide, squat), posture (lean, tilt, mid-step, arms up), and ONE distinctive silhouette break per figure (a bent antenna with a ring, a cross plaster on one corner, a pointed front, two tall prongs, a stepped stack, a single spiral curl). Pure flat black, no interior detail, no outlines, no text. Clean vector-like edges, designer toy proportions.
+
+For this silhouette-only plate the request-specific pure white background, solid black bodies and absence of interior detail take precedence. Make exactly six columns and five rows, with exactly one distinct mascot in each cell. Use the listed signature breaks as the only exceptions to the shared ban on antenna-like robot parts.
+Render the corner plaster only as a filled black cross that projects into the exterior contour. The cross may overlap the upper outside corner. Never draw a contrasting cross, white mark, border, or cutout within the silhouette. Only the open-ring hole and spiral's exterior negative space may show white. Use a completely uniform pure white field and uniform flat black fill with no shading or texture.
+
+=== v1 attempt 3, v2 attempt 3, v3 attempt 3 ===
+undefined
+Keep each designated signature on its corresponding primitive: the thin bent open ring on a tall narrow capsule; the protruding cross on a wide squircle; the pointed front on a wedge; two rounded prongs on the Y body; exactly three offset tiers in the stacked-slab body; a single spiral on a visibly circular body. Every silhouette is a clean uniform RGB #000000 paper cutout on RGB #FFFFFF, with no soft edge halo. Keep the varied poses and proportions in the brief.

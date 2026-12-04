@@ -1,0 +1,85 @@
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A5c
+A single human hand holding a conductor’s baton raised mid-gesture, with the entire baton visible against pure white. Hard-flash photographic plate with deep blacks, built from crisp pure-black and pure-white shapes. Neutral, isolated, square 2048 × 2048. No props beyond the baton, no text. The photographic style takes precedence over the illustration requirement for this plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+--- v1, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A5c
+A single human hand holding a conductor’s baton raised mid-gesture, with the entire baton visible against pure white. Hard-flash photographic plate with deep blacks, built from crisp pure-black and pure-white shapes. Neutral, isolated, square 2048 × 2048. No props beyond the baton, no text. The photographic style takes precedence over the illustration requirement for this plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Reduce the scale so the entire hand, its short sleeve or clean cuff silhouette, and the entire baton tip sit at least 10% away from every canvas edge. No limb or sleeve enters from the border. Preserve the hard-flash photographic form with discrete black and white marks, no gray fills.
+
+--- v2, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A5c
+A single human hand holding a conductor’s baton raised mid-gesture, with the entire baton visible against pure white. Hard-flash photographic plate with deep blacks, built from crisp pure-black and pure-white shapes. Neutral, isolated, square 2048 × 2048. No props beyond the baton, no text. The photographic style takes precedence over the illustration requirement for this plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Reduce the scale so the entire hand, its short sleeve or clean cuff silhouette, and the entire baton tip sit at least 10% away from every canvas edge. No limb or sleeve enters from the border. Preserve the hard-flash photographic form with discrete black and white marks, no gray fills.
+
+--- v3, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A5c
+A single human hand holding a conductor’s baton raised mid-gesture, with the entire baton visible against pure white. Hard-flash photographic plate with deep blacks, built from crisp pure-black and pure-white shapes. Neutral, isolated, square 2048 × 2048. No props beyond the baton, no text. The photographic style takes precedence over the illustration requirement for this plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Reduce the scale so the entire hand, its short sleeve or clean cuff silhouette, and the entire baton tip sit at least 10% away from every canvas edge. No limb or sleeve enters from the border. Preserve the hard-flash photographic form with discrete black and white marks, no gray fills.
+
+--- v3, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A5c
+A single human hand holding a conductor’s baton raised mid-gesture, with the entire baton visible against pure white. Hard-flash photographic plate with deep blacks, built from crisp pure-black and pure-white shapes. Neutral, isolated, square 2048 × 2048. No props beyond the baton, no text. The photographic style takes precedence over the illustration requirement for this plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Render the photograph-style conductor hand and baton as a smaller isolated cutout. Both the very bottom of the wrist cuff and the very sharp baton tip are within the inner 74% of the image. Upper, lower, left and right margins are blank pure white for at least 13% of the square. Preserve hard directional flash, pure black discrete shadows, no gray haze.

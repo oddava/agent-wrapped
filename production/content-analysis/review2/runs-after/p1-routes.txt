@@ -1,0 +1,17 @@
+scan: 202 Accepted
+onExecuteScan content flag(s): [{"content":null}]
+/api/report has content: false | has private: false | has safety: false | bytes: 149909
+25 targets x 7 methods; responses:
+    76 404 Not Found {"errorCode":"NOT_FOUND"}
+    16 404 Not Found 
+    50 405 Method Not Allowed {"errorCode":"METHOD_NOT_ALLOWED"}
+     5 405 Method Not Allowed 
+    18 403 Forbidden {"errorCode":"FORBIDDEN_AUTHORITY"}
+     3 403 Forbidden 
+     7 400 Bad Request 
+OPTIONS * -> 403 Forbidden
+scan variant {"deferForContentConsent":true}    -> 404 Not Found  {"errorCode":"NOT_FOUND"}                    | content flag: [] | report has content: false
+scan variant {"deferForContentConsent":"true"}  -> 202 Accepted   {"state":"scanning","progress":{"currentHarn | content flag: [null] | report has content: false
+scan variant {"deferForContentConsent":1}       -> 202 Accepted   {"state":"scanning","progress":{"currentHarn | content flag: [null] | report has content: false
+scan variant {"content":true}                   -> 202 Accepted   {"state":"scanning","progress":{"currentHarn | content flag: [null] | report has content: false
+scan variant {"count":true}                     -> 202 Accepted   {"state":"scanning","progress":{"currentHarn | content flag: [null] | report has content: false

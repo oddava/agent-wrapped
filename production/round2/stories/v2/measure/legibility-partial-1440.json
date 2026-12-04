@@ -1,0 +1,64 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=partial",
+ "frames": 1778,
+ "heldFrames": 1176,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ],
+  [
+   "share: coauthored",
+   23.2
+  ],
+  [
+   "share: npx coauthored",
+   23.2
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ],
+  [
+   "share: coauthored",
+   23.2
+  ],
+  [
+   "share: npx coauthored",
+   23.2
+  ]
+ ]
+}

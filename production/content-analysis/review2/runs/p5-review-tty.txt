@@ -1,0 +1,7 @@
+1 Ctrl+C mid-review          -> {"e":"SCAN_CANCELLED"} | raw restored: true | revealed so far: cobalt boundary, parser cleanup
+2 pasted "kkkkkkkkkk"        -> kept: [] | revealed: 5
+3 held K (auto-repeat)       -> kept: 5 of 5 | any pause between reveal and keep: none required
+4 abort signal mid-review    -> {"e":"The operation was aborted"} | raw restored: true
+5 input ends mid-review      -> {"hang":true} | raw mode still on: true
+6 reveal then hide all       -> kept: 0 | hidden terms still printed in output: 5 | any erase-line escape written: false
+7 arrow-up then K            -> kept: ["cobalt boundary"]

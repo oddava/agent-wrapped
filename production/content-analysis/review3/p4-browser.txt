@@ -1,0 +1,24 @@
+[no] address bar after boot: http://127.0.0.1:60431/
+[no] seal checkboxes initially: [false,false]
+[no] sample chips: ["“Please” ×66","“Thanks” ×17","“Why” ×63","“You’re absolutely right” ×262"]
+[no] seal checked at submit: false
+[no] api calls: ["/api/session 200 {}","/api/content/sample 200 {}","/api/scan 202 {\"planId\":\"plan_161bc84d51a3b7d69712f25b3217e570\",\"candidateIds\":[\"rec_01\"],\"deferForContentConsent\":true}","/api/content/consent 202 {\"planId\":\"plan_161bc84d51a3b7d69712f25b3217e570\",\"count\":false}","/api/status 200 {}","/api/status 200 {}","/api/report 200 {}"]
+[no] drawer: {"hidden":true,"htmlLength":0} | word-stat toggles: []
+[no] planted in DOM: [] | in API bodies: [] | window.__* keys: []
+[no] report.content? false private? false receipt.content? false
+[no] after back: about:blank ""
+[no] reuse of launch URL: "\n    coauthoredCouldn’t start a session.This link has expired or was already used. Links are single-use and on"
+[no] console: ["error: Failed to load resource: the server responded with a status of 401 (Unauthorized)"]
+[no] planted in CLI output: []
+[yes] address bar after boot: http://127.0.0.1:50608/
+[yes] seal checkboxes initially: [false,false]
+[yes] sample chips: ["“Please” ×66","“Thanks” ×17","“Why” ×63","“You’re absolutely right” ×262"]
+[yes] seal checked at submit: true
+[yes] api calls: ["/api/session 200 {}","/api/content/sample 200 {}","/api/scan 202 {\"planId\":\"plan_09bb91c09a9b7a92a242e941c65150d9\",\"candidateIds\":[\"rec_01\"],\"deferForContentConsent\":true}","/api/content/consent 202 {\"planId\":\"plan_09bb91c09a9b7a92a242e941c65150d9\",\"count\":true}","/api/status 200 {}","/api/status 200 {}","/api/report 200 {}","/api/content/phrases 200 {\"action\":\"list\"}"]
+[yes] drawer: {"hidden":true,"htmlLength":0} | word-stat toggles: ["Thanks10","Agent agreement60"]
+[yes] planted in DOM: [] | in API bodies: [] | window.__* keys: []
+[yes] report.content? true private? false receipt.content? true
+[yes] after back: about:blank ""
+[yes] reuse of launch URL: "\n    coauthoredCouldn’t start a session.This link has expired or was already used. Links are single-use and on"
+[yes] console: ["error: Failed to load resource: the server responded with a status of 401 (Unauthorized)"]
+[yes] planted in CLI output: []

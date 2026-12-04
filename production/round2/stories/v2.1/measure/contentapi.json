@@ -1,0 +1,27 @@
+{
+ "passed": 20,
+ "of": 20,
+ "checks": [
+  "PASS night-owl: every candidate starts hidden, no text in descriptors",
+  "PASS night-owl: keep without a reveal is refused",
+  "PASS night-owl: finalize hides everything not kept (left: kept)",
+  "PASS polyglot: every candidate starts hidden, no text in descriptors",
+  "PASS polyglot: keep without a reveal is refused",
+  "PASS polyglot: finalize hides everything not kept (left: kept)",
+  "PASS specialist: every candidate starts hidden, no text in descriptors",
+  "PASS specialist: keep without a reveal is refused",
+  "PASS specialist: finalize hides everything not kept (left: kept)",
+  "PASS partial: every candidate starts hidden, no text in descriptors",
+  "PASS partial: keep without a reveal is refused",
+  "PASS partial: finalize hides everything not kept (left: kept)",
+  "PASS starter: every candidate starts hidden, no text in descriptors",
+  "PASS starter: keep without a reveal is refused",
+  "PASS starter: finalize hides everything not kept (left: kept)",
+  "PASS L3: hiding \"still failing\" drops 6 related candidates, keeps unrelated ones",
+  "PASS live + 404: review unavailable",
+  "PASS live + 404: finalize keeps nothing and does not throw",
+  "PASS live + 404: no further requests after the first 404",
+  "PASS live: finalize hides the unkept server-side (b,c) and reads kept from /api/report"
+ ],
+ "failed": []
+}

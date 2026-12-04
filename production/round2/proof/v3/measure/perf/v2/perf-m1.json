@@ -1,0 +1,661 @@
+{
+ "hostCpuBusyPct": 25,
+ "occluded1HzFrames": 0,
+ "id": "m1",
+ "config": {
+  "w": 390,
+  "h": 844,
+  "dpr": 3,
+  "cpu": 1,
+  "mobile": true
+ },
+ "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "period": 6,
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "all": {
+  "frames": 4253,
+  "wallSec": 28.04,
+  "fps": 151.7,
+  "gap": {
+   "n": 4253,
+   "p50": 6.1,
+   "p95": 12.1,
+   "p99": 18.2,
+   "max": 109.2
+  },
+  "js": {
+   "n": 4253,
+   "p50": 0.6,
+   "p95": 1.4,
+   "p99": 2.2,
+   "max": 4.7
+  },
+  "frameTask": {
+   "n": 4054,
+   "p50": 1.88,
+   "p95": 4.52,
+   "p99": 6.32,
+   "max": 17.59
+  },
+  "frameCpu": {
+   "n": 4054,
+   "p50": 1.85,
+   "p95": 4.67,
+   "p99": 6.27,
+   "max": 15.97
+  },
+  "over17": 60,
+  "over25": 10,
+  "over50": 2
+ },
+ "segments": [
+  {
+   "n": "A opening",
+   "frames": 1083,
+   "fps": 135.4,
+   "gap": {
+    "n": 1083,
+    "p50": 6.1,
+    "p95": 12.2,
+    "p99": 18.3,
+    "max": 42.4
+   },
+   "js": {
+    "n": 1083,
+    "p50": 0.8,
+    "p95": 1.6,
+    "p99": 2.1,
+    "max": 4.4
+   }
+  },
+  {
+   "n": "B guess",
+   "frames": 648,
+   "fps": 162,
+   "gap": {
+    "n": 648,
+    "p50": 6.1,
+    "p95": 6.2,
+    "p99": 12.1,
+    "max": 18.1
+   },
+   "js": {
+    "n": 648,
+    "p50": 1.1,
+    "p95": 1.9,
+    "p99": 2.4,
+    "max": 4.7
+   }
+  },
+  {
+   "n": "C reveal",
+   "frames": 913,
+   "fps": 152.2,
+   "gap": {
+    "n": 913,
+    "p50": 6.1,
+    "p95": 12.1,
+    "p99": 12.2,
+    "max": 109.2
+   },
+   "js": {
+    "n": 913,
+    "p50": 0.6,
+    "p95": 1,
+    "p99": 1.4,
+    "max": 2.5
+   }
+  },
+  {
+   "n": "D night",
+   "frames": 1287,
+   "fps": 160.9,
+   "gap": {
+    "n": 1287,
+    "p50": 6.1,
+    "p95": 6.2,
+    "p99": 6.3,
+    "max": 109
+   },
+   "js": {
+    "n": 1287,
+    "p50": 0.5,
+    "p95": 0.8,
+    "p99": 2.3,
+    "max": 4.4
+   }
+  }
+ ],
+ "worst": [
+  {
+   "t": 12.295471666678587,
+   "gap": 109.2,
+   "js": 1.3
+  },
+  {
+   "t": 18.13381566666667,
+   "gap": 109,
+   "js": 0.9
+  },
+  {
+   "t": 19.062396666654745,
+   "gap": 48.4,
+   "js": 1.1
+  },
+  {
+   "t": 1.755014666618983,
+   "gap": 42.4,
+   "js": 1
+  },
+  {
+   "t": 1.9615436666428248,
+   "gap": 42.3,
+   "js": 1.2
+  },
+  {
+   "t": 3.198971666702429,
+   "gap": 36.3,
+   "js": 1.3
+  },
+  {
+   "t": 5.481864666678587,
+   "gap": 36.2,
+   "js": 1.5
+  },
+  {
+   "t": 5.565366666678587,
+   "gap": 30.4,
+   "js": 1.5
+  },
+  {
+   "t": 1.5802836667143503,
+   "gap": 30.4,
+   "js": 1.1
+  },
+  {
+   "t": 1.5460806666666667,
+   "gap": 30.3,
+   "js": 1
+  },
+  {
+   "t": 4.037430666678587,
+   "gap": 24.3,
+   "js": 0.5
+  },
+  {
+   "t": 6.141764666690508,
+   "gap": 24.3,
+   "js": 1.1
+  }
+ ],
+ "long": {
+  "count": 1,
+  "max": 61,
+  "list": [
+   {
+    "atSec": 0.02,
+    "ms": 61
+   }
+  ],
+  "beforeStart": [
+   212,
+   66
+  ]
+ },
+ "loaf": {
+  "count": 3
+ },
+ "heap": {
+  "startAfterGcMB": 2.65,
+  "peakMB": 10.48,
+  "endAfterGcMB": 4.15
+ },
+ "dom": {
+  "elementsMin": 140,
+  "elementsMax": 749,
+  "series": [
+   [
+    0.32158366666666666,
+    186,
+    1
+   ],
+   [
+    0.8250206667024294,
+    188,
+    1
+   ],
+   [
+    1.3337426666905083,
+    188,
+    1
+   ],
+   [
+    1.8352026666905086,
+    222,
+    1
+   ],
+   [
+    2.346176666690509,
+    234,
+    1
+   ],
+   [
+    2.8554346666785873,
+    283,
+    1
+   ],
+   [
+    3.3665746666666663,
+    283,
+    1
+   ],
+   [
+    3.885493666678588,
+    283,
+    1
+   ],
+   [
+    4.40044666670243,
+    207,
+    1
+   ],
+   [
+    4.903682666690507,
+    207,
+    1
+   ],
+   [
+    5.400670666666666,
+    288,
+    1
+   ],
+   [
+    5.909751666690508,
+    288,
+    1
+   ],
+   [
+    6.4192216666905075,
+    322,
+    1
+   ],
+   [
+    6.927719666690509,
+    322,
+    1
+   ],
+   [
+    7.436954666678588,
+    325,
+    1
+   ],
+   [
+    7.945745666714351,
+    325,
+    1
+   ],
+   [
+    8.449023666642825,
+    306,
+    1
+   ],
+   [
+    8.95792566667859,
+    306,
+    1
+   ],
+   [
+    9.466972666702429,
+    306,
+    1
+   ],
+   [
+    9.976095666666668,
+    306,
+    1
+   ],
+   [
+    10.479121666666664,
+    332,
+    1
+   ],
+   [
+    10.98223966669051,
+    288,
+    1
+   ],
+   [
+    11.491193666666668,
+    279,
+    1
+   ],
+   [
+    11.994245666690512,
+    283,
+    1
+   ],
+   [
+    12.503387666630905,
+    254,
+    1
+   ],
+   [
+    13.00873466669051,
+    236,
+    1
+   ],
+   [
+    13.517358666654747,
+    236,
+    1
+   ],
+   [
+    14.023339666666667,
+    241,
+    1
+   ],
+   [
+    14.532900666630905,
+    241,
+    1
+   ],
+   [
+    15.040184666666667,
+    241,
+    1
+   ],
+   [
+    15.543762666666664,
+    241,
+    1
+   ],
+   [
+    16.051960666654747,
+    247,
+    1
+   ],
+   [
+    16.558170666666673,
+    247,
+    1
+   ],
+   [
+    17.060798666654744,
+    142,
+    1
+   ],
+   [
+    17.563870666678586,
+    140,
+    1
+   ],
+   [
+    18.024572666642825,
+    731,
+    1
+   ],
+   [
+    18.57592866667859,
+    731,
+    1
+   ],
+   [
+    19.085388666654744,
+    749,
+    1
+   ],
+   [
+    19.60042166667859,
+    749,
+    1
+   ],
+   [
+    20.11571266669051,
+    743,
+    1
+   ],
+   [
+    20.630948666678588,
+    745,
+    1
+   ],
+   [
+    21.139836666630902,
+    671,
+    1
+   ],
+   [
+    21.655295666630902,
+    671,
+    1
+   ],
+   [
+    22.164142666666667,
+    671,
+    1
+   ],
+   [
+    22.673392666630907,
+    655,
+    1
+   ],
+   [
+    23.176136666666668,
+    663,
+    1
+   ],
+   [
+    23.678924666654748,
+    663,
+    1
+   ],
+   [
+    24.197018666678588,
+    645,
+    1
+   ],
+   [
+    24.697260666690507,
+    645,
+    1
+   ],
+   [
+    25.20627266671435,
+    645,
+    1
+   ],
+   [
+    25.71519966666667,
+    645,
+    1
+   ],
+   [
+    26,
+    645,
+    1
+   ]
+  ],
+  "counters": {
+   "documents": 1,
+   "nodes": 744,
+   "jsEventListeners": 42
+  }
+ },
+ "audio": {
+  "state": "running",
+  "base": 0.01,
+  "out": 0.048
+ },
+ "cdpDeltas": {
+  "ScriptDuration": 3.17,
+  "LayoutDuration": 1.04,
+  "RecalcStyleDuration": 0.58,
+  "TaskDuration": 8.95
+ },
+ "breakdown": {
+  "FunctionCall": {
+   "count": 4072,
+   "totalMs": 3226,
+   "p95": 1.49,
+   "max": 60.28
+  },
+  "ParseHTML": {
+   "count": 7954,
+   "totalMs": 410,
+   "p95": 0.15,
+   "max": 1.53
+  },
+  "UpdateLayoutTree": {
+   "count": 4056,
+   "totalMs": 576,
+   "p95": 0.49,
+   "max": 2.41
+  },
+  "Layout": {
+   "count": 3130,
+   "totalMs": 1004,
+   "p95": 2.25,
+   "max": 10.02
+  },
+  "PrePaint": {
+   "count": 7259,
+   "totalMs": 388,
+   "p95": 0.17,
+   "max": 0.61
+  },
+  "Paint": {
+   "count": 6080,
+   "totalMs": 1016,
+   "p95": 0.28,
+   "max": 0.62
+  },
+  "Layerize": {
+   "count": 4055,
+   "totalMs": 850,
+   "p95": 0.43,
+   "max": 0.72
+  },
+  "Commit": {
+   "count": 4055,
+   "totalMs": 408,
+   "p95": 0.2,
+   "max": 0.44
+  },
+  "RasterTask": {
+   "count": 9183,
+   "totalMs": 2148,
+   "p95": 1.19,
+   "max": 9.02
+  },
+  "ImageDecodeTask": {
+   "count": 0,
+   "totalMs": 0,
+   "p95": null,
+   "max": null
+  },
+  "MinorGC": {
+   "count": 336,
+   "totalMs": 106,
+   "p95": 0.46,
+   "max": 0.69
+  },
+  "MajorGC": {
+   "count": 15,
+   "totalMs": 47,
+   "p95": 7.49,
+   "max": 7.49
+  }
+ },
+ "threadBusyMs": {
+  "CrBrowserMain": 179,
+  "PerfettoTrace": 21,
+  "CrRendererMain": 8971,
+  "DevToolsPipeHandlerWriteThread": 3,
+  "Chrome_IOThread": 10,
+  "Chrome_ChildIOThread": 192,
+  "CrGpuMain": 15571,
+  "ThreadPoolServiceThread": 3,
+  "Compositor": 2401,
+  "VizCompositorThread": 1337,
+  "GpuVSyncThread": 26900,
+  "MemoryInfra": 1,
+  "GpuWatchdog": 0
+ },
+ "requests": [
+  {
+   "url": "/prototypes/round2-proof/v2/index.html",
+   "bytes": 1754
+  },
+  {
+   "url": "/prototypes/round2-proof/v2/proof.css",
+   "bytes": 3500
+  },
+  {
+   "url": "/prototypes/round2-proof/v2/main.js",
+   "bytes": 40207
+  },
+  {
+   "url": "/@react-refresh",
+   "bytes": 118969
+  },
+  {
+   "url": "/@vite/client",
+   "bytes": 224035
+  },
+  {
+   "url": "/prototypes/round2-proof/v2/render.js",
+   "bytes": 5253
+  },
+  {
+   "url": "/prototypes/round2-proof/v2/data.js",
+   "bytes": 7607
+  },
+  {
+   "url": "/prototypes/round2-proof/v2/scene.js",
+   "bytes": 181185
+  },
+  {
+   "url": "/prototypes/round2-proof/fonts/Archivo-VF.woff2",
+   "bytes": 60240
+  },
+  {
+   "url": "/prototypes/round2-proof/fonts/MartianMono-VF.woff2",
+   "bytes": 23420
+  },
+  {
+   "url": "/prototypes/round2-characters/objects.js",
+   "bytes": 8173
+  },
+  {
+   "url": "/prototypes/round2-characters/kit.js",
+   "bytes": 19111
+  },
+  {
+   "url": "/prototypes/lab/shared/motion.js",
+   "bytes": 13249
+  },
+  {
+   "url": "/prototypes/round2-characters/cast.js",
+   "bytes": 108517
+  },
+  {
+   "url": "/prototypes/round2-characters/glyphs-dela.js",
+   "bytes": 16416
+  },
+  {
+   "url": "/prototypes/round2-proof/fonts/DelaGothicOne-subset.woff2",
+   "bytes": 4308
+  },
+  {
+   "url": "/production/fixtures/night-owl.json",
+   "bytes": 150002
+  },
+  {
+   "url": "/production/round2/music/shortcut-parade.ogg",
+   "bytes": 452096
+  }
+ ]
+}

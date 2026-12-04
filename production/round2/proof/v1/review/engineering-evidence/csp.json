@@ -1,0 +1,95 @@
+{
+ "csp": "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'",
+ "realServer": {
+  "csp": [],
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "A network error occurred.",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "bad": [
+   "404 /assets/Archivo-VF-DuIT1y7V.ttf",
+   "404 /assets/DelaGothicOne-Regular-CDTM2190.ttf",
+   "404 /assets/MartianMono-VF-Diap2Vfn.ttf",
+   "404 /production/round2/music/shortcut-parade.ogg",
+   "404 /production/round2/music/shortcut-parade.wav",
+   "404 /production/round2/music/shortcut-parade.ogg",
+   "404 /production/round2/music/shortcut-parade.wav",
+   "404 /production/round2/music/shortcut-parade.ogg",
+   "404 /production/round2/music/shortcut-parade.wav"
+  ],
+  "external": [],
+  "headers": true,
+  "state": {
+   "svgNodes": 3,
+   "fonts": [
+    "Dela:error",
+    "Archivo:error",
+    "Martian:error",
+    "DotGothic:unloaded"
+   ],
+   "svgStyleAttrs": 0,
+   "styleAttrEls": [],
+   "sources": 0,
+   "hud": "",
+   "grain": "url(\"http://127.0.0.1:62364/assets/fine-grain-D16Zv9R6.png\")"
+  }
+ },
+ "staticFullPlayback": {
+  "csp": [],
+  "errors": [],
+  "bad": [],
+  "external": [],
+  "headers": true,
+  "state": {
+   "svgNodes": 50,
+   "fonts": [
+    "Dela:loaded",
+    "Archivo:loaded",
+    "Martian:loaded",
+    "DotGothic:unloaded"
+   ],
+   "svgStyleAttrs": 0,
+   "styleAttrEls": [
+    "BODY.",
+    "DIV#frame.",
+    "DIV.grain"
+   ],
+   "sources": 4,
+   "hud": "shortcut-parade · 1.35 s · space · ←/→ beat · M mute · R restart",
+   "grain": "url(\"http://127.0.0.1:53087/assets/fine-grain-D16Zv9R6.png\")"
+  }
+ },
+ "staticReduced": {
+  "csp": [],
+  "errors": [],
+  "bad": [],
+  "external": [],
+  "headers": true,
+  "state": {
+   "svgNodes": 16,
+   "fonts": [
+    "Dela:loaded",
+    "Archivo:loaded",
+    "Martian:loaded",
+    "DotGothic:unloaded"
+   ],
+   "svgStyleAttrs": 0,
+   "styleAttrEls": [
+    "BODY.",
+    "DIV#frame.",
+    "DIV.grain"
+   ],
+   "sources": 4,
+   "hud": "shortcut-parade · 1.13 s · reduced motion · space · ←/→ beat · M mute · R restart",
+   "grain": "url(\"http://127.0.0.1:53087/assets/fine-grain-D16Zv9R6.png\")"
+  }
+ }
+}

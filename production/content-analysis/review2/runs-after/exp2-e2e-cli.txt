@@ -1,0 +1,18 @@
+confirm only: status 0 content key: false
+confirm + confirm-content (no --content): content key: false
+--content without --confirm-content (non-TTY): status 1 "Word counting requires --content --confirm-content in a non-interactive run."
+default export (--content)                   leaks: none
+export --include-private-phrases             leaks: none
+stderr notice: "--include-private-phrases requires an interactive terminal review."
+--include-private-phrases (non-TTY): status 1 | stdout bytes 0
+exported private terms: (none)
+receipt.content.rawBytesPersisted in that same export: (no export written)
+candidates a TTY review would offer          leaks: none
+review candidates: as deploy | login as deploy | the failing | fix the failing
+
+non-content fields that differ between content off and on: 3
+   report.generatedAtIso: "2026-12-04T13:03:06.440Z" -> "2026-12-04T13:03:08.495Z"
+   report.mainEvent.cvrTranscript.3.entry: "What happened? We genuinely don't know. We didn't look." -> "What happened? We genuinely don't know. We only counted."
+   report.mainEvent.punchline: "What happened? We genuinely don't know. We didn't look." -> "What happened? We genuinely don't know. We only counted."
+
+temp dir after runs (should be empty): []

@@ -1,0 +1,17 @@
+K2-TODO
+Date: 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable)
+Operator pick: v3.png
+All retained source PNGs are unmodified. Colour values were sampled from the source. Unresolved constraints are listed below.
+
+v1.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F4F0E9, #F3F0E9, #F4F0EA, #F3EFE9, #F4EFE9.
+Retries submitted: 1. Retained attempt: 2.
+Source RGB fills vary slightly from the specified ink and ground. The six three-tier bodies are joined. A few arm poses extend beyond the approximate 15 percent target.
+
+v2.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F3EFE9, #F3F0EA, #F3F0E9, #F4F0EA, #F3EFEA.
+Retries submitted: 1. Retained attempt: 2.
+Source RGB fills vary slightly from the specified ink and ground. The slab edges are soft and close to capsule shapes. Some feet are slightly long.
+
+v3.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F4F0E9, #F3F0E9, #F3EFE9, #F4EFE9, #F4F0EA.
+Retries submitted: 1. Retained attempt: 2.
+Source RGB fills vary slightly from the specified ink and ground. Stepped tiers stay joined and read mainly through silhouette. A couple of tiny seam shadows are visible at full size.

@@ -1,0 +1,72 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=polyglot",
+ "frames": 2122,
+ "heldFrames": 1386,
+ "overlapFrames": 109,
+ "heldOverlapFrames": 84,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [
+  {
+   "pair": "identity/: Twilight × Nomad",
+   "from": 1.52,
+   "to": 8.72,
+   "frames": 109,
+   "held": false
+  }
+ ],
+ "clipped": [],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "harnesses: of prompts",
+   22.5
+  ],
+  [
+   "harnesses: 142 sessions · 96 days",
+   22.5
+  ],
+  [
+   "harnesses: 81 sessions · 70 days",
+   22.5
+  ],
+  [
+   "harnesses: 59 sessions · 53 days",
+   22.5
+  ],
+  [
+   "harnesses: 39 sessions · 37 days",
+   22.5
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "harnesses: of prompts",
+   22.5
+  ],
+  [
+   "harnesses: 81 sessions · 70 days",
+   22.5
+  ],
+  [
+   "harnesses: 59 sessions · 53 days",
+   22.5
+  ],
+  [
+   "harnesses: 39 sessions · 37 days",
+   22.5
+  ],
+  [
+   "crew: CURL",
+   22.5
+  ]
+ ]
+}

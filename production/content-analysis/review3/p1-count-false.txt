@@ -1,0 +1,21 @@
+session contentUi: true | bootstrap reuse: 401 Unauthorized
+phrases before scan: 409 Conflict | consent before defer: 409 Conflict
+deferred scan: 202 Accepted awaiting-content-consent
+report while awaiting seal: 409 Conflict | phrases while awaiting: 409 Conflict
+  consent with no token: 401 Unauthorized
+  consent with cross-site fetch-site: 403 Forbidden
+  consent with same-site fetch-site: 403 Forbidden
+  consent with evil origin: 403 Forbidden
+  consent with localhost origin: 403 Forbidden
+  consent with rebind host: 403 Forbidden
+  consent with localhost host: 403 Forbidden
+  consent with text/plain: 415 Unsupported Media Type
+  consent with no origin: 403 Forbidden
+state still awaiting: awaiting-content-consent
+consent count=false: 202 Accepted scanning 
+final state: ready
+consent replay after ready: 409 Conflict | rescan after ready: 409 Conflict
+report: 200 OK content? false private? false receipt.content? false planted in report: []
+list: 409 Conflict {"errorCode":"CONTENT_NOT_READY"}
+(metadata-only run) done
+cli exited; stderr tail: "  (Prefer terminal-only mode? Run with --terminal. Press Ctrl+C to close.) /  /   coauthored exited (0) — Local readout complete. / "

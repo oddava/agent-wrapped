@@ -1,0 +1,648 @@
+{
+  "seed": 72619,
+  "sampleRate": 48000,
+  "durationSamples": 6045713,
+  "transitions": [
+    {
+      "slide": "compact",
+      "section": "intro",
+      "tap": 0,
+      "picture": 0,
+      "apply": 0,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.74,
+        "bass": 0.95,
+        "harmony": 1,
+        "lead": 0.85
+      }
+    },
+    {
+      "slide": "ourturn",
+      "section": "intro",
+      "tap": 238147,
+      "picture": 240000,
+      "apply": 240000,
+      "changed": false,
+      "accent": "ourturn",
+      "layers": {
+        "drums": 0.91,
+        "bass": 0.98,
+        "harmony": 1,
+        "lead": 0.94
+      }
+    },
+    {
+      "slide": "summary",
+      "section": "intro",
+      "tap": 450149,
+      "picture": 464000,
+      "apply": 464000,
+      "changed": false,
+      "accent": "stomp",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.98,
+        "lead": 0.92
+      }
+    },
+    {
+      "slide": "harnesses",
+      "section": "groove",
+      "tap": 670146,
+      "picture": 672000,
+      "apply": 704000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.86,
+        "bass": 0.94,
+        "harmony": 1,
+        "lead": 0.79
+      }
+    },
+    {
+      "slide": "quiz",
+      "section": "tension",
+      "tap": 926460,
+      "picture": 928000,
+      "apply": 960000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.87,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.44
+      }
+    },
+    {
+      "slide": "reveal",
+      "section": "chorus",
+      "tap": 1272960,
+      "picture": 1280000,
+      "apply": 1280000,
+      "changed": true,
+      "accent": "reveal",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "soclose",
+      "section": "tension",
+      "tap": 1533853,
+      "picture": 1536000,
+      "apply": 1536000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.69,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.16
+      }
+    },
+    {
+      "slide": "crew",
+      "section": "groove",
+      "tap": 1762396,
+      "picture": 1776000,
+      "apply": 1792000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.95,
+        "lead": 0.92
+      }
+    },
+    {
+      "slide": "orchestra",
+      "section": "groove",
+      "tap": 1979387,
+      "picture": 1984000,
+      "apply": 1984000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 0.98,
+        "harmony": 0.97,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "pilot",
+      "section": "groove",
+      "tap": 2226307,
+      "picture": 2240000,
+      "apply": 2240000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.86,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.78
+      }
+    },
+    {
+      "slide": "bounce",
+      "section": "groove",
+      "tap": 2468660,
+      "picture": 2480000,
+      "apply": 2480000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.96,
+        "lead": 0.78
+      }
+    },
+    {
+      "slide": "phrases",
+      "section": "groove",
+      "tap": 2724458,
+      "picture": 2736000,
+      "apply": 2736000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.59,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.29
+      }
+    },
+    {
+      "slide": "c0",
+      "section": "groove",
+      "tap": 2902421,
+      "picture": 2912000,
+      "apply": 2912000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.7,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.42
+      }
+    },
+    {
+      "slide": "c1",
+      "section": "tension",
+      "tap": 3093268,
+      "picture": 3104000,
+      "apply": 3136000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.63,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.19
+      }
+    },
+    {
+      "slide": "c1b",
+      "section": "tension",
+      "tap": 3317606,
+      "picture": 3328000,
+      "apply": 3328000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.63,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.19
+      }
+    },
+    {
+      "slide": "c2",
+      "section": "tension",
+      "tap": 3514626,
+      "picture": 3520000,
+      "apply": 3520000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.47,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.08
+      }
+    },
+    {
+      "slide": "c3",
+      "section": "tension",
+      "tap": 3718962,
+      "picture": 3728000,
+      "apply": 3728000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.62,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.33
+      }
+    },
+    {
+      "slide": "c4",
+      "section": "tension",
+      "tap": 3972913,
+      "picture": 3984000,
+      "apply": 3984000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.6,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.13
+      }
+    },
+    {
+      "slide": "c5",
+      "section": "tension",
+      "tap": 4220798,
+      "picture": 4224000,
+      "apply": 4224000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.68,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.14
+      }
+    },
+    {
+      "slide": "c6",
+      "section": "tension",
+      "tap": 4396192,
+      "picture": 4400000,
+      "apply": 4400000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.49,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.1
+      }
+    },
+    {
+      "slide": "mainevent",
+      "section": "tension",
+      "tap": 4577343,
+      "picture": 4592000,
+      "apply": 4592000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.88,
+        "bass": 0.97,
+        "harmony": 1,
+        "lead": 0.66
+      }
+    },
+    {
+      "slide": "nightshift",
+      "section": "night",
+      "tap": 4757043,
+      "picture": 4768000,
+      "apply": 4800000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.9,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.82
+      }
+    },
+    {
+      "slide": "night",
+      "section": "night",
+      "tap": 5023007,
+      "picture": 5024000,
+      "apply": 5024000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.93,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.86
+      }
+    },
+    {
+      "slide": "talk",
+      "section": "night",
+      "tap": 5352320,
+      "picture": 5360000,
+      "apply": 5360000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.85,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.54
+      }
+    },
+    {
+      "slide": "identity",
+      "section": "chorus",
+      "tap": 5565180,
+      "picture": 5568000,
+      "apply": 5568000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "share",
+      "section": "chorus",
+      "tap": 5779015,
+      "picture": 5792000,
+      "apply": 5792000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.87,
+        "bass": 0.96,
+        "harmony": 1,
+        "lead": 0.87
+      }
+    }
+  ],
+  "cues": [
+    {
+      "sample": 240000,
+      "name": "ourturn"
+    },
+    {
+      "sample": 464000,
+      "name": "stomp"
+    },
+    {
+      "sample": 512000,
+      "name": "stomp"
+    },
+    {
+      "sample": 688000,
+      "name": "fill → groove"
+    },
+    {
+      "sample": 944000,
+      "name": "fill → tension"
+    },
+    {
+      "sample": 1248000,
+      "name": "guess-high"
+    },
+    {
+      "sample": 1280000,
+      "name": "reveal"
+    },
+    {
+      "sample": 1584000,
+      "name": "soclose"
+    },
+    {
+      "sample": 1776000,
+      "name": "fill → groove"
+    },
+    {
+      "sample": 2912000,
+      "name": "dialogue-card"
+    },
+    {
+      "sample": 3120000,
+      "name": "fill → tension"
+    },
+    {
+      "sample": 3552000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3560000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3568000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3576000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3584000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3592000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3600000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3608000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3616000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3624000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 3632000,
+      "name": "ledger-tick"
+    },
+    {
+      "sample": 4048000,
+      "name": "jar-coin"
+    },
+    {
+      "sample": 4224000,
+      "name": "review-split"
+    },
+    {
+      "sample": 4464000,
+      "name": "why-clock"
+    },
+    {
+      "sample": 4784000,
+      "name": "fill → night"
+    },
+    {
+      "sample": 5344000,
+      "name": "shutter"
+    },
+    {
+      "sample": 5408000,
+      "name": "stinger"
+    },
+    {
+      "sample": 5680000,
+      "name": "identity"
+    }
+  ],
+  "loudnessLufsShort": [
+    -16.3,
+    -10.9
+  ],
+  "truePeakDbtp": -1.5,
+  "transitionDeltaLu": [
+    {
+      "slide": "ourturn",
+      "maxDeltaLu": 0.5,
+      "accent": true
+    },
+    {
+      "slide": "summary",
+      "maxDeltaLu": 0.20000000000000107,
+      "accent": true
+    },
+    {
+      "slide": "harnesses",
+      "maxDeltaLu": 1.3000000000000007,
+      "accent": false
+    },
+    {
+      "slide": "quiz",
+      "maxDeltaLu": 0.9000000000000004,
+      "accent": false
+    },
+    {
+      "slide": "reveal",
+      "maxDeltaLu": 5.100000000000001,
+      "accent": true
+    },
+    {
+      "slide": "soclose",
+      "maxDeltaLu": 3.200000000000001,
+      "accent": true
+    },
+    {
+      "slide": "crew",
+      "maxDeltaLu": 2.0,
+      "accent": false
+    },
+    {
+      "slide": "orchestra",
+      "maxDeltaLu": 0.29999999999999893,
+      "accent": false
+    },
+    {
+      "slide": "pilot",
+      "maxDeltaLu": 0.5,
+      "accent": false
+    },
+    {
+      "slide": "bounce",
+      "maxDeltaLu": 0.29999999999999893,
+      "accent": false
+    },
+    {
+      "slide": "phrases",
+      "maxDeltaLu": 1.1999999999999993,
+      "accent": false
+    },
+    {
+      "slide": "c0",
+      "maxDeltaLu": 0.3999999999999986,
+      "accent": true
+    },
+    {
+      "slide": "c1",
+      "maxDeltaLu": 0.40000000000000036,
+      "accent": false
+    },
+    {
+      "slide": "c1b",
+      "maxDeltaLu": 0.29999999999999893,
+      "accent": false
+    },
+    {
+      "slide": "c2",
+      "maxDeltaLu": 0.6000000000000014,
+      "accent": true
+    },
+    {
+      "slide": "c3",
+      "maxDeltaLu": 0.3000000000000007,
+      "accent": false
+    },
+    {
+      "slide": "c4",
+      "maxDeltaLu": 0.5,
+      "accent": true
+    },
+    {
+      "slide": "c5",
+      "maxDeltaLu": 0.40000000000000036,
+      "accent": true
+    },
+    {
+      "slide": "c6",
+      "maxDeltaLu": 0.29999999999999893,
+      "accent": true
+    },
+    {
+      "slide": "mainevent",
+      "maxDeltaLu": 0.20000000000000107,
+      "accent": false
+    },
+    {
+      "slide": "nightshift",
+      "maxDeltaLu": 0.5999999999999996,
+      "accent": false
+    },
+    {
+      "slide": "night",
+      "maxDeltaLu": 0.5,
+      "accent": false
+    },
+    {
+      "slide": "talk",
+      "maxDeltaLu": 0.40000000000000036,
+      "accent": true
+    },
+    {
+      "slide": "identity",
+      "maxDeltaLu": 5.299999999999999,
+      "accent": true
+    },
+    {
+      "slide": "share",
+      "maxDeltaLu": 0.7000000000000011,
+      "accent": false
+    }
+  ],
+  "truePeakBeforeSafetyDbtp": -0.59
+}

@@ -1,0 +1,4 @@
+[total budget exhausted] thrown: CONTENT_ANALYSIS_UNAVAILABLE | plant in export: false
+    differs from metadata-only: report.receipt.contentNote: undefined -> "CONTENT_ANALYSIS_UNAVAILABLE"
+[analyzer disabled mid-run (sink throw)] thrown: CONTENT_ANALYSIS_UNAVAILABLE | plant in export: false
+    differs from metadata-only: report.receipt.contentNote: undefined -> "CONTENT_ANALYSIS_UNAVAILABLE"

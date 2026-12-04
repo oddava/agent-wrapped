@@ -1,0 +1,5 @@
+night-owl	e5d59f9d396493d8	deterministic
+polyglot	f0fd0e13a126ac57	deterministic
+starter	8d46745885583eab	deterministic
+specialist	3f659894a0adf50d	deterministic
+partial	c83d37ac261ad0dc	deterministic

@@ -1,0 +1,276 @@
+{
+  "seed": 72619,
+  "sampleRate": 48000,
+  "durationSamples": 2788458,
+  "transitions": [
+    {
+      "slide": "ourturn",
+      "section": "intro",
+      "tap": 0,
+      "picture": 0,
+      "apply": 0,
+      "changed": true,
+      "accent": "ourturn",
+      "layers": {
+        "drums": 0.91,
+        "bass": 0.98,
+        "harmony": 1,
+        "lead": 0.94
+      }
+    },
+    {
+      "slide": "summary",
+      "section": "intro",
+      "tap": 238147,
+      "picture": 240000,
+      "apply": 240000,
+      "changed": false,
+      "accent": "stomp",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.98,
+        "lead": 0.92
+      }
+    },
+    {
+      "slide": "harnesses",
+      "section": "groove",
+      "tap": 450149,
+      "picture": 464000,
+      "apply": 512000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.86,
+        "bass": 0.94,
+        "harmony": 1,
+        "lead": 0.79
+      }
+    },
+    {
+      "slide": "quiz",
+      "section": "tension",
+      "tap": 718146,
+      "picture": 720000,
+      "apply": 768000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.87,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.44
+      }
+    },
+    {
+      "slide": "reveal",
+      "section": "chorus",
+      "tap": 1080960,
+      "picture": 1088000,
+      "apply": 1088000,
+      "changed": true,
+      "accent": "reveal",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "crew",
+      "section": "groove",
+      "tap": 1310460,
+      "picture": 1312000,
+      "apply": 1344000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.95,
+        "lead": 0.92
+      }
+    },
+    {
+      "slide": "pilot",
+      "section": "groove",
+      "tap": 1597853,
+      "picture": 1600000,
+      "apply": 1600000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.86,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.78
+      }
+    },
+    {
+      "slide": "mainevent",
+      "section": "tension",
+      "tap": 1826396,
+      "picture": 1840000,
+      "apply": 1856000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.88,
+        "bass": 0.97,
+        "harmony": 1,
+        "lead": 0.66
+      }
+    },
+    {
+      "slide": "talk",
+      "section": "night",
+      "tap": 2043387,
+      "picture": 2048000,
+      "apply": 2048000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.85,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.54
+      }
+    },
+    {
+      "slide": "identity",
+      "section": "chorus",
+      "tap": 2290307,
+      "picture": 2304000,
+      "apply": 2304000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "share",
+      "section": "chorus",
+      "tap": 2532660,
+      "picture": 2544000,
+      "apply": 2544000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.87,
+        "bass": 0.96,
+        "harmony": 1,
+        "lead": 0.87
+      }
+    }
+  ],
+  "cues": [
+    {
+      "sample": 0,
+      "name": "ourturn"
+    },
+    {
+      "sample": 240000,
+      "name": "stomp"
+    },
+    {
+      "sample": 288000,
+      "name": "stomp"
+    },
+    {
+      "sample": 496000,
+      "name": "fill → groove"
+    },
+    {
+      "sample": 752000,
+      "name": "fill → tension"
+    },
+    {
+      "sample": 1056000,
+      "name": "guess-high"
+    },
+    {
+      "sample": 1088000,
+      "name": "reveal"
+    },
+    {
+      "sample": 1328000,
+      "name": "fill → groove"
+    },
+    {
+      "sample": 1840000,
+      "name": "fill → tension"
+    },
+    {
+      "sample": 2096000,
+      "name": "stinger"
+    },
+    {
+      "sample": 2376000,
+      "name": "identity"
+    }
+  ],
+  "loudnessLufsShort": [
+    -16.1,
+    -10.8
+  ],
+  "truePeakDbtp": -1.5,
+  "transitionDeltaLu": [
+    {
+      "slide": "summary",
+      "maxDeltaLu": 0.1999999999999993,
+      "accent": true
+    },
+    {
+      "slide": "harnesses",
+      "maxDeltaLu": 1.299999999999999,
+      "accent": false
+    },
+    {
+      "slide": "quiz",
+      "maxDeltaLu": 0.5999999999999996,
+      "accent": false
+    },
+    {
+      "slide": "reveal",
+      "maxDeltaLu": 4.9,
+      "accent": true
+    },
+    {
+      "slide": "crew",
+      "maxDeltaLu": 1.9000000000000004,
+      "accent": false
+    },
+    {
+      "slide": "pilot",
+      "maxDeltaLu": 0.3000000000000007,
+      "accent": false
+    },
+    {
+      "slide": "mainevent",
+      "maxDeltaLu": 0.6000000000000014,
+      "accent": false
+    },
+    {
+      "slide": "talk",
+      "maxDeltaLu": 0.5999999999999996,
+      "accent": true
+    },
+    {
+      "slide": "identity",
+      "maxDeltaLu": 5.300000000000001,
+      "accent": true
+    },
+    {
+      "slide": "share",
+      "maxDeltaLu": 0.40000000000000036,
+      "accent": false
+    }
+  ],
+  "truePeakBeforeSafetyDbtp": 1.33
+}

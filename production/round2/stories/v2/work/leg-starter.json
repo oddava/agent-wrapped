@@ -1,0 +1,72 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=starter",
+ "frames": 1716,
+ "heldFrames": 1109,
+ "overlapFrames": 96,
+ "heldOverlapFrames": 72,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [
+  {
+   "pair": "identity/: Provisional × Rookie Card",
+   "from": 1.52,
+   "to": 7.92,
+   "frames": 96,
+   "held": false
+  }
+ ],
+ "clipped": [],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: tokens written",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: tokens written",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ]
+ ]
+}

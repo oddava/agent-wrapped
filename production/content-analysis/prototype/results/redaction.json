@@ -1,0 +1,208 @@
+{
+  "positives": {
+    "total": 864,
+    "caught": 864,
+    "missed": 0,
+    "recall": 1
+  },
+  "negatives": {
+    "total": 40,
+    "falsePositives": 1,
+    "examples": [
+      {
+        "text": "is it O(n log n) or O(n^2)",
+        "cause": "whole line classified as code",
+        "survived": ""
+      }
+    ]
+  },
+  "byKind": {
+    "anthropic-key": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "openai-key": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "aws-access-key": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "github-token": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "github-pat": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "gitlab-token": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "slack-token": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "stripe-key": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "google-api-key": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "npm-token": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "jwt": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "private-key": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "url-credentials": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "bearer": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "assignment": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "password-prose": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "high-entropy": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "hex-secret": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "email": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "ipv4": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "uuid": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "windows-path": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "posix-path": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "url": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "phone": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "card-number": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    },
+    "hostname": {
+      "caught": 32,
+      "total": 32,
+      "missedContexts": []
+    }
+  },
+  "heldOut": {
+    "total": 320,
+    "caught": 296,
+    "recall": 0.925,
+    "byKind": {
+      "twilio-like": "32/32",
+      "sendgrid-like": "32/32",
+      "azure-storage-like": "32/32",
+      "huggingface-like": "32/32",
+      "datadog-like": "32/32",
+      "shopify-like": "32/32",
+      "digitalocean-like": "32/32",
+      "discord-like": "24/32",
+      "short-api-key-16": "16/32",
+      "base32-totp-seed": "32/32"
+    }
+  },
+  "knownLimits": [
+    {
+      "kind": "person-name",
+      "missedByRegex": true
+    },
+    {
+      "kind": "lowercase-codename",
+      "missedByRegex": true
+    },
+    {
+      "kind": "street-address",
+      "missedByRegex": true
+    },
+    {
+      "kind": "low-entropy-password-prose",
+      "missedByRegex": true
+    },
+    {
+      "kind": "spaced-out-key",
+      "missedByRegex": true
+    },
+    {
+      "kind": "customer-name",
+      "missedByRegex": true
+    },
+    {
+      "kind": "health-detail",
+      "missedByRegex": true
+    }
+  ],
+  "endToEnd": {
+    "secretsPlanted": 37,
+    "repetitions": 240,
+    "leakedIntoAggregate": 0
+  }
+}

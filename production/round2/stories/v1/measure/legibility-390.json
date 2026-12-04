@@ -1,0 +1,64 @@
+{
+ "layout": "390x844",
+ "query": "",
+ "frames": 1638,
+ "heldFrames": 960,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "night: Thu 17 → Fri 18 Sep · 24 prompts",
+   15.9
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "quiz: 200 h?",
+   16.1
+  ],
+  [
+   "quiz: 600 h?",
+   16.1
+  ],
+  [
+   "quiz: 1,000 h+?",
+   16.1
+  ],
+  [
+   "summary: Jan 2 – Dec 2",
+   23.8
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "quiz: 200 h?",
+   16.1
+  ],
+  [
+   "quiz: 600 h?",
+   16.1
+  ],
+  [
+   "quiz: 1,000 h+?",
+   16.1
+  ],
+  [
+   "summary: Jan 2 – Dec 2",
+   23.8
+  ],
+  [
+   "night: One more night like this",
+   25.9
+  ]
+ ]
+}

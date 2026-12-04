@@ -1,0 +1,4204 @@
+{
+ "_meta": {
+  "version": 1,
+  "note": "Copy for the opt-in content chapters (production/content-analysis/INSIGHTS.md, insights 1 to 28). Same schema as ../v2/copybank-v2.json: beat id -> ordered variants { id, when, tone, epistemic, text, plants?, pays? }. Within a beat the swagger variant comes first and a plain variant follows with the same or a looser condition, so pacing can always fall back without losing the fact. A loader skips _meta. Lint: node production/narrative/content/lint-content.mjs.",
+  "orderRule": "Same as v2: no adjacent humor, at most two humor variants per cut, none over a coverage disclosure. Within a beat, specific conditions come before general ones; the last variant is the plain fallback for the beat gate.",
+  "newMotif": "counted (planted by content-bridge.counted-let-go, paid by content-main-event.only-counted, content-multithanks.counted and content-closing.counted-not-kept)",
+  "pathConvention": {
+   "content.*": "Direct paths into report.content, the validated ContentChapter in src/report/types.ts (schemaVersion 1.1.0, production/content-analysis/SCHEMA-READY.md).",
+   "lex(id)": "Shorthand in the definitions below for report.content.lexicon.find(e => e.id === id). An absent entry counts as total 0, as in src/report/content/insights.ts.",
+   "term(id, t)": "The count of term t in lex(id).topTerms. If t is missing and topTerms holds fewer than five rows, it is 0. If t is missing from a full list of five, it is unknown, and any variant that needs it does not select.",
+   "top(id)": "The highest-count row of lex(id).topTerms, only if it is a strict winner (no tie). Copy that says \"most-used\", \"top\" or \"favorite\" needs a strict winner.",
+   "Session counts": "lexicon[].sessions and topTerms[].sessions are capped at five, so they gate but are never printed.",
+   "cfact.* / cval.*": "Content facts and values, defined below. The report-model layer computes them, like v2 fact.*. Term values use the normalized lexicon form from src/report/content/lexicons.ts.",
+   "fact.* / report.* / ui.*": "As in copybank-v2.json."
+  },
+  "newFacts": {
+   "cfact.on": "report.content exists (content consent given) and the user has not used \"Forget the word counts\".",
+   "cfact.anyChapter": "cfact.on and eligibleContentInsights(report.content) holds an insight from 1 to 27 (25 to 27 only after review keeps something). Without it, the bridge and closing stay silent.",
+   "cfact.presentation": "ui.presentationMode === true. Hides the swear jar, multilingual, scripts, open-vocabulary and safety beats.",
+   "cfact.catchphrase": "Insight 1: lex(agent-agree).total >= 10 and lex(agent-agree).sessions >= 3.",
+   "cfact.apologyLedger": "Insight 2: (apologies.agent >= 5 and apologies.user >= 5) or (apologies.agent >= 20 and apologies.user === 0).",
+   "cfact.agentsSorrier": "cfact.apologyLedger and agent > user * 1.1.",
+   "cfact.youSorrier": "cfact.apologyLedger and user > agent * 1.1.",
+   "cfact.sorryEven": "cfact.apologyLedger and both sides >= 5 and neither side exceeds the other by more than 10%.",
+   "cfact.manners": "Insight 3: cval.please + cval.thanks >= 20.",
+   "cfact.thanksOverPlease": "cfact.manners and cval.thanks > cval.please and cval.please >= 2.",
+   "cfact.oneWord": "Insight 4: content.style.oneWord >= 25 and content.style.oneWordTop.count >= 10 (an allowlisted lexicon term).",
+   "cfact.swearJar": "Insight 5 and not cfact.presentation: cval.swear >= 10 and content.combos.swearSessions >= 3.",
+   "cfact.swearPeak": "cfact.swearJar and swearPeakHour !== null and lex(swear-mild).byHour[h] + lex(swear-strong).byHour[h] >= 10.",
+   "cfact.swearTopStrong": "cfact.swearJar and top(swear-strong).count > top(swear-mild).count (or swear-mild is absent).",
+   "cfact.swearMildOnly": "cfact.swearJar and lex(swear-strong).total === 0.",
+   "cfact.swearPeakIsPromptHour": "cfact.swearPeak and swearPeakHour === floor(report.rhythm.solarNoon.peakMinuteOfDay / 60).",
+   "cfact.swearJarEmpty": "cfact.on and not cfact.presentation and cval.swear === 0 and content.style.prompts >= 500.",
+   "cfact.why": "Insight 6: lex(why).total >= 25.",
+   "cfact.whyPeak": "cfact.why and whyPeakHour !== null and lex(why).byHour[whyPeakHour] >= 10.",
+   "cfact.whyLate": "cfact.whyPeak and whyPeakHour is 22, 23, 0, 1, 2, 3 or 4.",
+   "cfact.nightWhy": "cfact.why and report.rhythm.longestNight.eligible and content.combos.whyDuringLongestNight >= 3.",
+   "cfact.confidence": "Insight 7 (lex(agent-confident).total >= 10 and not-working + again-still >= 10) and cval.confTop exists and cval.brokenTopN >= 10.",
+   "cfact.confidenceLoud": "cfact.confidence and cval.confTopN >= 10 * cval.brokenTopN.",
+   "cfact.youOutvoted": "cfact.confidence and cval.brokenTopN > cval.confTopN.",
+   "cfact.instruction": "Insight 8: top(instruction) exists with count >= 20 and sessions >= 5.",
+   "cfact.gradeInflation": "Insight 9: term(agent-confident, perfect) + term(agent-confident, excellent) >= 20, and cval.agentGrade >= 20.",
+   "cfact.agentsGradeOnCurve": "cfact.gradeInflation and cval.userGrade >= 1 and cval.agentGrade >= 5 * cval.userGrade.",
+   "cfact.youGradeEasy": "cfact.gradeInflation and cval.userGrade > cval.agentGrade.",
+   "cfact.praise": "lex(praise).total >= 50 and top(praise) exists.",
+   "cfact.openers": "Insight 10: content.combos.agentOpener !== null, with count >= 20 and sessions >= 5.",
+   "cfact.openerShareable": "cfact.openers and the opener term is not in agent-narration (shareEligible false).",
+   "cfact.exclaim": "Insight 11: content.style.agentExclaimReplies >= 50.",
+   "cfact.agentsExclaimMore": "cfact.exclaim and userExclaimPrompts >= 1 and agentExclaimReplies >= 10 * userExclaimPrompts.",
+   "cfact.youExclaimMore": "cfact.exclaim and userExclaimPrompts > agentExclaimReplies.",
+   "cfact.undo": "Insight 12: lex(undo).total >= 10.",
+   "cfact.caps": "Insight 13: content.style.capsPrompts >= 5.",
+   "cfact.lowercaseBase": "Insight 14: content.style.promptsWithLetters >= 200.",
+   "cfact.questionsBase": "Insight 15: content.style.prompts >= 200.",
+   "cfact.length": "Insight 16: content.style.prompts >= 50.",
+   "cfact.medianMultiWord": "cfact.length and the median prompt falls outside the 0-1 word bucket (lengthBuckets[0]).",
+   "cfact.emoji": "Insight 17: content.emoji.total >= 20 and some glyph is listed (each listed glyph has >= 3 uses).",
+   "cfact.agentEmoji": "cfact.emoji and content.emoji.agent has a strict top glyph.",
+   "cfact.userEmoji": "cfact.emoji and content.emoji.user has a strict top glyph.",
+   "cfact.userEmojiMore": "cfact.emoji and cval.userEmojiTotal > cval.agentEmojiTotal.",
+   "cfact.sameFavEmoji": "cfact.agentEmoji and cfact.userEmoji and both top glyphs are the same sequence.",
+   "cfact.pleaseAny": "Insight 18 and cval.please >= 20: some month of pleasePer100ByMonth is non-null (months under 20 prompts are null). The copy gate is stricter than the insight gate so a handful of pleases never becomes a trend.",
+   "cfact.pleaseYear": "cfact.pleaseAny and >= 2 non-null months, the first and last >= 3 months apart.",
+   "cfact.pleaseDown": "cfact.pleaseYear and the first-month rate >= 3 and the last-month rate <= 0.7 * the first.",
+   "cfact.pleaseUp": "cfact.pleaseYear and the last-month rate >= 1.3 * the first and the last >= 3.",
+   "cfact.pleaseFlat": "cfact.pleaseAny and >= 3 non-null months and max - min <= 3 per 100.",
+   "cfact.pleasePolitest": "cfact.pleaseAny and >= 2 non-null months and one month is the strict maximum.",
+   "cfact.thanksSessions": "Insight 19: thanksLastPromptLong and thanksLastPromptShort are both non-null.",
+   "cfact.thanksLongWins": "cfact.thanksSessions and long >= short + 0.15.",
+   "cfact.thanksMostLong": "cfact.thanksSessions and long >= 0.5.",
+   "cfact.thanksShortWins": "cfact.thanksSessions and short >= long + 0.15.",
+   "cfact.streak": "Insight 20: content.combos.goOnStreak >= 5. Each prompt in the run is a single go-on word.",
+   "cfact.streakSameTerm": "NEEDS ENGINEERING. cfact.streak and every prompt in the run is the same term (the schema has no streak term yet). Until it ships, the kinetic variant never selects.",
+   "cfact.codeShare": "Insight 21: content.style.prompts >= 50.",
+   "cfact.stack": "Insight 22: content.style.stackLines >= 100.",
+   "cfact.multiThanks": "Insight 23 and not cfact.presentation: >= 2 languages in content.combos.thanksByLanguage with >= 5 each. Internal preview lexicon only.",
+   "cfact.scripts": "Insight 24 and not cfact.presentation: >= 2 scripts each >= 2% of content.style.scripts.",
+   "cfact.phrase": "Insight 25 (Phase 2) and not cfact.presentation: >= 1 phrase the user kept in the review drawer.",
+   "cfact.yourWords": "Insight 26 (Phase 2) and not cfact.presentation: >= 2 kept words.",
+   "cfact.yourWordRare": "cfact.yourWords and the first kept word has agentCountAtMost * 10 <= count.",
+   "cfact.openingMove": "Insight 27 (Phase 2) and not cfact.presentation: content.style.prompts >= 50 and a kept opener with count >= 10. Shareable only when it is a lexicon phrase.",
+   "cfact.safety": "Insight 28: secret + pii + identifier > 0. Always local, never shared, never exported. Hidden in presentation mode."
+  },
+  "newValues": {
+   "cval.absRight": "term(agent-agree, \"you're absolutely right\") + term(agent-agree, \"you are absolutely right\"). Unknown if either is unknown.",
+   "cval.absRightPerDay": "cval.absRight / report.capturedWindow.activeDays, one decimal.",
+   "cval.agreeTop / cval.agreeTopN": "top(agent-agree).",
+   "cval.agentSorry / cval.userSorry": "content.combos.apologies.agent / .user.",
+   "cval.please / cval.thanks": "lex(please).total / lex(thanks).total (0 when absent).",
+   "cval.swear": "lex(swear-mild).total + lex(swear-strong).total.",
+   "cval.whyEvery": "round(content.style.prompts / lex(why).messages). Variants use it only when <= 20.",
+   "cval.confTop": "top(agent-confident) after removing \"perfect\" and \"excellent\" (they belong to the grade-inflation beat).",
+   "cval.brokenTop / cval.brokenTopN": "top(not-working). If absent, the top of again-still limited to \"same error\", \"same issue\", \"same problem\" and \"once again\". Bare \"still\" and \"again\" are never displayed.",
+   "cval.instrTop": "top(instruction).term.",
+   "cval.gradeTerm": "\"perfect\" or \"excellent\", whichever term(agent-confident, ·) is larger (\"perfect\" on a tie).",
+   "cval.agentGrade / cval.userGrade": "term(agent-confident, gradeTerm) and term(praise, gradeTerm).",
+   "cval.undoTop / cval.undoTopN": "top(undo).",
+   "cval.oneWordTop / cval.oneWordTopShare": "content.style.oneWordTop.term, and its count / content.style.oneWord.",
+   "cval.openerTop": "content.combos.agentOpener.term.",
+   "cval.openingTop / cval.openingEvery": "The first kept private opener and round(content.style.prompts / its count). Its count is a lower bound, so copy says \"at least\".",
+   "cval.userExclaim": "content.style.userExclaimPrompts.",
+   "cval.userEmojiTotal / cval.agentEmojiTotal": "Sums of content.emoji.user / content.emoji.agent counts.",
+   "cval.codeFraction": "Present only when codeShareEstimate is within 0.03 of 3/5, 2/3, 3/4, 4/5 or 9/10.",
+   "cval.phraseDays": "days of the first kept phrase (a lower bound).",
+   "cval.stackLines": "content.style.stackLines."
+  },
+  "newTokens": {
+   "Term tokens": "agreeTop, oneWordTop, confTop, brokenTop, instrTop, praiseTop, openerTop, undoTop, gradeTermCap, streakTermCap render a shipped lexicon term from a display map: sentence case where the term opens a quote, a curly apostrophe, and an ellipsis for open-ended terms (\"check the\" -> “Check the…”, \"read the\", \"look at\", \"can you\"). Never a user string. NEEDS ENGINEERING: the display map.",
+   "swearTopCensored": "top() of the two swear categories, as the analyzer already delivers it, censored (f***, d***). Swear terms never appear uncensored anywhere.",
+   "Bare counts (…N)": "Grouped integers (1,312). Every …N token is only used where its gate guarantees >= 2, or with a separate zero variant.",
+   "…Times": "Count with its noun: 0 \"zero times\", 1 \"once\", 2 \"twice\", else \"N times\".",
+   "…Pct": "Whole percentage with % (\"58%\"). Estimated ones (codePct, prosePct) are written after \"≈ \" in the template.",
+   "questionPer100": "Questions per 100 prompts, whole number.",
+   "swearPeakHour / whyPeakHour": "Local hour label \"22:00\".",
+   "whyDaypart": "morning (05-11), afternoon (12-16), evening (17-21), night (22-04), from whyPeakHour.",
+   "medianRange": "The median length bucket as words: \"2 to 3\", \"4 to 10\", \"11 to 30\", \"31 to 100\", \"101 to 300\", \"over 300\".",
+   "longestMonth": "Month name for content.style.longestMonth (one-based).",
+   "longestPages": "longestWords / 500, rounded, written after \"≈ \". Only with longestWords >= 1000.",
+   "pleaseFirstMonth / pleaseLastMonth / politeMonth and their …Rate, pleaseAvgRate": "Month names and pleases per 100 prompts, whole numbers.",
+   "agentEmojiName / userEmojiName": "NEEDS ENGINEERING. A plain-words name for the glyph (\"the green check\"), from a shipped name map (CLDR short names, Unicode licence). The glyph renders as a graphic next to the line.",
+   "codeFraction": "See cval.codeFraction (\"3 in 4\").",
+   "secretCountCap / piiCount / identifierCount": "secretCountCap: \"One string\" for 1, else \"≈ N strings\". piiCount: \"one thing\" for 1, else \"≈ N things\". identifierCount: bare grouped integer; the template writes \"≈ \" before it.",
+   "thanksLangN / thanksLang1 / thanksLang2": "Number of languages and the two biggest by count, as English language names (\"French\"). Local only.",
+   "scriptsN / scriptList / topScript / otherScriptList": "Counts and Unicode script names (\"Latin, Cyrillic and Han\"). Local only.",
+   "phrase / yourWordsList / yourWord1": "Phase 2 user strings, only after the review drawer marks them kept. Local only. No variant jokes about what they say.",
+   "phraseMinN / phraseSessionsN / phraseDaysN / yourWord1N / openingTopN": "Lower bounds from content.private. Copy says \"at least\" next to every one.",
+   "userTextsN / agentTextsN": "receipt.content.recordsSeen.user / .agent.",
+   "keptN": "Phrases kept in the review drawer.",
+   "Metadata tokens": "sessionDuration, sessionTools, promptsN, spanStart, spanEnd, nightPromptsN, clockTime, year as in copybank-v2.json."
+  },
+  "surfaces": {
+   "opt": "May appear on a share card only if the user picks it, never by default: catchphrase, apology, manners, one-word, why, confidence, instruction, grade-inflation, openers (shareEligible categories only), exclaim, undo, caps, lowercase, questions, length, emoji, please-year, thanks-long, streak, code, stack, opening-move (lexicon only).",
+   "opt, second toggle": "swear-jar (ui.shareSwear), always censored.",
+   "local": "multithanks, scripts, phrase, your-words. Never on a share card.",
+   "never": "safety. Never shared, never exported by default, hidden in presentation mode."
+  },
+  "externalFacts": {}
+ },
+ "content-consent-title": [
+  {
+   "id": "seal",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Also count what you typed (optional)"
+  }
+ ],
+ "content-consent-detail": [
+  {
+   "id": "demo",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.isDemo",
+     true
+    ]
+   },
+   "text": "This counts words in fictional prompts and replies. Nothing real is read."
+  },
+  {
+   "id": "two-lines",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.isDemo",
+     false
+    ]
+   },
+   "text": "Counts words in your prompts and your agents' replies. Tool output, files, commands and private reasoning are skipped."
+  }
+ ],
+ "content-consent-read": [
+  {
+   "id": "local",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Read: the text of your prompts and your agents' replies."
+  }
+ ],
+ "content-consent-left-out": [
+  {
+   "id": "local",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Left out: tool output, file contents, command arguments, the agent's private reasoning."
+  }
+ ],
+ "content-consent-comes-out": [
+  {
+   "id": "phase2",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "ui.contentSealShown",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "ui.phase2Enabled",
+       true
+      ]
+     }
+    ]
+   },
+   "text": "Comes out: counts of words from our lists (please, thanks, why, swear words, agent catchphrases), prompt lengths and emoji. If you want, your top phrases too, shown only to you after you review them."
+  },
+  {
+   "id": "phase1",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Comes out: counts of words from our lists (please, thanks, why, swear words, agent catchphrases), prompt lengths and emoji."
+  }
+ ],
+ "content-consent-stored": [
+  {
+   "id": "local",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Stored: nothing. 0 bytes of text written anywhere."
+  }
+ ],
+ "content-consent-try": [
+  {
+   "id": "sample",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Try it on sample text"
+  }
+ ],
+ "content-consent-toggle": [
+  {
+   "id": "on",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentChecked",
+     true
+    ]
+   },
+   "text": "Counting words: on"
+  },
+  {
+   "id": "off",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentChecked",
+     false
+    ]
+   },
+   "text": "Counting words: off"
+  }
+ ],
+ "content-consent-start-with": [
+  {
+   "id": "with",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Start with word stats"
+  }
+ ],
+ "content-consent-start-without": [
+  {
+   "id": "without",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.contentSealShown",
+     true
+    ]
+   },
+   "text": "Start without"
+  }
+ ],
+ "content-terminal-prompt": [
+  {
+   "id": "prompt",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.terminalContentAsked",
+     true
+    ]
+   },
+   "text": "Content chapters (optional)\nCounts words in your prompts and your agents' replies, using our word lists.\nLeft out: tool output, file contents, command arguments, private reasoning.\nComes out: counts and numbers. Stored: nothing.\nType COUNT to include them, or press Enter to skip."
+  }
+ ],
+ "content-terminal-result": [
+  {
+   "id": "accepted",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.terminalContentAnswer",
+     "COUNT"
+    ]
+   },
+   "text": "Counting words. Nothing is stored."
+  },
+  {
+   "id": "skipped",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.terminalContentAnswer",
+     ""
+    ]
+   },
+   "text": "Skipped. Metadata only."
+  },
+  {
+   "id": "mismatch",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.terminalContentAnswer",
+     "other"
+    ]
+   },
+   "text": "That wasn't COUNT, so content chapters are off. Metadata only."
+  },
+  {
+   "id": "automation",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.confirmWithoutContentFlag",
+     true
+    ]
+   },
+   "text": "--confirm alone never turns this on. Use --content --confirm-content."
+  }
+ ],
+ "content-scan-wait": [
+  {
+   "id": "counting",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "Counting words…"
+  }
+ ],
+ "content-interstitial": [
+  {
+   "id": "presentation",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.presentation",
+       true
+      ]
+     }
+    ]
+   },
+   "text": "Presentation mode is on. The swear jar, your phrases and the safety card sit this one out."
+  },
+  {
+   "id": "watching",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "The next part counts words you typed. Skip it if someone's watching."
+  }
+ ],
+ "content-interstitial-skip": [
+  {
+   "id": "skip",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "Skip the word counts"
+  }
+ ],
+ "content-presentation-toggle": [
+  {
+   "id": "label",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "Presentation mode"
+  }
+ ],
+ "content-presentation-detail": [
+  {
+   "id": "detail",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "Hides the swear jar, your phrases, languages and the safety card."
+  }
+ ],
+ "content-forget": [
+  {
+   "id": "button",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "Forget the word counts"
+  }
+ ],
+ "content-forget-confirm": [
+  {
+   "id": "confirm",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "Drop the word counts from this run? The film goes back to metadata only."
+  }
+ ],
+ "content-forget-done": [
+  {
+   "id": "done",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     false
+    ]
+   },
+   "text": "Gone. Metadata only from here."
+  }
+ ],
+ "content-receipt": [
+  {
+   "id": "counted",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "cfact.on",
+     true
+    ]
+   },
+   "text": "Counted words from our lists in {userTextsN} prompts and {agentTextsN} agent replies."
+  }
+ ],
+ "content-review-title": [
+  {
+   "id": "title",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Your phrases"
+  }
+ ],
+ "content-review-intro": [
+  {
+   "id": "intro",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "ui.reviewOpen",
+       true
+      ]
+     },
+     {
+      "gt": [
+       "ui.candidateCount",
+       0
+      ]
+     }
+    ]
+   },
+   "text": "Phrases you repeat, hidden until you tap. Keep the ones you'd put on screen. Hide the rest."
+  }
+ ],
+ "content-review-chip-hidden": [
+  {
+   "id": "hidden",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Tap to reveal · {phraseSessionsN}+ sessions"
+  }
+ ],
+ "content-review-chip-aria": [
+  {
+   "id": "aria",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Hidden phrase, used in at least {phraseSessionsN} sessions. Activate to reveal."
+  }
+ ],
+ "content-review-keep": [
+  {
+   "id": "keep",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Keep"
+  }
+ ],
+ "content-review-hide": [
+  {
+   "id": "hide",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Hide"
+  }
+ ],
+ "content-review-hide-all": [
+  {
+   "id": "hide-all",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Hide all"
+  }
+ ],
+ "content-review-kept": [
+  {
+   "id": "kept",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Kept. It can appear in your film."
+  }
+ ],
+ "content-review-hidden": [
+  {
+   "id": "hidden",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Hidden. Gone from this run."
+  }
+ ],
+ "content-review-empty": [
+  {
+   "id": "none",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "ui.reviewOpen",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "ui.candidateCount",
+       0
+      ]
+     }
+    ]
+   },
+   "text": "Nothing repeated often enough to make the cut. The word counts still play."
+  }
+ ],
+ "content-review-all-hidden": [
+  {
+   "id": "all-hidden",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "ui.reviewOpen",
+       true
+      ]
+     },
+     {
+      "gt": [
+       "ui.candidateCount",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "ui.keptCount",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "ui.allDecided",
+       true
+      ]
+     }
+    ]
+   },
+   "text": "All hidden. The film skips this part."
+  }
+ ],
+ "content-review-done": [
+  {
+   "id": "kept",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "ui.reviewOpen",
+       true
+      ]
+     },
+     {
+      "gt": [
+       "ui.keptCount",
+       0
+      ]
+     }
+    ]
+   },
+   "text": "Play with {keptN} kept"
+  },
+  {
+   "id": "none",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Play the film"
+  }
+ ],
+ "content-review-footer": [
+  {
+   "id": "footer",
+   "tone": "utility",
+   "epistemic": null,
+   "when": {
+    "eq": [
+     "ui.reviewOpen",
+     true
+    ]
+   },
+   "text": "Nothing here is saved. The next run starts fresh."
+  }
+ ],
+ "content-bridge": [
+  {
+   "id": "act-two",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.anyChapter",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "spectacle",
+   "epistemic": "interpretation",
+   "text": "Act two: the dialogue. Your lines and theirs, counted."
+  },
+  {
+   "id": "small-talk",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.anyChapter",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "interpretation",
+   "text": "You've seen the work. Now the small talk."
+  },
+  {
+   "id": "counted-let-go",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.anyChapter",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "interpretation",
+   "text": "Everything so far came from metadata. The next part comes from your words.",
+   "plants": "counted"
+  },
+  {
+   "id": "did-said",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.anyChapter",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "interpretation",
+   "text": "That's what you did. Here's what you said."
+  }
+ ],
+ "content-main-event": [
+  {
+   "id": "only-counted",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "fact.session",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.capabilities.toolNames",
+       "present"
+      ]
+     },
+     {
+      "gt": [
+       "report.mainEvent.toolCalls",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "fact.stableTime",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "{sessionDuration}. {sessionTools}. What were you building? We don't know. We only counted.",
+   "pays": "counted"
+  },
+  {
+   "id": "pleases-not-plans",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "fact.session",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.capabilities.toolNames",
+       "present"
+      ]
+     },
+     {
+      "gt": [
+       "report.mainEvent.toolCalls",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "fact.stableTime",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.manners",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "{sessionDuration}. {sessionTools}. What were you building? We counted the pleases, not the plans."
+  },
+  {
+   "id": "let-go",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "fact.session",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.capabilities.toolNames",
+       "present"
+      ]
+     },
+     {
+      "gt": [
+       "report.mainEvent.toolCalls",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "fact.stableTime",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "{sessionDuration}. {sessionTools}. What were you building? Still a mystery. Words counted, plot unknown."
+  },
+  {
+   "id": "stays-yours",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "fact.session",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.capabilities.toolNames",
+       "present"
+      ]
+     },
+     {
+      "gt": [
+       "report.mainEvent.toolCalls",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "fact.stableTime",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "estimated",
+   "text": "{sessionDuration}. {sessionTools}. The words were counted. The work stays yours."
+  }
+ ],
+ "content-catchphrase": [
+  {
+   "id": "daily-affirmation",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.catchphrase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.absRight",
+       100
+      ]
+     },
+     {
+      "gte": [
+       "cval.absRightPerDay",
+       1
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“You're absolutely right.” {absRightN} times, about {absRightPerDay} per coding day. A daily affirmation."
+  },
+  {
+   "id": "hard-to-argue",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.catchphrase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.absRight",
+       50
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents said “You're absolutely right” {absRightN} times. Hard to argue with."
+  },
+  {
+   "id": "spectacle",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.catchphrase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.absRight",
+       500
+      ]
+     }
+    ]
+   },
+   "tone": "spectacle",
+   "epistemic": "observed",
+   "text": "Your agents, this year: “You're absolutely right.” {absRightN} times."
+  },
+  {
+   "id": "quiet-year",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.catchphrase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.absRight",
+       10
+      ]
+     },
+     {
+      "lte": [
+       "cval.absRight",
+       49
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "“You're absolutely right”: {absRightN} times. A quiet year for it."
+  },
+  {
+   "id": "top-line",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.catchphrase",
+       true
+      ]
+     },
+     {
+      "exists": "cval.agreeTop"
+     },
+     {
+      "gte": [
+       "cval.agreeTopN",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your agents' most-used line for you: “{agreeTop}”. {agreeTopN} times."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.catchphrase",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Agreements and compliments from your agents: {agreeN}."
+  }
+ ],
+ "content-apology": [
+  {
+   "id": "ahead-and-sorry",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.agentsSorrier",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.userSorry",
+       5
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Apologies this year. Agents: {agentSorryN}. You: {userSorryN}. They're ahead, and sorry about it."
+  },
+  {
+   "id": "unapologetic",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.apologyLedger",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.agentSorry",
+       20
+      ]
+     },
+     {
+      "eq": [
+       "cval.userSorry",
+       0
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents apologized {agentSorryN} times. You: zero. Unapologetic."
+  },
+  {
+   "id": "they-apologize",
+   "when": {
+    "eq": [
+     "cfact.youSorrier",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "You apologized {userSorryN} times. Your agents, {agentSorryN}. They'd like to apologize for that."
+  },
+  {
+   "id": "dead-even",
+   "when": {
+    "eq": [
+     "cfact.sorryEven",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Apologies: {userSorryN} from you, {agentSorryN} from your agents. Dead even, give or take."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.apologyLedger",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your agents apologized {agentSorryN} times. You apologized {userSorryTimes}."
+  }
+ ],
+ "content-manners": [
+  {
+   "id": "on-file",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.manners",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.please",
+       10
+      ]
+     },
+     {
+      "gte": [
+       "cval.thanks",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{pleaseN} pleases. {thanksN} thank-yous. On file, in case it ever matters."
+  },
+  {
+   "id": "dont-compile",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.manners",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.please",
+       100
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "You typed please {pleaseN} times. Manners don't compile. You kept them anyway."
+  },
+  {
+   "id": "after-the-fact",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.thanksOverPlease",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.thanks",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{thanksN} thanks, {pleaseN} pleases. Polite, mostly after the fact."
+  },
+  {
+   "id": "no-please",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.manners",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.please",
+       0
+      ]
+     },
+     {
+      "gte": [
+       "cval.thanks",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Zero pleases. {thanksN} thank-yous. Thanks covers it."
+  },
+  {
+   "id": "no-thanks",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.manners",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.thanks",
+       0
+      ]
+     },
+     {
+      "gte": [
+       "cval.please",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{pleaseN} pleases. Zero thank-yous. All the manners, up front."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.manners",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "You typed please {pleaseTimes} and thanks {thanksTimes}."
+  }
+ ],
+ "content-one-word": [
+  {
+   "id": "k",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.oneWord",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.oneWordTop",
+       "k"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your favorite one-word prompt: “k”. {oneWordTopN} times. The rest was implied."
+  },
+  {
+   "id": "continue",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.oneWord",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.oneWordTop",
+       "continue"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{oneWordTopN} prompts that said “continue” and nothing else. Brevity is a management style."
+  },
+  {
+   "id": "why",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.oneWord",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.oneWordTop",
+       "why"
+      ]
+     }
+    ]
+   },
+   "tone": "spectacle",
+   "epistemic": "observed",
+   "text": "“Why.” The whole prompt, {oneWordTopN} times."
+  },
+  {
+   "id": "half-the-talking",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.oneWord",
+       true
+      ]
+     },
+     {
+      "gt": [
+       "cval.oneWordTopShare",
+       0.5
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{oneWordN} one-word prompts. “{oneWordTop}” did more than half the talking."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.oneWord",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your most-typed one-word prompt: “{oneWordTop}”, {oneWordTopN} times. {oneWordN} one-word prompts in all."
+  }
+ ],
+ "content-swear-jar": [
+  {
+   "id": "office-hours",
+   "when": {
+    "eq": [
+     "cfact.swearPeak",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "The swear jar: {swearN}. Busiest at {swearPeakHour}. The jar keeps office hours."
+  },
+  {
+   "id": "asterisks",
+   "when": {
+    "eq": [
+     "cfact.swearTopStrong",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your most-typed swear: {swearTopCensored}, {swearTopN} times. The asterisks are ours."
+  },
+  {
+   "id": "mild-shelf",
+   "when": {
+    "eq": [
+     "cfact.swearMildOnly",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{swearN} entries in the swear jar, every one from the mild shelf. Top pick: {swearTopCensored}."
+  },
+  {
+   "id": "same-hour",
+   "when": {
+    "eq": [
+     "cfact.swearPeakIsPromptHour",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your swearing and your prompting peak in the same hour: {swearPeakHour}."
+  },
+  {
+   "id": "empty-jar",
+   "when": {
+    "eq": [
+     "cfact.swearJarEmpty",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "The swear jar: empty. {promptsN} prompts, not one coin in it."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.swearJar",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{swearN} words from the swear list made it into your prompts."
+  }
+ ],
+ "content-why": [
+  {
+   "id": "best-question",
+   "when": {
+    "eq": [
+     "cfact.why",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "You typed “why” {whyN} times. Still the best question in engineering."
+  },
+  {
+   "id": "late-hours",
+   "when": {
+    "eq": [
+     "cfact.whyLate",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your “why”s peak at {whyPeakHour}. The big questions keep late hours."
+  },
+  {
+   "id": "daypart",
+   "when": {
+    "eq": [
+     "cfact.whyPeak",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Peak “why” hour: {whyPeakHour}. The {whyDaypart} has questions."
+  },
+  {
+   "id": "night-why",
+   "when": {
+    "eq": [
+     "cfact.nightWhy",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{nightPromptsN} prompts between {spanStart} and {spanEnd}. {nightWhyN} of them asked “why”."
+  },
+  {
+   "id": "one-in",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.why",
+       true
+      ]
+     },
+     {
+      "lte": [
+       "cval.whyEvery",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "About 1 in {whyEvery} of your prompts asks “why”."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.why",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "“Why” turns up {whyN} times in your prompts."
+  }
+ ],
+ "content-confidence": [
+  {
+   "id": "tests-declined",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.confidence",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.confTop",
+       "all tests pass"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“All tests pass”: {confTopN}, from your agents. “{brokenTop}”: {brokenTopN}, from you. The tests declined to comment."
+  },
+  {
+   "id": "mixed-reviews",
+   "when": {
+    "eq": [
+     "cfact.confidence",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents: “{confTop}”, {confTopN} times. You: “{brokenTop}”, {brokenTopN} times. Mixed reviews."
+  },
+  {
+   "id": "optimism-volume",
+   "when": {
+    "eq": [
+     "cfact.confidenceLoud",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents said “{confTop}” {confTopN} times. You said “{brokenTop}” {brokenTopN} times. Optimism wins on volume."
+  },
+  {
+   "id": "outvoted",
+   "when": {
+    "eq": [
+     "cfact.youOutvoted",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "You: “{brokenTop}”, {brokenTopN} times. Your agents: “{confTop}”, {confTopN}. The agents were outvoted."
+  },
+  {
+   "id": "adverb",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.confidence",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.confTop",
+       "successfully"
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your agents' favorite adverb: “successfully”. {confTopN} times."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.confidence",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your agents used confident words {confN} times. You reported something not working {notWorkingN} times."
+  }
+ ],
+ "content-instruction": [
+  {
+   "id": "make-sure",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.instruction",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.instrTop",
+       "make sure"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your most-used instruction: “make sure”. {instrTopN} times. Trust, but make sure."
+  },
+  {
+   "id": "ultrathink",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.instruction",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.instrTop",
+       "ultrathink"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“Ultrathink”: {instrTopN} times. Regular thinking was also available."
+  },
+  {
+   "id": "be-concise",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.instruction",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.instrTop",
+       "be concise"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“Be concise.” {instrTopN} times. Some instructions need repeating."
+  },
+  {
+   "id": "just",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.instruction",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.instrTop",
+       "just"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your most-used instruction word: “just”. {instrTopN} times. Just one more thing."
+  },
+  {
+   "id": "actually",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.instruction",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.instrTop",
+       "actually"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“Actually”: {instrTopN} times. Every one a plot twist."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.instruction",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your most-typed instruction: “{instrTop}”. {instrTopN} times."
+  }
+ ],
+ "content-grade-inflation": [
+  {
+   "id": "curve",
+   "when": {
+    "eq": [
+     "cfact.agentsGradeOnCurve",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents said “{gradeTermCap}” {agentGradeN} times. You said it {userGradeTimes}. One of you grades on a curve."
+  },
+  {
+   "id": "kept-yours",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.gradeInflation",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.userGrade",
+       0
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents handed out {agentGradeN} “{gradeTermCap}”s. You kept yours."
+  },
+  {
+   "id": "easy-grader",
+   "when": {
+    "eq": [
+     "cfact.youGradeEasy",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "You said “{gradeTermCap}” {userGradeN} times. Your agents, {agentGradeN}. The easy grader was you."
+  },
+  {
+   "id": "your-compliments",
+   "when": {
+    "eq": [
+     "cfact.praise",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{praiseN} compliments from you this year. Favorite: “{praiseTop}”."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.gradeInflation",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "“{gradeTermCap}” from your agents: {agentGradeN}. From you: {userGradeN}."
+  }
+ ],
+ "content-openers": [
+  {
+   "id": "great-question",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openers",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openerTop",
+       "great question"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{openerTopN} replies opened with “Great question.” We'll take their word for it."
+  },
+  {
+   "id": "i-see-the-issue",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openers",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openerTop",
+       "i see the issue"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“I see the issue.” {openerTopN} opening lines. Bold way to start."
+  },
+  {
+   "id": "let-me",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openers",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openerTop",
+       "let me"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{openerTopN} replies began with “Let me”. A formality, mostly."
+  },
+  {
+   "id": "absolutely-first",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openers",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openerTop",
+       "you're absolutely right"
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{openerTopN} replies opened with “You're absolutely right.” Straight out of the gate."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.openers",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your agents' favorite way to open a reply: “{openerTop}”. {openerTopN} times."
+  }
+ ],
+ "content-exclaim": [
+  {
+   "id": "none-here",
+   "when": {
+    "eq": [
+     "cfact.exclaim",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents put an exclamation mark in {agentExclaimN} replies. This film used none. You're welcome."
+  },
+  {
+   "id": "even-keeled",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.exclaim",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.userExclaim",
+       0
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Exclamation marks from your agents: {agentExclaimN} replies. From you: none. Even-keeled, typographically."
+  },
+  {
+   "id": "enthusiasm",
+   "when": {
+    "eq": [
+     "cfact.agentsExclaimMore",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "The agents brought the enthusiasm: {agentExclaimN} exclamation-marked replies to your {userExclaimN}."
+  },
+  {
+   "id": "out-punctuated",
+   "when": {
+    "eq": [
+     "cfact.youExclaimMore",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Exclamation marks: {userExclaimN} of your prompts, {agentExclaimN} of your agents' replies. You out-punctuated them."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.exclaim",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{agentExclaimN} of your agents' replies contained an exclamation mark."
+  }
+ ],
+ "content-undo": [
+  {
+   "id": "revert",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.undo",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.undoTop",
+       "revert"
+      ]
+     },
+     {
+      "gte": [
+       "cval.undoTopN",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“Revert.” {undoTopN} times. Ctrl+Z with extra steps."
+  },
+  {
+   "id": "try-again",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.undo",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.undoTop",
+       "try again"
+      ]
+     },
+     {
+      "gte": [
+       "cval.undoTopN",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "“Try again”: {undoTopN} times. Every good take has a take before it."
+  },
+  {
+   "id": "start-over",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.undo",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.undoTop",
+       "start over"
+      ]
+     },
+     {
+      "gte": [
+       "cval.undoTopN",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "“Start over”: {undoTopN} times. Clean slate, on request."
+  },
+  {
+   "id": "stop",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.undo",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.undoTop",
+       "stop"
+      ]
+     },
+     {
+      "gte": [
+       "cval.undoTopN",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your most-used brake: “stop”. {undoTopN} times."
+  },
+  {
+   "id": "rough-drafts",
+   "when": {
+    "eq": [
+     "cfact.undo",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{undoN} brakes and do-overs. Rough drafts are part of it."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.undo",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "You asked to stop, undo or try again {undoN} times."
+  }
+ ],
+ "content-caps": [
+  {
+   "id": "crew",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.caps",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.capsPrompts",
+       100
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{capsN} prompts in ALL CAPS. Caps lock, honorary member of the crew."
+  },
+  {
+   "id": "loud-clear",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.caps",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.capsPrompts",
+       21
+      ]
+     },
+     {
+      "lte": [
+       "content.style.capsPrompts",
+       99
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{capsN} prompts in ALL CAPS. Received, loud and clear."
+  },
+  {
+   "id": "sparingly",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.caps",
+       true
+      ]
+     },
+     {
+      "lte": [
+       "content.style.capsPrompts",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{capsN} prompts in ALL CAPS. Used sparingly, as intended."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.caps",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{capsN} of your prompts were mostly capital letters."
+  }
+ ],
+ "content-lowercase": [
+  {
+   "id": "formality",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.lowercaseBase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.lowercaseShare",
+       0.9
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{lowercasePct} of your prompts had no capital letters. capitals are a formality."
+  },
+  {
+   "id": "saving-itself",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.lowercaseBase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.lowercaseShare",
+       0.5
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{lowercasePct} of your prompts, no capital letters. the shift key is saving itself for commit messages."
+  },
+  {
+   "id": "earned-its-keep",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.lowercaseBase",
+       true
+      ]
+     },
+     {
+      "lte": [
+       "content.style.lowercaseShare",
+       0.1
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Capital letters in {capitalPct} of your prompts. The shift key earned its keep."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.lowercaseBase",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{lowercasePct} of your prompts had no capital letters."
+  }
+ ],
+ "content-questions": [
+  {
+   "id": "tickets",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.questionsBase",
+       true
+      ]
+     },
+     {
+      "lte": [
+       "content.style.questionShare",
+       0.1
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Out of every 100 prompts, {questionPer100} ended in a question mark. The rest were tickets."
+  },
+  {
+   "id": "socratic",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.questionsBase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.questionShare",
+       0.3
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{questionPct} of your prompts ended in a question mark. Socratic method, terminal edition."
+  },
+  {
+   "id": "mostly-statements",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.questionsBase",
+       true
+      ]
+     },
+     {
+      "gt": [
+       "content.style.questionShare",
+       0.1
+      ]
+     },
+     {
+      "lte": [
+       "content.style.questionShare",
+       0.3
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Mostly statements, some questions: {questionPct} of your prompts ended in a question mark."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.questionsBase",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{questionPct} of your prompts ended in a question mark."
+  }
+ ],
+ "content-length": [
+  {
+   "id": "brief",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.length",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.longestWords",
+       1000
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "{longestWords} words in a single prompt. ≈ {longestPages} pages. Somebody wrote a brief."
+  },
+  {
+   "id": "range",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.length",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.oneWord",
+       1
+      ]
+     },
+     {
+      "gte": [
+       "content.style.longestWords",
+       50
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your longest prompt: {longestWords} words. Your shortest: one. Range."
+  },
+  {
+   "id": "one-day",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.length",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.medianMultiWord",
+       true
+      ]
+     },
+     {
+      "exists": "content.style.longestMonth"
+     },
+     {
+      "gte": [
+       "content.style.longestWords",
+       100
+      ]
+     }
+    ]
+   },
+   "tone": "spectacle",
+   "epistemic": "observed",
+   "text": "Your usual prompt: {medianRange} words. Then, one day in {longestMonth}, {longestWords}."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.length",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.medianMultiWord",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your prompts usually run {medianRange} words. The longest ran {longestWords}."
+  }
+ ],
+ "content-emoji": [
+  {
+   "id": "out-emojied",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.userEmoji",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.userEmojiTotal",
+       20
+      ]
+     },
+     {
+      "eq": [
+       "cfact.userEmojiMore",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "You out-emojied your agents, {userEmojiN} to {agentEmojiN}. They kept it professional."
+  },
+  {
+   "id": "plain-text",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.agentEmoji",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.agentEmojiTotal",
+       20
+      ]
+     },
+     {
+      "eq": [
+       "cval.userEmojiTotal",
+       0
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your agents sent {agentEmojiN} emoji. You sent zero. Plain text, holding the line."
+  },
+  {
+   "id": "same-favorite",
+   "when": {
+    "eq": [
+     "cfact.sameFavEmoji",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Same favorite emoji as your agents: {userEmojiName}. You, {userEmojiTopN}. Them, {agentEmojiTopN}."
+  },
+  {
+   "id": "signature",
+   "when": {
+    "eq": [
+     "cfact.agentEmoji",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your agents' signature emoji: {agentEmojiName}. {agentEmojiTopN} times."
+  },
+  {
+   "id": "your-top",
+   "when": {
+    "eq": [
+     "cfact.userEmoji",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your top emoji: {userEmojiName}, {userEmojiTopN} times."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.emoji",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Emoji this year. Your agents: {agentEmojiN}. You: {userEmojiN}."
+  }
+ ],
+ "content-please-year": [
+  {
+   "id": "first-names",
+   "when": {
+    "eq": [
+     "cfact.pleaseDown",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Pleases per 100 prompts: {pleaseFirstRate} in {pleaseFirstMonth}, {pleaseLastRate} in {pleaseLastMonth}. On first-name terms by {pleaseLastMonth}."
+  },
+  {
+   "id": "politer",
+   "when": {
+    "eq": [
+     "cfact.pleaseUp",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Pleases per 100 prompts: {pleaseFirstRate} in {pleaseFirstMonth}, {pleaseLastRate} in {pleaseLastMonth}. Politer by the end."
+  },
+  {
+   "id": "on-schedule",
+   "when": {
+    "eq": [
+     "cfact.pleaseFlat",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "About {pleaseAvgRate} pleases per 100 prompts, month after month. Manners on a schedule."
+  },
+  {
+   "id": "politest",
+   "when": {
+    "eq": [
+     "cfact.pleasePolitest",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your politest month: {politeMonth}. {politeMonthRate} pleases per 100 prompts."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.pleaseAny",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "About {pleaseAvgRate} pleases per 100 prompts this year."
+  }
+ ],
+ "content-thanks-long": [
+  {
+   "id": "every-long",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.thanksSessions",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "content.combos.thanksLastPromptLong",
+       1
+      ]
+     }
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "observed",
+   "text": "Every session over two hours: your last prompt said thanks."
+  },
+  {
+   "id": "long-ones",
+   "when": {
+    "eq": [
+     "cfact.thanksLongWins",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "After sessions over two hours, your last prompt said thanks {thanksLongPct} of the time. After short ones, {thanksShortPct}. The long ones get a thank-you."
+  },
+  {
+   "id": "most-long",
+   "when": {
+    "eq": [
+     "cfact.thanksMostLong",
+     true
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "observed",
+   "text": "In {thanksLongPct} of your sessions over two hours, the last thing you typed said thanks."
+  },
+  {
+   "id": "quick-favors",
+   "when": {
+    "eq": [
+     "cfact.thanksShortWins",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Thanks at the end: {thanksShortPct} of short sessions, {thanksLongPct} of sessions over two hours. Quick favors, quick thanks."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.thanksSessions",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Last prompt said thanks: {thanksLongPct} of sessions over two hours, {thanksShortPct} of sessions under 30 minutes."
+  }
+ ],
+ "content-streak": [
+  {
+   "id": "kinetic",
+   "when": {
+    "eq": [
+     "cfact.streakSameTerm",
+     true
+    ]
+   },
+   "tone": "spectacle",
+   "epistemic": "observed",
+   "text": "“{streakTermCap}.” “{streakTermCap}.” “{streakTermCap}.” {streakN} in a row, one session."
+  },
+  {
+   "id": "momentum",
+   "when": {
+    "eq": [
+     "cfact.streak",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{streakN} go-aheads in a row, no other words. Momentum."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.streak",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Longest run of go-ahead prompts: {streakN} in a row, in one session."
+  }
+ ],
+ "content-code": [
+  {
+   "id": "the-brief",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.codeShare",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.codeShareEstimate",
+       0.5
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "≈ {codePct} of your prompt text was code, logs and traces. The rest was the brief."
+  },
+  {
+   "id": "show-dont-tell",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.codeShare",
+       true
+      ]
+     },
+     {
+      "exists": "cval.codeFraction"
+     },
+     {
+      "gte": [
+       "content.style.codeShareEstimate",
+       0.6
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "≈ {codeFraction} characters you sent were code or logs. Show, don't tell."
+  },
+  {
+   "id": "just-words",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.codeShare",
+       true
+      ]
+     },
+     {
+      "lte": [
+       "content.style.codeShareEstimate",
+       0.005
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "{promptsN} prompts, and the classifier found no code in them. Just words."
+  },
+  {
+   "id": "plain-words",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.codeShare",
+       true
+      ]
+     },
+     {
+      "lte": [
+       "content.style.codeShareEstimate",
+       0.2
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "≈ {prosePct} of what you typed was plain words, no code."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.codeShare",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "≈ {codePct} of your prompt text was code, logs or stack traces."
+  }
+ ],
+ "content-stack": [
+  {
+   "id": "delegation",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.stack",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.stackLines",
+       1000
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "≈ {stackN} stack-trace lines handed over. Debugging by delegation."
+  },
+  {
+   "id": "seen-things",
+   "when": {
+    "eq": [
+     "cfact.stack",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "≈ {stackN} stack-trace lines went to your agents. They've seen things."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.stack",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "≈ {stackN} lines of stack trace in your prompts this year."
+  }
+ ],
+ "content-multithanks": [
+  {
+   "id": "localized",
+   "when": {
+    "eq": [
+     "cfact.multiThanks",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{thanksLangN} languages of thank-you. Most in {thanksLang1}, then {thanksLang2}. Fully localized."
+  },
+  {
+   "id": "counted",
+   "when": {
+    "eq": [
+     "cfact.multiThanks",
+     true
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "observed",
+   "text": "Thank-yous in {thanksLangN} languages. Every one of them counted.",
+   "pays": "counted"
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.multiThanks",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "You said thanks in {thanksLangN} languages this year."
+  }
+ ],
+ "content-scripts": [
+  {
+   "id": "one-box",
+   "when": {
+    "eq": [
+     "cfact.scripts",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{scriptsN} writing systems, one prompt box: {scriptList}."
+  },
+  {
+   "id": "along-for-the-ride",
+   "when": {
+    "eq": [
+     "cfact.scripts",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Mostly {topScript}, with {otherScriptList} along for the ride."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.scripts",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your prompts used {scriptsN} scripts: {scriptList}."
+  }
+ ],
+ "content-phrase": [
+  {
+   "id": "mug",
+   "when": {
+    "eq": [
+     "cfact.phrase",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Your phrase of the year: “{phrase}”, in {phraseSessionsN}+ sessions. If it's on a mug next year, it wasn't us."
+  },
+  {
+   "id": "certified",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.phrase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.phraseDays",
+       2
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“{phrase}”: at least {phraseMinN} times, over {phraseDaysN}+ days. Certified catchphrase."
+  },
+  {
+   "id": "yours-now",
+   "when": {
+    "eq": [
+     "cfact.phrase",
+     true
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "observed",
+   "text": "“{phrase}”. You said it in at least {phraseSessionsN} different sessions. It's yours now."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.phrase",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Top phrase you kept: “{phrase}”. At least {phraseMinN} times, in {phraseSessionsN}+ sessions."
+  }
+ ],
+ "content-your-words": [
+  {
+   "id": "accent",
+   "when": {
+    "eq": [
+     "cfact.yourWords",
+     true
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "estimated",
+   "text": "Words you use more than your agents do: {yourWordsList}. Your accent, in text."
+  },
+  {
+   "id": "signature-word",
+   "when": {
+    "eq": [
+     "cfact.yourWordRare",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "“{yourWord1}”: at least {yourWord1N} times from you, rarely from your agents. Signature word."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.yourWords",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "Words that set your prompts apart from your agents' replies: {yourWordsList}."
+  }
+ ],
+ "content-opening-move": [
+  {
+   "id": "ok",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openingMove",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openingTop",
+       "ok"
+      ]
+     },
+     {
+      "lte": [
+       "cval.openingEvery",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "At least 1 in {openingEvery} prompts starts with “ok”. Ok."
+  },
+  {
+   "id": "can-you",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openingMove",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openingTop",
+       "can you"
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "“Can you…” At least {openingTopN} times. Technically, each one was a yes-or-no question."
+  },
+  {
+   "id": "please-first",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openingMove",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openingTop",
+       "please"
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "At least {openingTopN} prompts open with “please”. Manners first, then the ask."
+  },
+  {
+   "id": "why-first",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.openingMove",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.openingTop",
+       "why"
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "At least {openingTopN} prompts open with “why”. No warm-up."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "eq": [
+     "cfact.openingMove",
+     true
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "Your opening move: “{openingTop}”. At least {openingTopN} prompts start that way."
+  }
+ ],
+ "content-safety-title": [
+  {
+   "id": "title",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.presentation",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "cfact.safety",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "utility",
+   "epistemic": null,
+   "text": "Things we didn't count"
+  }
+ ],
+ "content-safety": [
+  {
+   "id": "keys",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.presentation",
+       false
+      ]
+     },
+     {
+      "gte": [
+       "content.safety.secret",
+       1
+      ]
+     }
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "estimated",
+   "text": "{secretCountCap} in your prompts matched the pattern of a key or token. If any were real, consider rotating them."
+  },
+  {
+   "id": "contact",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.presentation",
+       false
+      ]
+     },
+     {
+      "gte": [
+       "content.safety.pii",
+       1
+      ]
+     }
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "estimated",
+   "text": "We skipped {piiCount} shaped like an email address, phone number, IP address or card number. Each was dropped before counting."
+  },
+  {
+   "id": "identifiers",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.presentation",
+       false
+      ]
+     },
+     {
+      "gte": [
+       "content.safety.identifier",
+       1
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "≈ {identifierCount} file paths, hostnames and IDs were set aside before counting."
+  },
+  {
+   "id": "clean",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.presentation",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "content.safety.secret",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "content.safety.pii",
+       0
+      ]
+     },
+     {
+      "eq": [
+       "ui.surface",
+       "receipt"
+      ]
+     }
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "estimated",
+   "text": "Nothing in your prompts looked like a key, a token or contact details. We checked before counting."
+  }
+ ],
+ "content-closing": [
+  {
+   "id": "counted-not-kept",
+   "when": {
+    "eq": [
+     "cfact.anyChapter",
+     true
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "interpretation",
+   "text": "That was your {year}, in words.",
+   "pays": "counted"
+  },
+  {
+   "id": "manners-yours",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.anyChapter",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.please",
+       10
+      ]
+     },
+     {
+      "gte": [
+       "cval.thanks",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "sincerity",
+   "epistemic": "observed",
+   "text": "All {pleaseN} pleases were yours. We just did the tally."
+  },
+  {
+   "id": "plain",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.anyChapter",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "interpretation",
+   "text": "The words were yours. We just counted."
+  }
+ ],
+ "content-share-caption": [
+  {
+   "id": "catchphrase",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentCatchphrase",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.catchphrase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.absRight",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "My coding agents told me “You're absolutely right” {absRightN} times this year."
+  },
+  {
+   "id": "apology",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentApology",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.apologyLedger",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.userSorry",
+       1
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "Apologies this year. My coding agents: {agentSorryN}. Me: {userSorryN}."
+  },
+  {
+   "id": "apology-zero",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentApology",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.apologyLedger",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cval.userSorry",
+       0
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "My coding agents apologized {agentSorryN} times this year. I apologized zero times."
+  },
+  {
+   "id": "please",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentManners",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.please",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "I said please to my coding agents {pleaseN} times this year."
+  },
+  {
+   "id": "thanks",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentManners",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.thanks",
+       20
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "I thanked my coding agents {thanksN} times this year."
+  },
+  {
+   "id": "why",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentWhy",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.why",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "I typed “why” to my coding agents {whyN} times this year."
+  },
+  {
+   "id": "swear",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentSwear",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareSwear",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.swearJar",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "My coding-agent swear jar this year: {swearN}. Most-typed: {swearTopCensored}."
+  },
+  {
+   "id": "perfect",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentPerfect",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.gradeInflation",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "My coding agents said “{gradeTermCap}” {agentGradeN} times this year. I said it {userGradeTimes}."
+  },
+  {
+   "id": "confidence",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentConfidence",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.confidence",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "My coding agents said “{confTop}” {confTopN} times this year. I said “{brokenTop}” {brokenTopN} times."
+  },
+  {
+   "id": "one-word",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentOneWord",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.oneWord",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "My most-typed one-word prompt to coding agents this year: “{oneWordTop}”. {oneWordTopN} times."
+  },
+  {
+   "id": "instruction",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentInstruction",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.instruction",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "My catchphrase with coding agents this year: “{instrTop}”, {instrTopN} times."
+  },
+  {
+   "id": "undo",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentUndo",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.undo",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "cval.undoTopN",
+       10
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "I typed “{undoTop}” to my coding agents {undoTopN} times this year."
+  },
+  {
+   "id": "opener",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentOpener",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.openerShareable",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "humor",
+   "epistemic": "observed",
+   "text": "{openerTopN} replies from my coding agents opened with “{openerTop}” this year."
+  },
+  {
+   "id": "exclaim",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentExclaim",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.exclaim",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{agentExclaimN} replies from my coding agents had an exclamation mark this year."
+  },
+  {
+   "id": "lowercase",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentLowercase",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.lowercaseBase",
+       true
+      ]
+     },
+     {
+      "gte": [
+       "content.style.lowercaseShare",
+       0.5
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{lowercasePct} of my prompts to coding agents had no capital letters."
+  },
+  {
+   "id": "caps",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentCaps",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.caps",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "observed",
+   "text": "{capsN} of my prompts to coding agents were in ALL CAPS this year."
+  },
+  {
+   "id": "code",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     },
+     {
+      "eq": [
+       "ui.shareContentCode",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "cfact.codeShare",
+       true
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "estimated",
+   "text": "≈ {codePct} of what I typed to coding agents was code, logs and traces."
+  },
+  {
+   "id": "generic",
+   "when": {
+    "all": [
+     {
+      "eq": [
+       "cfact.on",
+       true
+      ]
+     },
+     {
+      "eq": [
+       "report.isDemo",
+       false
+      ]
+     }
+    ]
+   },
+   "tone": "recognition",
+   "epistemic": "interpretation",
+   "text": "My year with coding agents, in word counts."
+  }
+ ]
+}

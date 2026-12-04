@@ -1,0 +1,18 @@
+A5a | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v1.
+
+v1.png | 1254 × 1254 px | 1 retries | selected attempt 2
+One isolated paper ball with sharply defined folds.
+Applied a strict luma-128 cutoff after checking the appearance. v1-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 12.9% / 13.6% / 12.8% / 12.8%.
+
+v2.png | 1254 × 1254 px | 0 retries | selected attempt 1
+One isolated paper ball with more fine flash detail.
+Applied a strict luma-128 cutoff after checking the appearance. v2-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 11.0% / 12.5% / 11.1% / 11.2%.
+
+v3.png | 1254 × 1254 px | 0 retries | selected attempt 1
+One isolated paper ball with a compact, high-contrast silhouette.
+Applied a strict luma-128 cutoff after checking the appearance. v3-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 11.2% / 11.9% / 9.9% / 12.0%.

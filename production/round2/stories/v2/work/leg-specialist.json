@@ -1,0 +1,72 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=specialist",
+ "frames": 2181,
+ "heldFrames": 1421,
+ "overlapFrames": 73,
+ "heldOverlapFrames": 69,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [
+  {
+   "pair": "compact/: 9 × context 9 times this year.",
+   "from": 3.05,
+   "to": 8.25,
+   "frames": 73,
+   "held": false
+  }
+ ],
+ "clipped": [],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: tokens written",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: tokens written",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ]
+ ]
+}

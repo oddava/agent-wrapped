@@ -1,0 +1,5 @@
+glyph map: 3953 entries; skin-tone sequences: 2035 (e.g. 👋🏻 👋🏼 👋🏽); flags: 262 (e.g. 🇦🇨 🇦🇩 🇦🇪 🇦🇫)
+default export emoji.user: [{"emoji":"👍","name":"thumbs up","count":8}]
+default export style.scripts: {}
+default export thanksByLanguage: {}
+share card (default options) mentions emoji or scripts: false

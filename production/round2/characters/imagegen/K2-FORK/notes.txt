@@ -1,0 +1,17 @@
+K2-FORK
+Date: 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable)
+Operator pick: v3.png
+All retained source PNGs are unmodified. Colour values were sampled from the source. Unresolved constraints are listed below.
+
+v1.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F2EFE9, #F3EFE9, #F2EFE8, #F2EEE8, #F3F0EA.
+Retries submitted: 1. Retained attempt: 2.
+Dark and off-white fills have slight RGB variation. Grey trim removed. The final stride pose has longer limbs.
+
+v2.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F2EEE8, #F3EFE8, #F2EEE7, #F2EFE8, #F3EEE8.
+Retries submitted: 1. Retained attempt: 2.
+Dark and off-white fills have slight RGB variation. Grey trim removed. Hip and raised-arm poses extend beyond the intended stub length.
+
+v3.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F2EFE8, #F2EEE8, #F1EEE7, #F2EEE7, #F1EFE7.
+Retries submitted: 2. Retained attempt: 3.
+Dark and off-white fills have slight RGB variation. All six have a clean unified black silhouette, two prongs, short solid stubs, and two off-white bars. A few prong tips are squarer than the brief.

@@ -1,0 +1,304 @@
+{
+ "file": "production/round2/stories/v2.1/walkthrough-1440x900.mp4",
+ "audioTrimmedForLookaheadS": 0.006,
+ "hits": 32,
+ "within1frame": 24,
+ "within2frames": 28,
+ "accents": {
+  "n": 26,
+  "within1frame": 18,
+  "within2frames": 22
+ },
+ "medianAbsMs": 18,
+ "maxAbsMs": 88,
+ "rows": [
+  {
+   "name": "accent ourturn",
+   "scheduled": 8.667,
+   "audio": 8.69,
+   "picture": 8.667,
+   "offsetMs": -23,
+   "audioRiseDb": 7.1,
+   "pictureChange": 98.4
+  },
+  {
+   "name": "accent stomp",
+   "scheduled": 12.667,
+   "audio": 12.715,
+   "picture": 12.667,
+   "offsetMs": -48,
+   "audioRiseDb": 4.7,
+   "pictureChange": 108.1
+  },
+  {
+   "name": "accent stomp",
+   "scheduled": 13.667,
+   "audio": 13.745,
+   "picture": 13.667,
+   "offsetMs": -78,
+   "audioRiseDb": 4.1,
+   "pictureChange": 17.7
+  },
+  {
+   "name": "harnesses downbeat (new section)",
+   "scheduled": 20,
+   "audio": 20,
+   "picture": 20,
+   "offsetMs": 0,
+   "audioRiseDb": 16.8,
+   "pictureChange": 5.3
+  },
+  {
+   "name": "quiz downbeat (new section)",
+   "scheduled": 26.667,
+   "audio": 26.665,
+   "picture": 26.667,
+   "offsetMs": 2,
+   "audioRiseDb": 13.8,
+   "pictureChange": 156.3
+  },
+  {
+   "name": "quiz guess-low",
+   "scheduled": 32,
+   "audio": 32,
+   "picture": 32,
+   "offsetMs": 0,
+   "audioRiseDb": 5,
+   "pictureChange": 5.9
+  },
+  {
+   "name": "quiz guess-high",
+   "scheduled": 34.667,
+   "audio": 34.695,
+   "picture": 34.667,
+   "offsetMs": -28,
+   "audioRiseDb": 8.2,
+   "pictureChange": 2.7
+  },
+  {
+   "name": "accent reveal",
+   "scheduled": 38.667,
+   "audio": 38.665,
+   "picture": 38.7,
+   "offsetMs": 35,
+   "audioRiseDb": 8.7,
+   "pictureChange": 169.9
+  },
+  {
+   "name": "soclose downbeat (new section)",
+   "scheduled": 46.667,
+   "audio": 46.665,
+   "picture": 46.667,
+   "offsetMs": 2,
+   "audioRiseDb": 36.4,
+   "pictureChange": 23.2
+  },
+  {
+   "name": "accent soclose",
+   "scheduled": 47.667,
+   "audio": 47.62,
+   "picture": 47.667,
+   "offsetMs": 47,
+   "audioRiseDb": 6.2,
+   "pictureChange": 5.3
+  },
+  {
+   "name": "crew downbeat (new section)",
+   "scheduled": 52,
+   "audio": 52,
+   "picture": 52,
+   "offsetMs": 0,
+   "audioRiseDb": 10.5,
+   "pictureChange": 6.1
+  },
+  {
+   "name": "accent dialogue-card",
+   "scheduled": 88,
+   "audio": 88,
+   "picture": 88,
+   "offsetMs": 0,
+   "audioRiseDb": 14.8,
+   "pictureChange": 108.4
+  },
+  {
+   "name": "c1 downbeat (new section)",
+   "scheduled": 94.667,
+   "audio": 94.665,
+   "picture": 94.667,
+   "offsetMs": 2,
+   "audioRiseDb": 8.7,
+   "pictureChange": 15.5
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 110.333,
+   "audio": 110.37,
+   "picture": 110.367,
+   "offsetMs": -3,
+   "audioRiseDb": 6.5,
+   "pictureChange": 1.7
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 110.5,
+   "audio": 110.515,
+   "picture": 110.533,
+   "offsetMs": 18,
+   "audioRiseDb": 7.7,
+   "pictureChange": 1.6
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 110.667,
+   "audio": 110.625,
+   "picture": 110.7,
+   "offsetMs": 75,
+   "audioRiseDb": 5.1,
+   "pictureChange": 1.6
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 110.833,
+   "audio": 110.85,
+   "picture": 110.867,
+   "offsetMs": 17,
+   "audioRiseDb": 5,
+   "pictureChange": 1.6
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 111,
+   "audio": 111.06,
+   "picture": 111.033,
+   "offsetMs": -27,
+   "audioRiseDb": 7.3,
+   "pictureChange": 1.6
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 111.167,
+   "audio": 111.185,
+   "picture": 111.2,
+   "offsetMs": 15,
+   "audioRiseDb": 5.7,
+   "pictureChange": 1.6
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 111.333,
+   "audio": 111.36,
+   "picture": 111.367,
+   "offsetMs": 7,
+   "audioRiseDb": 6.4,
+   "pictureChange": 1.6
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 111.5,
+   "audio": 111.445,
+   "picture": 111.533,
+   "offsetMs": 88,
+   "audioRiseDb": 5.3,
+   "pictureChange": 1.7
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 111.667,
+   "audio": 111.62,
+   "picture": 111.7,
+   "offsetMs": 80,
+   "audioRiseDb": 6.2,
+   "pictureChange": 1.7
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 111.833,
+   "audio": 111.795,
+   "picture": 111.833,
+   "offsetMs": 38,
+   "audioRiseDb": 7.7,
+   "pictureChange": 0.5
+  },
+  {
+   "name": "accent ledger-tick",
+   "scheduled": 112,
+   "audio": 112.015,
+   "picture": 112,
+   "offsetMs": -15,
+   "audioRiseDb": 6.8,
+   "pictureChange": 0.5
+  },
+  {
+   "name": "accent jar-coin",
+   "scheduled": 126.333,
+   "audio": 126.37,
+   "picture": 126.367,
+   "offsetMs": -3,
+   "audioRiseDb": 7.3,
+   "pictureChange": 3.6
+  },
+  {
+   "name": "accent review-split",
+   "scheduled": 132.667,
+   "audio": 132.695,
+   "picture": 132.667,
+   "offsetMs": -28,
+   "audioRiseDb": 8.7,
+   "pictureChange": 95.1
+  },
+  {
+   "name": "accent why-clock",
+   "scheduled": 142,
+   "audio": 141.975,
+   "picture": 142,
+   "offsetMs": 25,
+   "audioRiseDb": 6.6,
+   "pictureChange": 5.9
+  },
+  {
+   "name": "nightshift downbeat (new section)",
+   "scheduled": 154.667,
+   "audio": 154.665,
+   "picture": 154.667,
+   "offsetMs": 2,
+   "audioRiseDb": 7.6,
+   "pictureChange": 15.6
+  },
+  {
+   "name": "accent shutter",
+   "scheduled": 170,
+   "audio": 169.975,
+   "picture": 170,
+   "offsetMs": 25,
+   "audioRiseDb": 6.7,
+   "pictureChange": 35.3
+  },
+  {
+   "name": "accent stinger",
+   "scheduled": 177,
+   "audio": 176.97,
+   "picture": 177,
+   "offsetMs": 30,
+   "audioRiseDb": 7.9,
+   "pictureChange": 22
+  },
+  {
+   "name": "identity downbeat (new section)",
+   "scheduled": 184,
+   "audio": 184,
+   "picture": 184,
+   "offsetMs": 0,
+   "audioRiseDb": 13.2,
+   "pictureChange": 2
+  },
+  {
+   "name": "accent identity",
+   "scheduled": 186.333,
+   "audio": 186.335,
+   "picture": 186.333,
+   "offsetMs": -2,
+   "audioRiseDb": 6.7,
+   "pictureChange": 23.6
+  }
+ ]
+}

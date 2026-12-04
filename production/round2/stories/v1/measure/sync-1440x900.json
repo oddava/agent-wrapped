@@ -1,0 +1,172 @@
+{
+ "file": "walkthrough-1440x900.mp4",
+ "hits": 18,
+ "within1frame": 14,
+ "within2frames": 17,
+ "medianAbsMs": 13,
+ "maxAbsMs": 80,
+ "rows": [
+  {
+   "name": "compact entry",
+   "scheduled": 0.02,
+   "audio": 0.02,
+   "picture": 0.1,
+   "offsetMs": 80,
+   "audioRiseDb": 56.5,
+   "pictureChange": 4.2
+  },
+  {
+   "name": "compact stomp",
+   "scheduled": 0.687,
+   "audio": 0.77,
+   "picture": 0.767,
+   "offsetMs": -3,
+   "audioRiseDb": 9,
+   "pictureChange": 5.5
+  },
+  {
+   "name": "compact 260",
+   "scheduled": 2.02,
+   "audio": 2.02,
+   "picture": 2.033,
+   "offsetMs": 13,
+   "audioRiseDb": 5.4,
+   "pictureChange": 33.3
+  },
+  {
+   "name": "ourturn entry",
+   "scheduled": 10.187,
+   "audio": 10.185,
+   "picture": 10.2,
+   "offsetMs": 15,
+   "audioRiseDb": 11.2,
+   "pictureChange": 98.3
+  },
+  {
+   "name": "summary entry",
+   "scheduled": 14.52,
+   "audio": 14.52,
+   "picture": 14.533,
+   "offsetMs": 13,
+   "audioRiseDb": 7.4,
+   "pictureChange": 107.9
+  },
+  {
+   "name": "summary 295",
+   "scheduled": 15.52,
+   "audio": 15.525,
+   "picture": 15.533,
+   "offsetMs": 8,
+   "audioRiseDb": 4.4,
+   "pictureChange": 17.5
+  },
+  {
+   "name": "summary cube",
+   "scheduled": 16.187,
+   "audio": 16.195,
+   "picture": 16.2,
+   "offsetMs": 5,
+   "audioRiseDb": 8.5,
+   "pictureChange": 15.9
+  },
+  {
+   "name": "quiz entry",
+   "scheduled": 22.52,
+   "audio": 22.52,
+   "picture": 22.533,
+   "offsetMs": 13,
+   "audioRiseDb": 32.3,
+   "pictureChange": 168.7
+  },
+  {
+   "name": "quiz guess-low",
+   "scheduled": 27.02,
+   "audio": 27.02,
+   "picture": 27.033,
+   "offsetMs": 13,
+   "audioRiseDb": 6.5,
+   "pictureChange": 4.9
+  },
+  {
+   "name": "quiz Higher. (verdict)",
+   "scheduled": 27.353,
+   "audio": 27.355,
+   "picture": 27.367,
+   "offsetMs": 12,
+   "audioRiseDb": 9.4,
+   "pictureChange": 12
+  },
+  {
+   "name": "quiz guess-high",
+   "scheduled": 29.77,
+   "audio": 29.77,
+   "picture": 29.767,
+   "offsetMs": -3,
+   "audioRiseDb": 5.3,
+   "pictureChange": 10.1
+  },
+  {
+   "name": "reveal entry",
+   "scheduled": 33.853,
+   "audio": 33.855,
+   "picture": 33.9,
+   "offsetMs": 45,
+   "audioRiseDb": 11.5,
+   "pictureChange": 177.7
+  },
+  {
+   "name": "soclose entry",
+   "scheduled": 42.853,
+   "audio": 42.93,
+   "picture": 42.867,
+   "offsetMs": -63,
+   "audioRiseDb": 6.1,
+   "pictureChange": 23.2
+  },
+  {
+   "name": "soclose So close.",
+   "scheduled": 43.853,
+   "audio": 43.855,
+   "picture": 43.867,
+   "offsetMs": 12,
+   "audioRiseDb": 8.7,
+   "pictureChange": 5.2
+  },
+  {
+   "name": "night entry",
+   "scheduled": 47.853,
+   "audio": 47.915,
+   "picture": 47.867,
+   "offsetMs": -48,
+   "audioRiseDb": 5.3,
+   "pictureChange": 45.2
+  },
+  {
+   "name": "cue shutter",
+   "scheduled": 54.52,
+   "audio": 54.505,
+   "picture": 54.533,
+   "offsetMs": 28,
+   "audioRiseDb": 7.2,
+   "pictureChange": 34.7
+  },
+  {
+   "name": "talk entry",
+   "scheduled": 61.687,
+   "audio": 61.67,
+   "picture": 61.7,
+   "offsetMs": 30,
+   "audioRiseDb": 10.2,
+   "pictureChange": 56.7
+  },
+  {
+   "name": "talk hanko",
+   "scheduled": 62.687,
+   "audio": 62.69,
+   "picture": 62.7,
+   "offsetMs": 10,
+   "audioRiseDb": 11.2,
+   "pictureChange": 21.6
+  }
+ ]
+}

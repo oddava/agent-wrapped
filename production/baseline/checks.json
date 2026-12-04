@@ -1,0 +1,57 @@
+{
+  "reduced": {
+    "paused": "true",
+    "value": "994",
+    "svgAnimations": 0,
+    "beatAnimation": "none",
+    "ekgAnimation": "draw"
+  },
+  "keyboard": {
+    "nextBackHomeEnd": true,
+    "slideTitleFocus": "When did you actually lock in?",
+    "studioHomeIgnored": true,
+    "receiptEscape": true,
+    "tabBehindDialog": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "pause": {
+    "before": "0",
+    "after": "994",
+    "barBefore": "matrix(0.0265181, 0, 0, 1, 0, 0)",
+    "barAfter": "matrix(0.0265181, 0, 0, 1, 0, 0)",
+    "resumedAutoAdvance": true,
+    "quizOpacity": "0.784117",
+    "smilStart": 0.16359999775886536,
+    "smilEnd": 0.5939000248908997,
+    "audioWhilePaused": [
+      {
+        "at": 6758.100000023842,
+        "paused": "true",
+        "when": 0.010666666666666666
+      },
+      {
+        "at": 6760.700000047684,
+        "paused": "true",
+        "when": 0.04066666666666666
+      }
+    ]
+  },
+  "share": {
+    "demoNameCheckBoxSelected": false,
+    "pngSize": [
+      2160,
+      2700
+    ],
+    "svgWidth": "1080",
+    "svgFontEmbedding": false
+  },
+  "cli": {
+    "reportOpenedAfterCancel": true,
+    "closedNotice": true
+  }
+}

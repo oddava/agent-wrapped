@@ -1,0 +1,3 @@
+.mc-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mc-svg text { font-family: 'Anybody', sans-serif; font-weight: 900; }
+.mc-ring-text { font-size: 34px; font-stretch: 130%; letter-spacing: 2px; }

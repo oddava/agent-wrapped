@@ -1,0 +1,83 @@
+{
+ "layout": "390x844",
+ "base": "prototypes/round2-proof/v3.1/",
+ "frames": 840,
+ "maxTexts": 8,
+ "overlapFrames": 0,
+ "clippedFrames": 119,
+ "overlaps": [],
+ "clipped": [
+  {
+   "text": "20",
+   "from": 0,
+   "to": 6.333,
+   "frames": 100,
+   "box": [
+    -4,
+    445,
+    391,
+    617
+   ]
+  },
+  {
+   "text": "26",
+   "from": 0,
+   "to": 6.333,
+   "frames": 100,
+   "box": [
+    -4,
+    649,
+    391,
+    821
+   ]
+  },
+  {
+   "text": "Higher.",
+   "from": 11.533,
+   "to": 12,
+   "frames": 15,
+   "box": [
+    13,
+    163,
+    532,
+    246
+   ]
+  },
+  {
+   "text": "That’s ≈ 41 days.",
+   "from": 14.033,
+   "to": 14.067,
+   "frames": 2,
+   "box": [
+    20,
+    145,
+    396,
+    169
+   ]
+  },
+  {
+   "text": "Six short of",
+   "from": 16.033,
+   "to": 16.067,
+   "frames": 2,
+   "box": [
+    20,
+    64,
+    424,
+    101
+   ]
+  },
+  {
+   "text": "a thousand.",
+   "from": 16.033,
+   "to": 16.067,
+   "frames": 2,
+   "box": [
+    20,
+    119,
+    434,
+    156
+   ]
+  }
+ ]
+}

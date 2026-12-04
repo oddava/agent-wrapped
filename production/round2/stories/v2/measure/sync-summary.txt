@@ -1,0 +1,4 @@
+1440x900 ourturn:0 stomp:0 stomp:0 harnesses downbeat:0 quiz downbeat:0 quiz guess-low:0 quiz guess-high:0 reveal:33 soclose downbeat:0 soclose:0 crew downbeat:0 mainevent downbeat:0 nightshift downbeat:0 shutter:0 stinger:0 identity downbeat:0 identity:0
+ picture vs scheduled audio: median 0 ms, max 33 ms, within 1 frame (≤33): 17/17
+390x844 ourturn:0 stomp:0 stomp:0 harnesses downbeat:0 quiz downbeat:0 quiz guess-high:0 reveal:0 soclose downbeat:0 soclose:0 crew downbeat:0 mainevent downbeat:0 nightshift downbeat:0 shutter:0 stinger:0 identity downbeat:0 identity:0
+ picture vs scheduled audio: median 0 ms, max 0 ms, within 1 frame (≤33): 16/16

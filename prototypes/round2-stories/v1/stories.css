@@ -1,0 +1,92 @@
+/* Coauthored 2026 · stories v1. No inline styles anywhere (CSP style-src-attr 'none'); runtime styles go through CSSOM. */
+@font-face { font-family: 'Archivo'; src: url('../../round2-proof/fonts/Archivo-VF.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+@font-face { font-family: 'Martian'; src: url('../../round2-proof/fonts/MartianMono-VF.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: block; }
+@font-face { font-family: 'Dela'; src: url('../../round2-proof/fonts/DelaGothicOne-subset.woff2') format('woff2'); font-display: block; }
+
+:root { --fg: #16161A; --bg: #F4F1EA; --chrome-h: 76px; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); overscroll-behavior: none; }
+body { -webkit-tap-highlight-color: transparent; }
+#app { position: fixed; inset: 0; }
+
+/* ---- chrome: progress segments, brand, pause, sound (the app's model, src/web/App.tsx) */
+.chrome { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); color: var(--fg); pointer-events: none; }
+.bars { display: flex; gap: 5px; height: 4px; }
+.bar { position: relative; flex: 1; height: 100%; border-radius: 2px; overflow: hidden; background: currentColor; opacity: 1; }
+.bar::before { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: 0.72; }
+.bar__fill { position: absolute; inset: 0; background: currentColor; transform-origin: left center; transform: scaleX(0); }
+.bar[data-state='done'] .bar__fill { transform: scaleX(1); }
+.bar[data-state='wait'] .bar__fill { animation: wait 1s steps(2, jump-none) infinite; }
+@keyframes wait { from { opacity: 1; } to { opacity: 0.45; } }
+.chrome__row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.brand { font-family: Archivo; font-weight: 900; font-stretch: 125%; letter-spacing: 0.02em; font-size: 22px; line-height: 1; }
+.brand b { font-weight: 800; font-stretch: 100%; margin-left: 0.4em; }
+.chrome__ctl { display: flex; gap: 8px; pointer-events: auto; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; padding: 0; }
+.ic { display: block; width: 16px; height: 16px; position: relative; }
+.ic--pause::before, .ic--pause::after { content: ''; position: absolute; top: 1px; bottom: 1px; width: 5px; background: currentColor; }
+.ic--pause::before { left: 2px; } .ic--pause::after { right: 2px; }
+.ic--play::before { content: ''; position: absolute; left: 3px; top: 1px; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
+.ic--sound::before { content: ''; position: absolute; left: 0; top: 5px; width: 5px; height: 6px; background: currentColor; }
+.ic--sound::after { content: ''; position: absolute; left: 3px; top: 1px; border-style: solid; border-width: 7px 8px 7px 0; border-color: transparent currentColor transparent transparent; }
+.ic--mute::before { content: ''; position: absolute; left: 0; top: 5px; width: 5px; height: 6px; background: currentColor; }
+.ic--mute::after { content: ''; position: absolute; left: 3px; top: 1px; border-style: solid; border-width: 7px 8px 7px 0; border-color: transparent currentColor transparent transparent; opacity: 0.35; }
+.icon-btn[aria-pressed='false'] .ic--sound { opacity: 0.4; }
+.ic--left::before, .ic--right::before { content: ''; position: absolute; inset: 3px; border: solid currentColor; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.ic--right::before { transform: rotate(-135deg); }
+
+/* ---- stage: the picture sits below the chrome; its ground continues under it (body background) */
+.stage { position: absolute; left: 0; right: 0; top: var(--chrome-h); bottom: 0; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+#frame svg { position: absolute; left: 0; top: 0; display: block; }
+.grain { position: absolute; inset: 0; pointer-events: none; background-size: 256px 256px; mix-blend-mode: overlay; opacity: 0.6; }
+
+/* the quiz: real buttons over the drawn signs */
+.guesses[hidden], .replay[hidden], .paused-badge[hidden], .start[hidden], .error[hidden] { display: none; }
+.guess { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; color: transparent; font-size: 1px; }
+.guess:hover { background: rgba(244, 241, 234, 0.06); }
+.guess:disabled { display: none; }
+.replay { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); min-height: 44px; padding: 10px 22px; border: 2px solid #F4F1EA; border-radius: 999px; background: transparent; color: #F4F1EA; font-family: Archivo; font-weight: 800; font-size: 18px; cursor: pointer; }
+.replay:hover { background: #F4F1EA; color: #0B0C1C; }
+.tapfx { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid #F4F1EA; box-shadow: 0 0 0 3px rgba(22, 22, 26, 0.6); opacity: 0; pointer-events: none; }
+.paused-badge { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgba(22, 22, 26, 0.82); color: #F4F1EA; font-family: Martian; font-weight: 700; font-size: 14px; pointer-events: none; }
+
+/* edges: discoverable on hover-capable pointers only; the tap zones do the work on phones */
+.edge { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; display: none; place-items: center; border: 0; border-radius: 999px; background: rgba(22, 22, 26, 0.55); color: #F4F1EA; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
+.edge--prev { left: 10px; } .edge--next { right: 10px; }
+@media (hover: hover) and (pointer: fine) { .edge { display: grid; } #app:hover .edge { opacity: 0.55; } .edge:hover { opacity: 1; } }
+.edge:focus-visible { opacity: 1; }
+.edge:disabled { visibility: hidden; }
+
+button:focus-visible { outline: 3px solid #FFE800; outline-offset: 3px; box-shadow: 0 0 0 6px #16161A; }
+.guess:focus-visible { outline-offset: 6px; }
+#slide-title:focus { outline: none; }
+
+/* start screen (audio needs a gesture) */
+.start { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; background: #16161A; color: #F4F1EA; text-align: center; }
+.start h1 { margin: 0; font-family: Archivo; font-weight: 900; font-stretch: 125%; font-size: clamp(32px, 7vw, 84px); letter-spacing: -0.02em; line-height: 1; }
+.start .cur { display: inline-block; width: 0.42em; height: 0.82em; margin-left: 0.12em; background: #FF48B0; vertical-align: -0.08em; }
+.start-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.start button { min-width: 44px; min-height: 44px; padding: 10px 20px; border: 2px solid #F4F1EA; border-radius: 999px; background: transparent; color: #F4F1EA; font-family: Archivo; font-weight: 800; font-size: 18px; cursor: pointer; }
+.start button.primary { background: #FF48B0; border-color: #FF48B0; color: #16161A; }
+.start button[aria-busy='true'] { opacity: 0.6; }
+.start .hint { margin: 0; font-family: Martian; font-size: 15px; opacity: 0.75; max-width: 36em; }
+.error { position: fixed; inset: auto 0 40% 0; z-index: 6; text-align: center; font-family: Archivo; font-weight: 800; font-size: 20px; color: #16161A; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.measure { position: absolute; left: -9999px; top: 0; visibility: hidden; }
+
+/* SVG text classes (presentation attributes carry size and fill) */
+.ax { font-family: Archivo; font-weight: 900; font-stretch: 125%; }
+.ax112 { font-family: Archivo; font-weight: 900; font-stretch: 112.5%; }
+.ab { font-family: Archivo; font-weight: 800; font-stretch: 100%; }
+.am { font-family: Archivo; font-weight: 700; font-stretch: 100%; }
+.mono { font-family: Martian; font-weight: 500; }
+.monob { font-family: Martian; font-weight: 700; }
+.dela { font-family: Dela; }
+
+@media (max-width: 600px) {
+  .brand { font-size: 14px; }
+  .bars { gap: 3px; height: 3px; }
+  .chrome__row { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .edge { transition: none; } .bar[data-state='wait'] .bar__fill { animation: none; } }
+body.capture .start { display: none; }

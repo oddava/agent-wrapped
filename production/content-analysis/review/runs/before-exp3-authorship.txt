@@ -1,0 +1,5 @@
+aider: assistant reply with "#### " heading                user records=3 agent records=3 | user 'why'=2 user 'please'=0 wrappers=0
+codex legacy: <INSTRUCTIONS> AGENTS.md block as user turn  user records=3 agent records=0 | user 'why'=1 user 'please'=2 wrappers=1
+codex legacy control: lowercase <user_instructions>        user records=2 agent records=0 | user 'why'=0 user 'please'=0 wrappers=1
+claude: "[Request interrupted by user]" text row           user records=4 agent records=0 | user 'why'=0 user 'please'=0 wrappers=3
+claude: bash-stdout containing a literal </bash-stdout>    user records=1 agent records=0 | user 'why'=3 user 'please'=2 wrappers=2

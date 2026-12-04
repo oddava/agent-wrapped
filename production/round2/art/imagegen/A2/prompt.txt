@@ -1,0 +1,121 @@
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A2
+One oversized mechanical Enter/Return keycap, recognizably elongated, struck by a single index finger from above. Three to five bold impact strokes radiate from the point of contact. Three-quarter top view. Keycap fills 70% of the frame. Finger points in from upper right. The only allowed glyph is a clean hooked return arrow “↵” on the keycap. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+--- v1, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A2
+One oversized mechanical Enter/Return keycap, recognizably elongated, struck by a single index finger from above. Three to five bold impact strokes radiate from the point of contact. Three-quarter top view. Keycap fills 70% of the frame. Finger points in from upper right. The only allowed glyph is a clean hooked return arrow “↵” on the keycap. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Pull the camera back. Give the entire key and all impact strokes a blank white keep-out of at least 8% of the canvas along every edge. Show the complete index finger from the knuckle to the tip, directed down from upper right. Keep the three to five marks well inside the keep-out. White RGB 255,255,255; black RGB 0,0,0.
+
+--- v1, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A2
+One oversized mechanical Enter/Return keycap, recognizably elongated, struck by a single index finger from above. Three to five bold impact strokes radiate from the point of contact. Three-quarter top view. Keycap fills 70% of the frame. Finger points in from upper right. The only allowed glyph is a clean hooked return arrow “↵” on the keycap. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Reserve a solid white clear zone of at least one eighth of the canvas all around. Everything, including the full striking index finger, the lowest corner of the cap, and the impact marks, fits inside the central 75%. Keep the finger angled down from upper right, with the nearby hand receding into the tapering dry-brush silhouette. Only the arrow ↵ is visible on the cap. Render the key's length prominently.
+
+--- v2, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A2
+One oversized mechanical Enter/Return keycap, recognizably elongated, struck by a single index finger from above. Three to five bold impact strokes radiate from the point of contact. Three-quarter top view. Keycap fills 70% of the frame. Finger points in from upper right. The only allowed glyph is a clean hooked return arrow “↵” on the keycap. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Pull the camera back. Give the entire key and all impact strokes a blank white keep-out of at least 8% of the canvas along every edge. Show the complete index finger from the knuckle to the tip, directed down from upper right. Keep the three to five marks well inside the keep-out. White RGB 255,255,255; black RGB 0,0,0.
+
+--- v2, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A2
+One oversized mechanical Enter/Return keycap, recognizably elongated, struck by a single index finger from above. Three to five bold impact strokes radiate from the point of contact. Three-quarter top view. Keycap fills 70% of the frame. Finger points in from upper right. The only allowed glyph is a clean hooked return arrow “↵” on the keycap. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Reserve a solid white clear zone of at least one eighth of the canvas all around. Everything, including the full striking index finger, the lowest corner of the cap, and the impact marks, fits inside the central 75%. Keep the finger angled down from upper right, with the nearby hand receding into the tapering dry-brush silhouette. Only the arrow ↵ is visible on the cap. Render the key's length prominently.
+
+--- v3, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A2
+One oversized mechanical Enter/Return keycap, recognizably elongated, struck by a single index finger from above. Three to five bold impact strokes radiate from the point of contact. Three-quarter top view. Keycap fills 70% of the frame. Finger points in from upper right. The only allowed glyph is a clean hooked return arrow “↵” on the keycap. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Pull the camera back. Give the entire key and all impact strokes a blank white keep-out of at least 8% of the canvas along every edge. Show the complete index finger from the knuckle to the tip, directed down from upper right. Keep the three to five marks well inside the keep-out. White RGB 255,255,255; black RGB 0,0,0.
+
+--- v3, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A2
+One oversized mechanical Enter/Return keycap, recognizably elongated, struck by a single index finger from above. Three to five bold impact strokes radiate from the point of contact. Three-quarter top view. Keycap fills 70% of the frame. Finger points in from upper right. The only allowed glyph is a clean hooked return arrow “↵” on the keycap. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Reserve a solid white clear zone of at least one eighth of the canvas all around. Everything, including the full striking index finger, the lowest corner of the cap, and the impact marks, fits inside the central 75%. Keep the finger angled down from upper right, with the nearby hand receding into the tapering dry-brush silhouette. Only the arrow ↵ is visible on the cap. Render the key's length prominently.

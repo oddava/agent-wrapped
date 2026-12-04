@@ -1,0 +1,327 @@
+--- per-case redact() of the raw line (before Cf stripping) ---
+zwspKey    {"high-entropy":1} => "use this key ▮​mrtplxcd​fgjwqkzv​bnmrtyui​opasdfgh for staging"
+zwjToken   null => "my token ghp_xkcdqwerty‍plmoknijbu‍hvygctfxrd‍zeswaq expires soon"
+shyEmail   {"email":1} => "ping jane­▮ about the outage"
+winPath    {"windows-path":1,"file-name":1} => "fix the failing test in ▮ Smith\\Projects\\quokka billing\\src\\▮ please"
+winPath2   {"windows-path":1,"file-name":1} => "open ▮ Smith\\Documents\\zephyr ledger\\▮ and summarize"
+wrapped    null => "the vault passphrase is below\nqwhzkvbnmrtplxcd\nfgjwqkzvbnmrtyui"
+fullwidth  {"anthropic-key":1} => "key ▮ done"
+cyrillic   {"high-entropy":1} => "key ѕ▮ done"
+urlToken   {"assignment":1,"url":1} => "reset via ▮ today"
+bareUrl    {"hostname":1} => "reset via ▮/reset?sig=zxqvbnmlkjhgfdsapoiu today"
+quoted     null => "the wifi password is \"correct horse battery staple\" remember it"
+fenced     {"assignment":1} => "here:\n```\n▮\nquokka billing internals\n```\nthanks"
+inline     null => "set `quokka billing` env then run"
+
+--- gate-passing private candidates (validated, would cross IPC) ---
+{
+ "localOnly": true,
+ "reviewRequired": true,
+ "phrases": [
+  {
+   "term": "this key",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "use this key",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "for staging",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "opasdfgh for staging",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "my token",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "zeswaq expires",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "ping jane",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "about the outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the failing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "fix the failing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "quokka billing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "billing src",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "quokka billing src",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "zephyr ledger",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "and summarize",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "vault passphrase",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault passphrase",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "key ѕ",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  }
+ ],
+ "words": [
+  {
+   "term": "key",
+   "count": 60,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 118.23
+  },
+  {
+   "term": "reset",
+   "count": 40,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 78.47
+  },
+  {
+   "term": "mrtplxcd",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "fgjwqkzv",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "bnmrtyui",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "opasdfgh",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "staging",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "token",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "plmoknijbu",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "hvygctfxrd",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "zeswaq",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "expires",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "ping",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "jane",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  }
+ ],
+ "openers": [
+  {
+   "term": "my token",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "ping jane",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "key",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "key ѕ",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the wifi",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "set",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  }
+ ]
+}
+
+--- leaked fragments present in private output ---
+mrtplxcd           -> mrtplxcd
+fgjwqkzv           -> fgjwqkzv
+bnmrtyui           -> bnmrtyui
+opasdfgh           -> opasdfgh for staging | opasdfgh
+plmoknijbu         -> plmoknijbu
+hvygctfxrd         -> hvygctfxrd
+zeswaq             -> zeswaq expires | zeswaq
+jane               -> ping jane | jane | ping jane
+quokka             -> quokka billing | quokka billing src
+billing            -> quokka billing | billing src | quokka billing src
+zephyr             -> zephyr ledger
+ledger             -> zephyr ledger
+
+--- leaked fragments present in in-memory user word sketch (pre-gate) ---
+mrtplxcd, fgjwqkzv, bnmrtyui, opasdfgh, plmoknijbu, hvygctfxrd, zeswaq, jane, smith, quokka, billing, zephyr, ledger, qwhzkvbnmrtplxcd, fgjwqkzvbnmrtyui, horse, staple
+
+validOpenTerm("quokka billing")= true  validOpenTerm("jane smith")= true

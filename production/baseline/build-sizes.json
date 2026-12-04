@@ -1,0 +1,288 @@
+{
+  "demo": {
+    "dist/demo/demo.html": {
+      "raw": 546,
+      "gzip": 347
+    },
+    "dist/demo/favicon.svg": {
+      "raw": 296,
+      "gzip": 217
+    },
+    "dist/demo/assets/bricolage-grotesque-latin-700-normal-gtcctNPv.woff2": {
+      "raw": 22384,
+      "gzip": 22412
+    },
+    "dist/demo/assets/bricolage-grotesque-latin-800-normal-J50vIsBe.woff2": {
+      "raw": 21844,
+      "gzip": 21872
+    },
+    "dist/demo/assets/demo-CzLEox7d.js": {
+      "raw": 383120,
+      "gzip": 125258
+    },
+    "dist/demo/assets/demo-pdbQkFQO.css": {
+      "raw": 35270,
+      "gzip": 8531
+    },
+    "dist/demo/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2": {
+      "raw": 21168,
+      "gzip": 21196
+    },
+    "dist/demo/assets/jetbrains-mono-latin-600-normal-C8RAYTDA.woff2": {
+      "raw": 21860,
+      "gzip": 21888
+    },
+    "dist/demo/assets/plus-jakarta-sans-latin-400-normal-Dhut76fR.woff2": {
+      "raw": 11816,
+      "gzip": 11839
+    },
+    "dist/demo/assets/plus-jakarta-sans-latin-500-normal-Bf-nb4oT.woff2": {
+      "raw": 12312,
+      "gzip": 12335
+    },
+    "dist/demo/assets/plus-jakarta-sans-latin-600-normal-DLTa1BUW.woff2": {
+      "raw": 12188,
+      "gzip": 12211
+    },
+    "dist/demo/assets/plus-jakarta-sans-latin-700-normal-CfpNZvy6.woff2": {
+      "raw": 12244,
+      "gzip": 12267
+    },
+    "dist/demo/assets/syne-latin-700-normal-AF3Rs61n.woff2": {
+      "raw": 14072,
+      "gzip": 14092
+    },
+    "dist/demo/assets/syne-latin-800-normal-EehdNYzx.woff2": {
+      "raw": 13684,
+      "gzip": 13707
+    }
+  },
+  "web": {
+    "dist/web/favicon.svg": {
+      "raw": 296,
+      "gzip": 217
+    },
+    "dist/web/index.html": {
+      "raw": 536,
+      "gzip": 343
+    },
+    "dist/web/assets/app-6myqOY-3.js": {
+      "raw": 302886,
+      "gzip": 96441
+    },
+    "dist/web/assets/bricolage-grotesque-latin-700-normal-gtcctNPv.woff2": {
+      "raw": 22384,
+      "gzip": 22412
+    },
+    "dist/web/assets/bricolage-grotesque-latin-800-normal-J50vIsBe.woff2": {
+      "raw": 21844,
+      "gzip": 21872
+    },
+    "dist/web/assets/chunk-HPB2zGI6.js": {
+      "raw": 91464,
+      "gzip": 33581
+    },
+    "dist/web/assets/index-BPNL-x9s.css": {
+      "raw": 35330,
+      "gzip": 8539
+    },
+    "dist/web/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2": {
+      "raw": 21168,
+      "gzip": 21196
+    },
+    "dist/web/assets/jetbrains-mono-latin-600-normal-C8RAYTDA.woff2": {
+      "raw": 21860,
+      "gzip": 21888
+    },
+    "dist/web/assets/plus-jakarta-sans-latin-400-normal-Dhut76fR.woff2": {
+      "raw": 11816,
+      "gzip": 11839
+    },
+    "dist/web/assets/plus-jakarta-sans-latin-500-normal-Bf-nb4oT.woff2": {
+      "raw": 12312,
+      "gzip": 12335
+    },
+    "dist/web/assets/plus-jakarta-sans-latin-600-normal-DLTa1BUW.woff2": {
+      "raw": 12188,
+      "gzip": 12211
+    },
+    "dist/web/assets/plus-jakarta-sans-latin-700-normal-CfpNZvy6.woff2": {
+      "raw": 12244,
+      "gzip": 12267
+    },
+    "dist/web/assets/syne-latin-700-normal-AF3Rs61n.woff2": {
+      "raw": 14072,
+      "gzip": 14092
+    },
+    "dist/web/assets/syne-latin-800-normal-EehdNYzx.woff2": {
+      "raw": 13684,
+      "gzip": 13707
+    }
+  },
+  "cli": {
+    "dist/cli/report/copy-lint.js": {
+      "raw": 4794,
+      "gzip": 1427
+    },
+    "dist/cli/report/share.js": {
+      "raw": 4180,
+      "gzip": 1503
+    },
+    "dist/cli/report/types.js": {
+      "raw": 11,
+      "gzip": 31
+    },
+    "dist/cli/report/validators.js": {
+      "raw": 11399,
+      "gzip": 3042
+    },
+    "dist/cli/ingest/discovery.js": {
+      "raw": 2622,
+      "gzip": 1050
+    },
+    "dist/cli/ingest/pipeline.js": {
+      "raw": 7532,
+      "gzip": 2074
+    },
+    "dist/cli/ingest/safe-fs.js": {
+      "raw": 9935,
+      "gzip": 2723
+    },
+    "dist/cli/ingest/sqlite-stage.js": {
+      "raw": 6287,
+      "gzip": 1957
+    },
+    "dist/cli/ingest/time-window.js": {
+      "raw": 1804,
+      "gzip": 843
+    },
+    "dist/cli/ingest/tool-map.js": {
+      "raw": 1573,
+      "gzip": 702
+    },
+    "dist/cli/ingest/types.js": {
+      "raw": 11,
+      "gzip": 31
+    },
+    "dist/cli/ingest/worker.js": {
+      "raw": 1981,
+      "gzip": 727
+    },
+    "dist/cli/ingest/adapters/aider.js": {
+      "raw": 2497,
+      "gzip": 1001
+    },
+    "dist/cli/ingest/adapters/claude-code.js": {
+      "raw": 5999,
+      "gzip": 1773
+    },
+    "dist/cli/ingest/adapters/cline-roo.js": {
+      "raw": 4212,
+      "gzip": 1320
+    },
+    "dist/cli/ingest/adapters/codex-cli.js": {
+      "raw": 12800,
+      "gzip": 3102
+    },
+    "dist/cli/ingest/adapters/cursor-ide.js": {
+      "raw": 7105,
+      "gzip": 2161
+    },
+    "dist/cli/ingest/adapters/gemini-cli.js": {
+      "raw": 8374,
+      "gzip": 2336
+    },
+    "dist/cli/ingest/adapters/index.js": {
+      "raw": 792,
+      "gzip": 320
+    },
+    "dist/cli/ingest/adapters/opencode.js": {
+      "raw": 10332,
+      "gzip": 2966
+    },
+    "dist/cli/ingest/adapters/pi-agent.js": {
+      "raw": 3870,
+      "gzip": 1285
+    },
+    "dist/cli/ingest/adapters/shared.js": {
+      "raw": 21224,
+      "gzip": 5909
+    },
+    "dist/cli/cli/args.js": {
+      "raw": 4616,
+      "gzip": 1619
+    },
+    "dist/cli/cli/browser.js": {
+      "raw": 2603,
+      "gzip": 1003
+    },
+    "dist/cli/cli/index.js": {
+      "raw": 807,
+      "gzip": 436
+    },
+    "dist/cli/cli/main.js": {
+      "raw": 15638,
+      "gzip": 4272
+    },
+    "dist/cli/cli/server.js": {
+      "raw": 16623,
+      "gzip": 4838
+    },
+    "dist/cli/cli/terminal.js": {
+      "raw": 8176,
+      "gzip": 2896
+    },
+    "dist/cli/analytics/anchors.js": {
+      "raw": 3360,
+      "gzip": 1571
+    },
+    "dist/cli/analytics/archetypes.js": {
+      "raw": 14201,
+      "gzip": 4535
+    },
+    "dist/cli/analytics/dataset.js": {
+      "raw": 16684,
+      "gzip": 5084
+    },
+    "dist/cli/analytics/demo-fixtures.js": {
+      "raw": 29562,
+      "gzip": 7942
+    },
+    "dist/cli/analytics/fdr.js": {
+      "raw": 10385,
+      "gzip": 3178
+    },
+    "dist/cli/analytics/helicorder.js": {
+      "raw": 4251,
+      "gzip": 1704
+    },
+    "dist/cli/analytics/insights.js": {
+      "raw": 38281,
+      "gzip": 11183
+    },
+    "dist/cli/analytics/models.js": {
+      "raw": 4676,
+      "gzip": 1445
+    },
+    "dist/cli/analytics/pricing.js": {
+      "raw": 9094,
+      "gzip": 2371
+    },
+    "dist/cli/analytics/probable-cause.js": {
+      "raw": 7346,
+      "gzip": 2571
+    },
+    "dist/cli/analytics/report-builder.js": {
+      "raw": 13310,
+      "gzip": 4725
+    },
+    "dist/cli/analytics/statistics.js": {
+      "raw": 3661,
+      "gzip": 1400
+    },
+    "dist/cli/analytics/time.js": {
+      "raw": 9453,
+      "gzip": 2927
+    }
+  }
+}

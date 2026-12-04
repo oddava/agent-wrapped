@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { filmCopy } from './vite.film';
 import { resolve } from 'node:path';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), filmCopy()],
   base: './',
   build: {
     outDir: resolve(import.meta.dirname, 'dist/demo'),

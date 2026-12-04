@@ -1,3 +1,5 @@
+import { validateContentChapter, validateContentReceipt } from './content/validate.js';
+export { validateContentChapter } from './content/validate.js';
 import type {
   ApiScanRequest,
   CapabilityMatrix,
@@ -5,11 +7,36 @@ import type {
   DiscoveryCandidate,
   DiscoveryPlan,
   HarnessId,
+  ReceiptSourceRow,
   SnapshotMethod,
   WrappedReport,
 } from './types.js';
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+const FORBIDDEN_PATH_KEYS = new Set([
+  'canonicalPath',
+  'filePath',
+  'absPath',
+  'sourcePath',
+  'localPath',
+  'cwd',
+]);
+
+const ALLOWED_RECEIPT_SOURCE_KEYS = new Set<keyof ReceiptSourceRow>([
+  'candidateId',
+  'harness',
+  'displayName',
+  'adapterVersion',
+  'snapshotMethod',
+  'filesSeen',
+  'filesOk',
+  'filesQuarantined',
+  'linesSeen',
+  'linesSkipped',
+  'bytesRead',
+  'failureCodes',
+]);
 
 const VALID_HARNESS_IDS = new Set<HarnessId>([
   'claude-code',
@@ -238,25 +265,50 @@ export function validateApiScanRequest(
     }
   }
 
-  const out: ApiScanRequest = {
-    planId,
-    candidateIds: uniqueIds,
-  };
+  // the one-click word-count choice: required, strictly boolean, never defaulted (a missing or odd value is a 400,
+  // never a silent "yes" or "no")
+  const countWords = raw['countWords'];
+  if (typeof countWords !== 'boolean') {
+    throw new Error('INVALID_COUNT_WORDS');
+  }
+
+  const out: ApiScanRequest = { planId, candidateIds: uniqueIds, countWords };
   if (typeof investigatorInitials === 'string' && investigatorInitials.trim().length > 0) {
     out.investigatorInitials = sanitizeShortLabel(investigatorInitials, 'the crew', 24);
   }
   return out;
 }
 
+export function assertNoForbiddenPathKeys(value: unknown, depth = 0): void {
+  if (depth > 32) {
+    throw new Error('VALIDATION_MAX_DEPTH_EXCEEDED');
+  }
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i++) {
+      assertNoForbiddenPathKeys(value[i], depth + 1);
+    }
+    return;
+  }
+  if (typeof value === 'object' && value !== null) {
+    for (const key of Object.keys(value)) {
+      if (FORBIDDEN_PATH_KEYS.has(key)) {
+        throw new Error(`PRIVACY_VIOLATION_FORBIDDEN_KEY:${key}`);
+      }
+      assertNoForbiddenPathKeys((value as Record<string, unknown>)[key], depth + 1);
+    }
+  }
+}
+
 /**
  * Validates structural invariants of a WrappedReport crossing Zone 1 -> Zone 2 IPC.
  * Rejects polluted keys, unexpected schema versions, non-zero external egress claims,
- * and raw local filesystem paths in browser-facing receipt fields.
+ * and raw local filesystem paths anywhere in the report or receipt rows.
  */
 export function validateWrappedReport(raw: unknown): WrappedReport {
   assertNoPollutedKeys(raw);
+  assertNoForbiddenPathKeys(raw);
   if (!isPlainObject(raw)) throw new Error('INVALID_REPORT_OBJECT');
-  if (raw['schemaVersion'] !== '1.0.0') throw new Error('UNSUPPORTED_REPORT_SCHEMA_VERSION');
+  if (raw['schemaVersion'] !== '1.1.0') throw new Error('UNSUPPORTED_REPORT_SCHEMA_VERSION');
   if (typeof raw['registration'] !== 'string' || !/^N-[A-Z0-9]{4,8}$/.test(raw['registration'])) {
     throw new Error('INVALID_REGISTRATION');
   }
@@ -274,13 +326,27 @@ export function validateWrappedReport(raw: unknown): WrappedReport {
 
   const receipt = raw['receipt'];
   if (!isPlainObject(receipt)) throw new Error('INVALID_RECEIPT');
+  if (Object.hasOwn(receipt, 'contentNote') && (receipt['contentNote'] !== 'CONTENT_ANALYSIS_UNAVAILABLE' || Object.hasOwn(raw, 'content'))) {
+    throw new Error('INVALID_CONTENT_NOTE');
+  }
+  if (Object.hasOwn(raw, 'content')) {
+    const content = validateContentChapter(raw['content']);
+    if (Object.hasOwn(receipt, 'content')) validateContentReceipt(receipt['content'], content);
+  } else if (Object.hasOwn(receipt, 'content')) {
+    throw new Error('UNEXPECTED_CONTENT_RECEIPT');
+  }
   if (receipt['externalBytesSent'] !== 0) throw new Error('NONZERO_EXTERNAL_BYTES');
   const sources = receipt['sources'];
   if (!Array.isArray(sources)) throw new Error('INVALID_RECEIPT_SOURCES');
   for (const src of sources) {
     if (!isPlainObject(src)) throw new Error('INVALID_RECEIPT_SOURCE_ROW');
-    if (Object.hasOwn(src, 'canonicalPath') || Object.hasOwn(src, 'path') || Object.hasOwn(src, 'filePath')) {
-      throw new Error('PRIVACY_VIOLATION_RAW_PATH_IN_RECEIPT');
+    for (const key of Object.keys(src)) {
+      if (FORBIDDEN_PATH_KEYS.has(key) || key === 'path') {
+        throw new Error('PRIVACY_VIOLATION_RAW_PATH_IN_RECEIPT');
+      }
+      if (!ALLOWED_RECEIPT_SOURCE_KEYS.has(key as keyof ReceiptSourceRow)) {
+        throw new Error(`INVALID_RECEIPT_SOURCE_KEY:${key}`);
+      }
     }
     if (typeof src['candidateId'] !== 'string' || !/^rec_[a-zA-Z0-9_-]{1,32}$/.test(src['candidateId'])) {
       throw new Error('INVALID_RECEIPT_CANDIDATE_ID');

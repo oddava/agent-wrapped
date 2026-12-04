@@ -1,0 +1,15 @@
+state: ready
+candidates listed: 38 | any term in list response: false
+  Host: localhost (DNS rebinding)            -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+  Host: attacker.example (rebinding)         -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+  Origin: other loopback port                -> 403 {"errorCode":"FORBIDDEN_ORIGIN"}
+  Origin: null (sandboxed iframe)            -> 403 {"errorCode":"FORBIDDEN_ORIGIN"}
+  Sec-Fetch-Site: same-site                  -> 403 {"errorCode":"FORBIDDEN_ORIGIN"}
+  Content-Type: text/plain (simple CSRF)     -> 415 {"errorCode":"UNSUPPORTED_MEDIA_TYPE"}
+  no Authorization                           -> 401 {"errorCode":"INVALID_TOKEN"}
+  X-Forwarded-Host present                   -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+
+vetoed phrase "still failing": in content.private=false; in lexicon topTerms (shipped string)=true; replay keep -> 409 ; replay reveal -> 404
+component words of the vetoed phrase still kept and in /api/report: words:failing (kept)
+safety in /api/report: true | receipt.content.redactions in /api/report: true
+default export has private/safety/redactions: [ false, false, false ]

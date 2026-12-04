@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coauthored 2026 · stories v2 (frozen)</title>
+<link rel="stylesheet" href="./stories.css">
+</head>
+<body>
+<div id="app">
+  <header class="chrome" id="chrome">
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="chrome__row">
+      <span class="brand" aria-label="Coauthored 2026">COAUTHORED <b>2026</b></span>
+      <div class="chrome__ctl">
+        <button type="button" class="icon-btn" id="btn-pause" aria-pressed="false" aria-label="Pause (P)" title="Pause (P)"><span class="ic ic--pause" aria-hidden="true"></span></button>
+        <button type="button" class="icon-btn" id="btn-sound" aria-pressed="true" aria-label="Sound on (M)" title="Sound on (M)"><span class="ic ic--sound" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="stage" id="stage">
+    <div id="frame"></div>
+    <div class="guesses" id="guesses" role="group" aria-label="Your guess" hidden>
+      <button type="button" class="guess" data-i="0"></button>
+      <button type="button" class="guess" data-i="1"></button>
+      <button type="button" class="guess" data-i="2"></button>
+    </div>
+    <div class="actions" id="actions">
+      <button type="button" class="act act--primary" id="save" hidden>Save image</button>
+      <button type="button" class="act" id="replay" hidden>Replay</button>
+    </div>
+    <div class="tapfx" id="tapfx" aria-hidden="true"></div>
+    <div class="paused-badge" id="paused-badge" aria-hidden="true" hidden>Paused</div>
+  </main>
+  <button type="button" class="edge edge--prev" id="edge-prev" aria-label="Previous (←)"><span class="ic ic--left" aria-hidden="true"></span></button>
+  <button type="button" class="edge edge--next" id="edge-next" aria-label="Next (→)"><span class="ic ic--right" aria-hidden="true"></span></button>
+  <section class="sr-only" aria-label="Story">
+    <h2 id="slide-title" tabindex="-1"></h2>
+    <p id="slide-summary"></p>
+  </section>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <section id="start" class="start" aria-label="Start">
+    <h1>Your 2026 is ready<span class="cur" aria-hidden="true"></span></h1>
+    <div class="start-actions">
+      <button type="button" data-act="start" class="primary">Play with sound</button>
+      <button type="button" data-act="start-muted">Play muted</button>
+    </div>
+    <p class="hint">Tap right for next, left for back, hold to pause · ← → Space · P pauses · M mutes</p>
+  </section>
+  <p id="error" class="error" hidden>Your year could not be loaded. Nothing left your machine.</p>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

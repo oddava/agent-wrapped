@@ -1,0 +1,21 @@
+A4 | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v3.
+
+v1.png | 1254 × 1254 px | 2 retries | selected attempt 2
+The crescent overlaps the lid. Blank stickers stay legible. The white margin below the laptop is under target.
+Applied a strict luma-128 cutoff after checking the appearance. v1-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 11.3% / 10.1% / 11.6% / 6.1%.
+Below the 8% margin target: bottom 6.1%.
+
+v2.png | 1254 × 1254 px | 2 retries | selected attempt 2
+Laptop and crescent are fully visible. The lower margin is under target.
+Applied a strict luma-128 cutoff after checking the appearance. v2-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 14.0% / 11.0% / 10.3% / 7.1%.
+Below the 8% margin target: bottom 7.1%.
+
+v3.png | 1254 × 1254 px | 2 retries | selected attempt 2
+Clear silhouette and consistently heavy blacks. Lower clearance narrowly misses the 8% target.
+Applied a strict luma-128 cutoff after checking the appearance. v3-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 12.3% / 10.3% / 12.4% / 7.7%.
+Below the 8% margin target: bottom 7.7%.

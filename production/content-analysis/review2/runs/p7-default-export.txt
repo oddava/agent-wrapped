@@ -1,0 +1,5 @@
+glyph map: 3953 entries; skin-tone sequences: 2035 (e.g. 👋🏻 👋🏼 👋🏽); flags: 262 (e.g. 🇦🇨 🇦🇩 🇦🇪 🇦🇫)
+default export emoji.user: [{"emoji":"👍🏿","name":"thumbs up: dark skin tone","count":8},{"emoji":"🇮🇱","name":"flag: Israel","count":8}]
+default export style.scripts: {"Latin":32,"Cyrillic":40}
+default export thanksByLanguage: {"en":8}
+share card (default options) mentions emoji or scripts: false

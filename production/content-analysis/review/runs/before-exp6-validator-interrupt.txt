@@ -1,0 +1,13 @@
+topTerms term not in shipped lexicon                       rejected INVALID_CONTENT_CHAPTER
+swear term uncensored                                      rejected INVALID_CONTENT_CHAPTER
+private term with digit                                    rejected INVALID_CONTENT_CHAPTER
+private term with email                                    rejected INVALID_CONTENT_CHAPTER
+private localOnly=false                                    rejected INVALID_CONTENT_CHAPTER
+private sessions below gate (2)                            rejected INVALID_CONTENT_CHAPTER
+extra key on chapter                                       rejected INVALID_CONTENT_CHAPTER
+emoji not in glyph map (tag smuggle)                       rejected INVALID_CONTENT_CHAPTER
+receipt rawBytesPersisted=1                                rejected INVALID_CONTENT_CHAPTER
+private letters-only random token (32)                     ACCEPTED
+private Windows-path project phrase                        ACCEPTED
+
+harness interrupt text as user phrase candidates: request interrupted | by user | for tool | interrupted by user | user for tool | request interrupted by user | by user for tool | request | interrupted | user | tool

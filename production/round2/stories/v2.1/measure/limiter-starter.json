@@ -1,0 +1,79 @@
+{
+ "ref": "starter",
+ "thresholdDbfs": -1.5,
+ "lookaheadSamples": 288,
+ "truePeak": {
+  "unlimitedDbtp": 1.3,
+  "limitedDbtp": -0.9,
+  "referenceDbtp": -1.5,
+  "referenceUnlimitedDbtp": 1.33
+ },
+ "whole": {
+  "msWithGrOver0_1dB": 180,
+  "msWithGrOver1dB": 40,
+  "maxGrDb": -2.16,
+  "events": 3
+ },
+ "events": [
+  {
+   "from": 10.681,
+   "to": 10.682,
+   "rawSamplePeakDbfs": -0.48,
+   "samplesOver": 54,
+   "maxGainReductionDb": -0.62,
+   "at": 10.68,
+   "msOver0_1dB": 40,
+   "msOver0_5dB": 10,
+   "msOver1dB": 0,
+   "recoveryMsAfterLastOver": 18,
+   "momentaryOnVsOffMaxLu": 0.2,
+   "shortTermOnVsOffMaxLu": 0.1,
+   "momentaryOnVsReferenceMaxLu": 0.2,
+   "shortTermOnVsReferenceMaxLu": 0.1,
+   "momentaryRangeOn": [
+    -16.5,
+    -11.8
+   ]
+  },
+  {
+   "from": 22.671,
+   "to": 22.759,
+   "rawSamplePeakDbfs": -0.85,
+   "samplesOver": 22,
+   "maxGainReductionDb": -0.37,
+   "at": 22.66,
+   "msOver0_1dB": 50,
+   "msOver0_5dB": 0,
+   "msOver1dB": 0,
+   "recoveryMsAfterLastOver": 1,
+   "momentaryOnVsOffMaxLu": 0.1,
+   "shortTermOnVsOffMaxLu": 0.1,
+   "momentaryOnVsReferenceMaxLu": 0.2,
+   "shortTermOnVsReferenceMaxLu": 0.1,
+   "momentaryRangeOn": [
+    -16.9,
+    -9.8
+   ]
+  },
+  {
+   "from": 28.004,
+   "to": 28.056,
+   "rawSamplePeakDbfs": 1.33,
+   "samplesOver": 341,
+   "maxGainReductionDb": -2.16,
+   "at": 28,
+   "msOver0_1dB": 90,
+   "msOver0_5dB": 70,
+   "msOver1dB": 40,
+   "recoveryMsAfterLastOver": 14,
+   "momentaryOnVsOffMaxLu": 0.9,
+   "shortTermOnVsOffMaxLu": 0.2,
+   "momentaryOnVsReferenceMaxLu": 0.3,
+   "shortTermOnVsReferenceMaxLu": 0.1,
+   "momentaryRangeOn": [
+    -17.5,
+    -10.8
+   ]
+  }
+ ]
+}

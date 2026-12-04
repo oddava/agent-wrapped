@@ -1,0 +1,178 @@
+{
+  "browser": "159.0.8154.6",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "live": "Passed keyboard, denied-audio fallback, sparse fallback, consent, mute, pause, seek, visibility, replay, both scores against all five fixtures, and no external HTTP requests or console errors in Vite playback.",
+  "csp": {
+    "secure": true,
+    "local": true,
+    "blob": "AbortError",
+    "data": "AbortError",
+    "decodedFrames": 6,
+    "mediaError": 4,
+    "worker": "blocked",
+    "violations": [
+      [
+        "media-src",
+        "http://127.0.0.1:58386/prototypes/sound/probe.wav"
+      ],
+      [
+        "worker-src",
+        "http://127.0.0.1:58386/prototypes/sound/probe-helper.js"
+      ]
+    ]
+  },
+  "renders": {
+    "grain-night-owl": {
+      "seconds": 168,
+      "rate": 48000,
+      "events": 424,
+      "peakDbfs": -5.16,
+      "clips": 0,
+      "rmsDbfs": -25.15,
+      "boundaries": [
+        {
+          "title": "The year",
+          "time": 12,
+          "stepDbfs": -112.97,
+          "localMaxStepDbfs": -45.71
+        },
+        {
+          "title": "Rhythm",
+          "time": 30,
+          "stepDbfs": -116.08,
+          "localMaxStepDbfs": -48.86
+        },
+        {
+          "title": "Craft",
+          "time": 48,
+          "stepDbfs": -114.18,
+          "localMaxStepDbfs": -46.93
+        },
+        {
+          "title": "Delegation",
+          "time": 66,
+          "stepDbfs": -116.09,
+          "localMaxStepDbfs": -48.86
+        },
+        {
+          "title": "Evolution",
+          "time": 84,
+          "stepDbfs": -114.67,
+          "localMaxStepDbfs": -47.43
+        },
+        {
+          "title": "Scale",
+          "time": 102,
+          "stepDbfs": -107.79,
+          "localMaxStepDbfs": -43.45
+        },
+        {
+          "title": "Main event",
+          "time": 120,
+          "stepDbfs": -97.83,
+          "localMaxStepDbfs": -28
+        },
+        {
+          "title": "Identity",
+          "time": 144,
+          "stepDbfs": -55.85,
+          "localMaxStepDbfs": -50.37
+        },
+        {
+          "title": "Closure",
+          "time": 156,
+          "stepDbfs": -111.57,
+          "localMaxStepDbfs": -47.41
+        }
+      ],
+      "preImpactRmsDbfs": -150,
+      "impactRmsDbfs": -17.05,
+      "graphMs": 551,
+      "offlineMs": 49324,
+      "bankBytes": 5213440,
+      "offlinePcmBytes": 64512000,
+      "maxVoices": 11,
+      "endRmsDbfs": -150,
+      "wavBytes": 32256044,
+      "integratedLufs": -22.5,
+      "rangeLu": 8.3,
+      "truePeakDbtp": -5.2
+    },
+    "relay-polyglot": {
+      "seconds": 134.4,
+      "rate": 48000,
+      "events": 606,
+      "peakDbfs": -3.67,
+      "clips": 0,
+      "rmsDbfs": -24.5,
+      "boundaries": [
+        {
+          "title": "The year",
+          "time": 9.6,
+          "stepDbfs": -126.7,
+          "localMaxStepDbfs": -51.01
+        },
+        {
+          "title": "Rhythm",
+          "time": 24,
+          "stepDbfs": -129.86,
+          "localMaxStepDbfs": -54.16
+        },
+        {
+          "title": "Craft",
+          "time": 38.4,
+          "stepDbfs": -122.48,
+          "localMaxStepDbfs": -44.41
+        },
+        {
+          "title": "Delegation",
+          "time": 52.8,
+          "stepDbfs": -123.47,
+          "localMaxStepDbfs": -45.14
+        },
+        {
+          "title": "Evolution",
+          "time": 67.2,
+          "stepDbfs": -123,
+          "localMaxStepDbfs": -47.78
+        },
+        {
+          "title": "Scale",
+          "time": 81.6,
+          "stepDbfs": -116.44,
+          "localMaxStepDbfs": -47.16
+        },
+        {
+          "title": "Main event",
+          "time": 96,
+          "stepDbfs": -101.73,
+          "localMaxStepDbfs": -26.32
+        },
+        {
+          "title": "Identity",
+          "time": 115.19999999999999,
+          "stepDbfs": -51.56,
+          "localMaxStepDbfs": -47.86
+        },
+        {
+          "title": "Closure",
+          "time": 124.8,
+          "stepDbfs": -122.69,
+          "localMaxStepDbfs": -51.84
+        }
+      ],
+      "preImpactRmsDbfs": -150,
+      "impactRmsDbfs": -15.7,
+      "graphMs": 564,
+      "offlineMs": 38374,
+      "bankBytes": 6169600,
+      "offlinePcmBytes": 51609600,
+      "maxVoices": 12,
+      "endRmsDbfs": -150,
+      "wavBytes": 25804844,
+      "integratedLufs": -22.2,
+      "rangeLu": 8.5,
+      "truePeakDbtp": -3.7
+    }
+  }
+}

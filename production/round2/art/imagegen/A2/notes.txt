@@ -1,0 +1,21 @@
+A2 | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v2.
+
+v1.png | 1254 × 1254 px | 2 retries | selected attempt 2
+One striking index finger, with a dry-brush continuation into the upper-right hand. The clear zone around the plate remains tight.
+Applied a strict luma-128 cutoff after checking the appearance. v1-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 9.8% / 7.7% / 6.9% / 6.5%.
+Below the 8% margin target: top 7.7%, right 6.9%, bottom 6.5%.
+
+v2.png | 1254 × 1254 px | 2 retries | selected attempt 3
+Four impact marks and a clear return arrow. The blank margin remains tight, especially beneath the key.
+Applied a strict luma-128 cutoff after checking the appearance. v2-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 10.5% / 7.3% / 8.9% / 5.2%.
+Below the 8% margin target: top 7.3%, bottom 5.2%.
+
+v3.png | 1254 × 1254 px | 2 retries | selected attempt 2
+Three impact marks and a clear return arrow. White clearance remains tight below the key and to the right of the hand.
+Applied a strict luma-128 cutoff after checking the appearance. v3-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 8.9% / 8.7% / 6.2% / 6.9%.
+Below the 8% margin target: right 6.2%, bottom 6.9%.

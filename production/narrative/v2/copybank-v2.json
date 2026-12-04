@@ -1,0 +1,7256 @@
+{
+  "_meta": {
+    "version": 2,
+    "note": "Punched-up rewrite of production/narrative/copybank.json. Same schema: beat id -> ordered variants { id, when, tone, epistemic, text, plants?, pays? }. Beat ids and v1 `when` conditions are kept wherever the v1 variant id is kept. A loader should skip this _meta key. Utility beats (consent, scan, error, playback, receipt, share controls) are carried over from v1 unchanged, except one optional scan line.",
+    "orderRule": "Within a beat the swagger variant comes first and a plain variant follows with the same or a looser condition, so the v1 pacing rules (no adjacent humor, at most two humor variants per cut, none over a coverage disclosure) can always fall back without losing the fact.",
+    "newMotif": "compact (planted by opening.compacting, paid by closing.compact-payoff and compaction.meta)",
+    "newFacts": {
+      "fact.hoursBig": "fact.stableTime and report.totals.wallClockActiveMinutes >= 6000 (100 h).",
+      "fact.nearRound": "fact.hoursBig and wall-clock hours sit 1 to 15 hours, and at most 1.5%, below one of 250, 500, 750, 1000, 1500, 2000, 2500, 3000. Night owl: 994.3 h, 5.7 h short of 1,000.",
+      "fact.oneMoreNight": "fact.nearRound and fact.nightArc and longestNight.activeMinutes / 60 >= the hours short. Night owl: 6.15 h >= 5.7 h, so 994.3 + 6.15 = 1,000.45. A stated hypothetical, never a cause.",
+      "fact.pilotLopsided": "craft.pilotSplit.eligible and agentActionsShare >= 0.85, with prompt and request capabilities present.",
+      "fact.compactedALot": "fact.compactionsSeen and delegation.cliffDiving.totalCompactions >= 20.",
+      "fact.subagentArmy": "fact.delegationPeak and delegation.orchestra.totalSpawns >= 100.",
+      "fact.bigLeash": "fact.wideLeash and craft.leashLength.unit is tool-calls and maxCount >= 40.",
+      "fact.nemesis": "P(toolNames) and P(toolErrors), bounce-back eligible, at least 30 recorded errors, nemesisFamily present and nemesisErrorRate >= 0.10.",
+      "fact.modelLead": "fact.clear, eligible evolution, P(modelIds), at least two recognized families, and the leading family holds >= 50% of recorded requests.",
+      "fact.modelThree": "fact.modelLead and at least three recognized families with >= 1% of recorded requests each.",
+      "fact.modelMonogamy": "fact.clear, eligible evolution, P(modelIds), and one recognized family holds >= 97% of recorded requests.",
+      "fact.topModelVendor": "Vendor of the leading recognized model family from the registered label map (anthropic, openai, google, other). Used only to gate the Claude-specific greeting.",
+      "fact.firstPromptTime": "NEEDS ANALYTICS. Local HH:mm of the first recorded human prompt as a typed field. Today it exists only inside winks[first-words].text, which the v1 rules say must never be parsed.",
+      "fact.nightPrompts": "report.rhythm.longestNight.humanPrompts when fact.nightArc holds and the value is >= 5."
+    },
+    "newTokens": {
+      "year": "report.year. nextYear is report.year + 1.",
+      "sessionsN": "Bare grouped integer from totals.sessions (\"820\"). The v1 count phrases (sessionsCap and friends) still exist and still say \"recorded\".",
+      "compactionsN": "Bare grouped integer from delegation.cliffDiving.totalCompactions.",
+      "launchesN": "Bare grouped integer from delegation.orchestra.totalSpawns.",
+      "promptsN": "Bare grouped integer from totals.humanPrompts.",
+      "interruptsN": "Bare integer from totals.interrupts.",
+      "wallDays": "\"≈ N days\" from wallClockActiveMinutes / 1440, rounded to the nearest day. Only when >= 2 days.",
+      "hoursShortCap / roundHours": "Hours short of the round threshold, rounded to the nearest whole hour and spelled out one to ten (\"Six\"), and the threshold in words (\"a thousand\") or digits.",
+      "spanStart": "report.rhythm.longestNight.startTimeLabel, validated like spanEnd.",
+      "nightPromptsN": "report.rhythm.longestNight.humanPrompts.",
+      "agentTurnPct / humanTurnPct": "craft.pilotSplit shares as whole percentages that sum to 100.",
+      "nemesisFamily / nemesisErrorPct": "craft.bounceBack.nemesisFamily as its display word (execute -> \"the terminal\" where the line says so) and nemesisErrorRate as a whole percentage.",
+      "topModel / secondModel / thirdModel and their Requests / Share": "Registered display names and grouped request counts or whole-percentage shares of the three leading recognized model families. Local story only. Never on share surfaces.",
+      "modelsUsedN": "totals.modelsUsed.",
+      "tokensWrittenShort": "\"≈ 27M\" style short form of totals.tokens.written.",
+      "sessionCompactionsN": "report.mainEvent.compactions, spelled out one to ten.",
+      "firstPromptDate / firstPromptTime": "See fact.firstPromptTime. Month and day in words plus local HH:mm.",
+      "archetypeName": "report.archetype.archetypeName, known labels only."
+    },
+    "externalFacts": {
+      "token-scale.tolstoy": "Tolstoy worked on War and Peace for about six years (1863 to 1869). Verify against a cited source before shipping, or drop the variant.",
+      "hours-tease.ladder-february": "Arithmetic only: a long weekend is 72 h, two weeks is 336 h, February 2026 is 672 h."
+    }
+  },
+  "opening": [
+    {
+      "id": "compacting",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.compactedALot",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "Compacting {year}… Your agents did this {compactionsN} times. Our turn.",
+      "plants": "compact"
+    },
+    {
+      "id": "absolutely-right",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.topModelVendor",
+              "anthropic"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "You're absolutely right. {year} deserves a recap."
+    },
+    {
+      "id": "first-prompt",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.clear",
+              true
+            ]
+          },
+          {
+            "exists": "fact.firstPromptTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{firstPromptDate}, {firstPromptTime}. Your first prompt of {year}. {sessionsN} sessions followed."
+    },
+    {
+      "id": "clock-night-still-today",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nightArc",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.rhythm.solarNoon.peakMinuteOfDay",
+              1320
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "Your prompts peak at {clockTime}. Technically still today.",
+      "plants": "night"
+    },
+    {
+      "id": "clock-night-already-tomorrow",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nightArc",
+              true
+            ]
+          },
+          {
+            "lte": [
+              "report.rhythm.solarNoon.peakMinuteOfDay",
+              300
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "Your prompts peak at {clockTime}. Technically already tomorrow.",
+      "plants": "night"
+    },
+    {
+      "id": "clock-night",
+      "when": {
+        "eq": [
+          "fact.nightArc",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Your prompts peak at {clockTime}. Hold that thought.",
+      "plants": "night"
+    },
+    {
+      "id": "sources-overlap",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          },
+          {
+            "lte": [
+              "fact.sourceOverlapDays",
+              7
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Two sets of logs made it here. {overlapSentence}",
+      "plants": "coverage"
+    },
+    {
+      "id": "sources-limited",
+      "when": {
+        "eq": [
+          "fact.limited",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Here's what the logs kept. There's a story in it.",
+      "plants": "coverage"
+    },
+    {
+      "id": "small-many",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.sparse",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.totals.sessions",
+              2
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{sessionsCap} on {daysActive}. Every recap starts somewhere.",
+      "plants": "small"
+    },
+    {
+      "id": "small-one",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.sparse",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.totals.sessions",
+              1
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "One recorded session. Call it the premiere.",
+      "plants": "small"
+    },
+    {
+      "id": "palette",
+      "when": {
+        "eq": [
+          "fact.multi",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{harnessesCap}. You kept your options open.",
+      "plants": "change"
+    },
+    {
+      "id": "read-deadpan",
+      "when": {
+        "eq": [
+          "fact.readHeavy",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "This year's lead role goes to the search function.",
+      "plants": "read"
+    },
+    {
+      "id": "read-literal",
+      "when": {
+        "eq": [
+          "fact.readHeavy",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{investigateCap}. Somebody did the reading.",
+      "plants": "read"
+    },
+    {
+      "id": "scatter",
+      "when": {
+        "eq": [
+          "fact.occasional",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{daysActiveCap} across {windowDays}. You picked your moments.",
+      "plants": "scatter"
+    },
+    {
+      "id": "parallel",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "fact.parallel",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.delegationPeak",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "One of you. Rarely just one of them.",
+      "plants": "overlap"
+    },
+    {
+      "id": "count",
+      "when": {
+        "eq": [
+          "fact.nonempty",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{sessionsCap}. Roll the tape."
+    }
+  ],
+  "hours-tease": [
+    {
+      "id": "guess",
+      "when": {
+        "eq": [
+          "fact.hoursBig",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": null,
+      "text": "How many hours with your agents? Go on. Guess."
+    },
+    {
+      "id": "higher",
+      "when": {
+        "eq": [
+          "fact.hoursBig",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": null,
+      "text": "Higher."
+    },
+    {
+      "id": "ladder-february",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.hoursBig",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.totals.wallClockActiveMinutes",
+              40320
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "More than a long weekend. More than two weeks off. More than all of February."
+    },
+    {
+      "id": "ladder-weekend",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.hoursBig",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.totals.wallClockActiveMinutes",
+              4320
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "More than a long weekend. Keep going."
+    },
+    {
+      "id": "counting",
+      "when": {
+        "eq": [
+          "fact.hoursBig",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": null,
+      "text": "Counting your hours with agents… Still counting."
+    }
+  ],
+  "hours": [
+    {
+      "id": "reveal",
+      "when": {
+        "eq": [
+          "fact.hoursBig",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "{wallHours} with your agents."
+    },
+    {
+      "id": "days",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.hoursBig",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.totals.wallClockActiveMinutes",
+              2880
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "That's {wallDays}, back to back."
+    },
+    {
+      "id": "near-round",
+      "when": {
+        "eq": [
+          "fact.nearRound",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "estimated",
+      "text": "{hoursShortCap} short of {roundHours}. So close."
+    },
+    {
+      "id": "one-more-night",
+      "when": {
+        "eq": [
+          "fact.oneMoreNight",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "estimated",
+      "text": "One more night like {spanStart} → {spanEnd} would have done it.",
+      "pays": "night"
+    },
+    {
+      "id": "promotion",
+      "when": {
+        "eq": [
+          "fact.pilotLopsided",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "Agents took {agentTurnPct} of the turns. You took {humanTurnPct}. Congratulations on the promotion."
+    },
+    {
+      "id": "checked",
+      "when": {
+        "eq": [
+          "fact.hoursBig",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": null,
+      "text": "Yes. We checked the math."
+    },
+    {
+      "id": "reveal-small",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.stableTime",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "estimated",
+      "text": "{wallHours} with your agents so far."
+    }
+  ],
+  "turns": [
+    {
+      "id": "every-prompt",
+      "when": {
+        "eq": [
+          "fact.pilotLopsided",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "observed",
+      "text": "Agents took {agentTurnPct} of the turns. Every prompt was yours."
+    },
+    {
+      "id": "split",
+      "when": {
+        "eq": [
+          "fact.pilotLopsided",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Agents: {agentTurnPct} of the turns. You: {humanTurnPct}."
+    }
+  ],
+  "clock": [
+    {
+      "id": "human-still-today",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.cleanHumanClock",
+                  true
+                ]
+              },
+              {
+                "exists": "fact.clockTime"
+              }
+            ]
+          },
+          {
+            "gte": [
+              "report.rhythm.solarNoon.peakMinuteOfDay",
+              1320
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{clockTime}. Technically still today."
+    },
+    {
+      "id": "human",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Your prompts peak at {clockTime}."
+    },
+    {
+      "id": "spread",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.rhythm.solarNoon.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "No peak hour. Your prompt clock is open all day."
+    },
+    {
+      "id": "agent",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "report.rhythm.solarNoon.eligible",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.rhythm.solarNoon.clockSource",
+              "agent"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          },
+          {
+            "eq": [
+              "report.capabilities.agentRequestTimestamps",
+              "present"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Your agents' requests peak at {clockTime}. That's their clock. Yours wasn't in the logs."
+    }
+  ],
+  "night-span": [
+    {
+      "id": "need-to-talk",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nightArc",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.spanCrossesMidnight",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "We need to talk about {spanEnd}."
+    },
+    {
+      "id": "crosses-midnight",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nightArc",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.spanCrossesMidnight",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "{spanStart} → {spanEnd}. {spanDuration}. Midnight was somewhere in the middle."
+    },
+    {
+      "id": "nobody-called-it",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nightArc",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "fact.spanCrossesMidnight",
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "exists": "fact.nightPrompts"
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{nightPromptsN} prompts between {spanStart} and {spanEnd}. Nobody called it a night."
+    },
+    {
+      "id": "after-late",
+      "when": {
+        "eq": [
+          "fact.nightArc",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Your longest night ran {spanDuration}."
+    }
+  ],
+  "day-shape": [
+    {
+      "id": "scattered",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.scatteredSpike",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.stableTime",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "{peakDayDuration} in a single day. About {peakDayFactor} a typical one. When it's on, it's on."
+    },
+    {
+      "id": "streak-gap",
+      "when": {
+        "eq": [
+          "fact.streakGap",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{streakDaysCap} in a row at your longest. {gapDaysCap} off at your longest. Range."
+    },
+    {
+      "id": "streak-only",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.clear",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.capabilities.humanPromptTimestamps",
+              "present"
+            ]
+          },
+          {
+            "gte": [
+              "report.rhythm.streaks.longestStreakDays",
+              7
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "A {streakDayCount}-day streak. Somebody was on a roll."
+    }
+  ],
+  "craft-mix": [
+    {
+      "id": "balanced-three",
+      "when": {
+        "eq": [
+          "fact.balancedThree",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "Read. Edit. Run. Practically a three-way tie."
+    },
+    {
+      "id": "balanced-exact-mix",
+      "when": {
+        "eq": [
+          "fact.balancedThree",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{investigateCap}. {modifyCap}. {executeCap}."
+    },
+    {
+      "id": "measure-twice",
+      "when": {
+        "eq": [
+          "fact.readHeavy",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "Measure {readEditRatio} times. Cut once."
+    },
+    {
+      "id": "reads-lead",
+      "when": {
+        "eq": [
+          "fact.readHeavy",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{readEditRatio} reads for every edit. Your agents do the homework."
+    },
+    {
+      "id": "modify-leads",
+      "when": {
+        "eq": [
+          "fact.editHeavy",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{editReadRatio} edits for every read. Confident work."
+    },
+    {
+      "id": "execute-leads",
+      "when": {
+        "eq": [
+          "fact.executeHeavy",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{executeShare} of tool calls were commands. Run it and find out."
+    }
+  ],
+  "craft-errors": [
+    {
+      "id": "different-approach",
+      "when": {
+        "eq": [
+          "fact.recoverHigh",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{recoveryPct} of tool errors recovered within three steps. The different approach usually worked."
+    },
+    {
+      "id": "recovery",
+      "when": {
+        "eq": [
+          "fact.recoverHigh",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{recoveryPct} of tool errors were back on track within three steps."
+    },
+    {
+      "id": "nemesis-terminal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nemesis",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.craft.bounceBack.nemesisFamily",
+              "execute"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "The terminal put up a fight. {nemesisErrorPct} of commands errored."
+    },
+    {
+      "id": "nemesis",
+      "when": {
+        "eq": [
+          "fact.nemesis",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Toughest tool of the year: {nemesisFamily}. {nemesisErrorPct} of those calls errored."
+    },
+    {
+      "id": "search-and-shell-deadpan",
+      "when": {
+        "eq": [
+          "fact.readAndErrors",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "Search had the numbers. Execute had the incident log."
+    },
+    {
+      "id": "search-and-shell",
+      "when": {
+        "eq": [
+          "fact.readAndErrors",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{investigateShare} of calls were reads. The highest error rate lived in the terminal."
+    }
+  ],
+  "crew": [
+    {
+      "id": "title",
+      "when": {
+        "eq": [
+          "ui.crewPart",
+          "title"
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "Who did the work."
+    },
+    {
+      "id": "line",
+      "when": {
+        "eq": [
+          "ui.crewPart",
+          "line"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "Every tool call your agents made, sorted by job."
+    },
+    {
+      "id": "execute",
+      "when": {
+        "eq": [
+          "ui.crewFamily",
+          "execute"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "ran commands"
+    },
+    {
+      "id": "investigate",
+      "when": {
+        "eq": [
+          "ui.crewFamily",
+          "investigate"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "searched and read"
+    },
+    {
+      "id": "modify",
+      "when": {
+        "eq": [
+          "ui.crewFamily",
+          "modify"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "edited files"
+    },
+    {
+      "id": "plan",
+      "when": {
+        "eq": [
+          "ui.crewFamily",
+          "plan"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "made plans"
+    },
+    {
+      "id": "delegate",
+      "when": {
+        "eq": [
+          "ui.crewFamily",
+          "delegate"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "sent subagents"
+    },
+    {
+      "id": "research",
+      "when": {
+        "eq": [
+          "ui.crewFamily",
+          "research"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "went online"
+    },
+    {
+      "id": "never",
+      "when": {
+        "eq": [
+          "ui.crewPart",
+          "never"
+        ]
+      },
+      "tone": "utility",
+      "epistemic": "observed",
+      "text": "never called"
+    }
+  ],
+  "leash": [
+    {
+      "id": "we-didnt-look",
+      "when": {
+        "eq": [
+          "fact.bigLeash",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "One prompt. {leashMax} tool calls. Must have been some prompt."
+    },
+    {
+      "id": "tool-wide-deadpan",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.wideLeash",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.craft.leashLength.unit",
+              "tool-calls"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Typical prompt: {leashMedian} tool calls. Your record: {leashMax}."
+    },
+    {
+      "id": "let-it-cook",
+      "when": {
+        "eq": [
+          "fact.leashInterrupts",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{interruptsN} interrupts in {promptsN} prompts. You let it cook."
+    },
+    {
+      "id": "tool-interrupts",
+      "when": {
+        "eq": [
+          "fact.leashInterrupts",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{leashMedian} tool calls per prompt, typically. {interruptRate} interrupts per 100 prompts."
+    },
+    {
+      "id": "request-wide-covered",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.wideLeash",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.craft.leashLength.unit",
+              "agent-requests"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "In the logs we could read: {leashMedian} requests per prompt, typically. Once, {leashMax}."
+    },
+    {
+      "id": "short-tools",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.leashReady",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.craft.leashLength.unit",
+              "tool-calls"
+            ]
+          },
+          {
+            "lte": [
+              "report.craft.leashLength.median",
+              3
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{leashMedian} tool calls per prompt, typically. Short leash, quick turns."
+    },
+    {
+      "id": "tools",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.leashReady",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.craft.leashLength.unit",
+              "tool-calls"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{leashMedian} tool calls per prompt, typically. One in ten ran past {leashP90}."
+    },
+    {
+      "id": "requests",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.leashReady",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.craft.leashLength.unit",
+              "agent-requests"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{leashMedian} requests per prompt, typically."
+    }
+  ],
+  "delegation": [
+    {
+      "id": "conducting",
+      "when": {
+        "eq": [
+          "fact.delegationPeak",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "observed",
+      "text": "Up to {concurrent} agents at once. {launchesN} subagents launched. Someone was conducting."
+    },
+    {
+      "id": "no-raise",
+      "when": {
+        "eq": [
+          "fact.subagentArmy",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{launchesN} subagents launched. Not one asked for a raise."
+    },
+    {
+      "id": "concurrency",
+      "when": {
+        "eq": [
+          "fact.delegationPeak",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Up to {concurrent} at once. {launchesN} launched all year."
+    },
+    {
+      "id": "letting-it-cook",
+      "when": {
+        "eq": [
+          "fact.laterRuns",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "estimated",
+      "text": "{laterHours} of agent work with nobody typing. That's called letting it cook."
+    },
+    {
+      "id": "after-prompt",
+      "when": {
+        "eq": [
+          "fact.laterRuns",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "{laterHours} of agent work came 30+ minutes after your last prompt."
+    },
+    {
+      "id": "double-booked",
+      "when": {
+        "eq": [
+          "fact.overlapAndLater",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "estimated",
+      "text": "{wallHours} on the wall clock. {agentHours} once you add up every session. Somebody was double-booked."
+    },
+    {
+      "id": "two-clocks",
+      "when": {
+        "eq": [
+          "fact.overlapAndLater",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "{wallHours} on the clock. {agentHours} across all sessions. Both are true."
+    },
+    {
+      "id": "overlap-alone",
+      "when": {
+        "eq": [
+          "fact.parallel",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Your sessions add up to {parallelFactor} the hours on the clock. That math only works in parallel."
+    }
+  ],
+  "overlap-peak": [
+    {
+      "id": "outnumbered",
+      "when": {
+        "eq": [
+          "fact.delegationPeak",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "Outnumbered {concurrent} to 1. Still the one giving the cues."
+    },
+    {
+      "id": "concurrent-and-time",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.delegationPeak",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.parallel",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Up to {concurrent} at once. Session time at {parallelFactor} the wall clock."
+    },
+    {
+      "id": "concurrent-only",
+      "when": {
+        "eq": [
+          "fact.delegationPeak",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{concurrent} at once. That was the peak. {launchesN} launched all year."
+    },
+    {
+      "id": "clocks",
+      "when": {
+        "eq": [
+          "fact.parallel",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Wall clock: {wallHours}. Every session added up: {agentHours}."
+    }
+  ],
+  "compaction": [
+    {
+      "id": "tiny-recap",
+      "when": {
+        "eq": [
+          "fact.compactionsSeen",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{compactionsN} context compactions. Each one a tiny year-in-review."
+    },
+    {
+      "id": "carry-on",
+      "when": {
+        "eq": [
+          "fact.compactionContinuation",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{compactionsN} compactions. In {survivedSessions}, the work picked right back up. Forget, summarize, carry on."
+    },
+    {
+      "id": "meta",
+      "when": {
+        "eq": [
+          "fact.compactionsSeen",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "The context filled up {compactionsN} times and got squeezed into a summary. You're watching the {year} edition.",
+      "pays": "compact"
+    },
+    {
+      "id": "continuation",
+      "when": {
+        "eq": [
+          "fact.compactionContinuation",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{compactionsN} compactions. In {survivedSessions}, the requests kept coming afterward."
+    },
+    {
+      "id": "count-only",
+      "when": {
+        "eq": [
+          "fact.compactionsSeen",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{compactionsN} context compactions in the logs."
+    }
+  ],
+  "harness-mix": [
+    {
+      "id": "new-two",
+      "when": {
+        "eq": [
+          "fact.twoNewHarnesses",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Two new harnesses showed up the same week. Big week."
+    },
+    {
+      "id": "mixed-days",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.multi",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.evolution.harnessPolyglot.switchDays",
+              7
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "On {switchDays}, you had more than one harness going. Why choose."
+    },
+    {
+      "id": "shared-prompts",
+      "when": {
+        "eq": [
+          "fact.multi",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{harnessesCap}. Your favorite got {topHarnessShare} of the prompts. The rest got visits."
+    }
+  ],
+  "activity-shift": [
+    {
+      "id": "higher",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.turn",
+              true
+            ]
+          },
+          {
+            "gt": [
+              "report.evolution.turningPoint.ratio",
+              1
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Around {turnDate}, your weeks got bigger: {turnRatio} the earlier pace."
+    },
+    {
+      "id": "lower",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.turn",
+              true
+            ]
+          },
+          {
+            "lte": [
+              "report.evolution.turningPoint.ratio",
+              0.67
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Around {turnDate}, your weeks got lighter: {turnRatio} the earlier pace."
+    }
+  ],
+  "migration": [
+    {
+      "id": "after-turn",
+      "when": {
+        "eq": [
+          "fact.migrationAfterTurn",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "estimated",
+      "text": "Your weekly activity shifted first. {migrationGap} later, a new model took the lead. We're only reading the calendar."
+    },
+    {
+      "id": "before-turn",
+      "when": {
+        "eq": [
+          "fact.migrationBeforeTurn",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "estimated",
+      "text": "A new model took the lead first. {migrationGap} later, your weekly activity shifted. We're only reading the calendar."
+    },
+    {
+      "id": "same-week",
+      "when": {
+        "eq": [
+          "fact.migrationSameWeek",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "estimated",
+      "text": "Week of {migrationDate}: a new lead model and a new activity level. Same week. Draw your own conclusions."
+    },
+    {
+      "id": "other",
+      "when": {
+        "eq": [
+          "fact.migration",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "From {migrationDate}, {targetModel} took at least half your requests, four weeks running. A new favorite."
+    },
+    {
+      "id": "callback-share",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.migration",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.evolution.modelRiver.migration.shareAfter",
+              0.55
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "From {migrationDate} on, {targetModel} took {migrationShare} of your requests. It stuck."
+    }
+  ],
+  "model-loyalty": [
+    {
+      "id": "podium",
+      "when": {
+        "eq": [
+          "fact.modelThree",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{topModel}: {topModelRequests} requests. {secondModel}: {secondModelRequests}. {thirdModel}: {thirdModelRequests}. You had a favorite. You also kept your options open."
+    },
+    {
+      "id": "trial-period",
+      "when": {
+        "eq": [
+          "fact.modelLead",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{topModel} took {topModelShare} of your requests. The others got a trial period."
+    },
+    {
+      "id": "one-family",
+      "when": {
+        "eq": [
+          "fact.modelMonogamy",
+          true
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "One model family, start to finish. No drama to report."
+    },
+    {
+      "id": "roster",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.clear",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.capabilities.modelIds",
+              "present"
+            ]
+          },
+          {
+            "gte": [
+              "report.totals.modelsUsed",
+              4
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{modelsUsedN} models on the roster. Loyalty is a strong word."
+    },
+    {
+      "id": "lead-plain",
+      "when": {
+        "eq": [
+          "fact.modelLead",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{topModel} led with {topModelShare} of recorded requests."
+    }
+  ],
+  "cache": [
+    {
+      "id": "seen-this-before",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.cache",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.scale.cacheMastery.hitRate",
+              0.8
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{cacheShare} of what your agents read came from cache. They've read this before."
+    },
+    {
+      "id": "heavy",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.cache",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.scale.cacheMastery.hitRate",
+              0.9
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{cacheShare} of measured input came from cache."
+    },
+    {
+      "id": "receipt-reads",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.cache",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.scale.cacheMastery.hitRate",
+              0.8
+            ]
+          },
+          {
+            "gte": [
+              "report.scale.readToWriteRatio",
+              100
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "The receipt has a very long input column."
+    },
+    {
+      "id": "reruns",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.cache",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.scale.cacheMastery.hitRate",
+              0.6
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "{cacheShare} of input tokens were cache reads. Reruns, mostly."
+    },
+    {
+      "id": "tokens",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.cache",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.scale.cacheMastery.hitRate",
+              0.6
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Of the measured input tokens, {cacheShare} were cache reads."
+    }
+  ],
+  "token-scale": [
+    {
+      "id": "tolstoy",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.book",
+                  true
+                ]
+              },
+              {
+                "gte": [
+                  "report.scale.writtenAnchor.multiple",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "report.scale.writtenAnchor.anchorTitle",
+              "War and Peace"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "estimated",
+      "text": "≈ {bookMultiple} copies of {bookTitle}, by token count. Tolstoy took six years on the one."
+    },
+    {
+      "id": "book",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.book",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.scale.writtenAnchor.multiple",
+              2
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Your agents wrote {tokensWrittenShort} tokens. By token count, ≈ {bookMultiple} copies of {bookTitle}."
+    },
+    {
+      "id": "output-only",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "report.scale.eligible",
+              true
+            ]
+          },
+          {
+            "exists": "report.totals.tokens"
+          },
+          {
+            "eq": [
+              "report.capabilities.tokenBreakdown",
+              "present"
+            ]
+          },
+          {
+            "gte": [
+              "report.totals.tokens.written",
+              100000
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{writtenTokensCap} from your agents. They had a lot to say."
+    }
+  ],
+  "session": [
+    {
+      "id": "we-didnt-look",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.session",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.capabilities.toolNames",
+                  "present"
+                ]
+              },
+              {
+                "gt": [
+                  "report.mainEvent.toolCalls",
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.stableTime",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "estimated",
+      "text": "{sessionDuration}. {sessionTools}. What were you building? We don't know. We didn't look."
+    },
+    {
+      "id": "small-share",
+      "when": {
+        "eq": [
+          "fact.smallCenterpiece",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "{sessionDuration}. One session, {sessionTimeShare} of everything here. The headliner."
+    },
+    {
+      "id": "limited-share",
+      "when": {
+        "eq": [
+          "fact.partialCenterpiece",
+          true
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "One session holds {sessionTimeShare} of the time in these logs. The headliner."
+    },
+    {
+      "id": "compaction-three",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.sessionCompactions",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.mainEvent.compactions",
+              2
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "observed",
+      "text": "Context full. Compact. Context full. Compact. Keep going."
+    },
+    {
+      "id": "compaction-cont",
+      "when": {
+        "eq": [
+          "fact.sessionCompactions",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "It hit the context limit {sessionCompactionsN} times and kept going."
+    },
+    {
+      "id": "investigate-minutes",
+      "when": {
+        "eq": [
+          "fact.investigateSession",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "{investigateMinutesCap} led by reading, in one session. Somebody was looking for something."
+    },
+    {
+      "id": "with-tools",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.session",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.capabilities.toolNames",
+              "present"
+            ]
+          },
+          {
+            "gt": [
+              "report.mainEvent.toolCalls",
+              0
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "One session. {sessionTools}."
+    },
+    {
+      "id": "with-requests",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.session",
+              true
+            ]
+          },
+          {
+            "gt": [
+              "report.mainEvent.agentRequests",
+              0
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "One session. {sessionRequests}."
+    },
+    {
+      "id": "duration",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.session",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.stableTime",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "spectacle",
+      "epistemic": "estimated",
+      "text": "Your biggest session ran {sessionDuration}."
+    }
+  ],
+  "record-edge": [
+    {
+      "id": "overlap-one",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.sourceOverlapDays",
+              1
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "The two sets of logs share exactly one calendar day."
+    },
+    {
+      "id": "overlap-zero",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.sourceOverlapDays",
+              0
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "The two sets of logs never overlap."
+    },
+    {
+      "id": "named-gaps",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "fact.skippedLines",
+              1
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Some lines were skipped. The receipt names which logs."
+    },
+    {
+      "id": "possibly-retained",
+      "when": {
+        "eq": [
+          "fact.truncated",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Local retention may have trimmed these logs. The year was probably bigger than this."
+    }
+  ],
+  "quiet": [
+    {
+      "id": "zoom",
+      "when": {
+        "eq": [
+          "fact.quietSession",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Stay with one session for a moment."
+    },
+    {
+      "id": "overnight",
+      "when": {
+        "eq": [
+          "fact.nightArc",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Now put that hour next to one actual night."
+    },
+    {
+      "id": "change",
+      "when": {
+        "eq": [
+          "fact.migration",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Two dates. Keep them apart for a second."
+    },
+    {
+      "id": "scattered",
+      "when": {
+        "eq": [
+          "fact.scatteredSpike",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Most days were quiet. One was not."
+    },
+    {
+      "id": "overlap",
+      "when": {
+        "eq": [
+          "fact.parallel",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Count it once on the clock. Then count it by session."
+    },
+    {
+      "id": "hold",
+      "when": {
+        "eq": [
+          "fact.nonempty",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Hold that thought."
+    },
+    {
+      "id": "silent-beat",
+      "when": {
+        "eq": [
+          "fact.nonempty",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": null,
+      "text": ""
+    }
+  ],
+  "closing": [
+    {
+      "id": "night-payoff",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nightArc",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.spanCrossesMidnight",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "The clock said {clockTime}. One night said {spanEnd}. Same time next year.",
+      "pays": "night"
+    },
+    {
+      "id": "night-return",
+      "when": {
+        "eq": [
+          "fact.nightArc",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "{clockTime} was the peak. The rest of the clock was yours too.",
+      "pays": "night"
+    },
+    {
+      "id": "compact-payoff",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.compactedALot",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "End of summary. We kept the good parts.",
+      "pays": "compact"
+    },
+    {
+      "id": "every-prompt",
+      "when": {
+        "eq": [
+          "fact.pilotLopsided",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "observed",
+      "text": "The agents took most of the turns. Every prompt was yours."
+    },
+    {
+      "id": "mixed-payoff",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.multi",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "report.evolution.harnessPolyglot.switchDays",
+              7
+            ]
+          }
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "{switchDaysCap} with more than one harness in play. Keep them guessing.",
+      "pays": "change"
+    },
+    {
+      "id": "multi-return",
+      "when": {
+        "eq": [
+          "fact.multi",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "{harnessesCap}. One you.",
+      "pays": "change"
+    },
+    {
+      "id": "read-payoff",
+      "when": {
+        "eq": [
+          "fact.readHeavy",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Roll credits on the investigate calls.",
+      "pays": "read"
+    },
+    {
+      "id": "read-literal",
+      "when": {
+        "eq": [
+          "fact.readHeavy",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "That's {investigate}. Somebody did the reading.",
+      "pays": "read"
+    },
+    {
+      "id": "small-return",
+      "when": {
+        "eq": [
+          "fact.sparse",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "This is where the record starts.",
+      "pays": "small"
+    },
+    {
+      "id": "small-literal",
+      "when": {
+        "eq": [
+          "fact.sparse",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Keep this page. Next year's has something to beat.",
+      "pays": "small"
+    },
+    {
+      "id": "coverage-payoff",
+      "when": {
+        "eq": [
+          "fact.truncated",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Leave the missing pages blank.",
+      "pays": "coverage"
+    },
+    {
+      "id": "coverage-literal",
+      "when": {
+        "eq": [
+          "fact.limited",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "That's what the logs kept. It was worth telling.",
+      "pays": "coverage"
+    },
+    {
+      "id": "scatter-payoff",
+      "when": {
+        "eq": [
+          "fact.occasional",
+          true
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "Scattered dates. One story.",
+      "pays": "scatter"
+    },
+    {
+      "id": "overlap-return",
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "fact.parallel",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.delegationPeak",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "One of you. A whole section of them. Take a bow.",
+      "pays": "overlap"
+    },
+    {
+      "id": "local",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.isDemo",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "report.receipt.externalBytesSent",
+              0
+            ]
+          }
+        ]
+      },
+      "tone": "sincerity",
+      "epistemic": "interpretation",
+      "text": "That was your {year}."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "eq": [
+          "fact.nonempty",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "That was your {year} with agents. Same time next year."
+    }
+  ],
+  "share-caption": [
+    {
+      "id": "launches",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.isDemo",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "ui.shareLaunches",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "fact.delegationPeak",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "I launched {launchesN} subagents this year. Not one asked for a raise."
+    },
+    {
+      "id": "sessions",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.isDemo",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "ui.shareSessions",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "{sessionsN} sessions with coding agents this year. Here is the recap."
+    },
+    {
+      "id": "archetype",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.isDemo",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "ui.shareArchetype",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.isProvisional",
+              false
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "Apparently I'm a {archetypeName}. My agent logs said so."
+    },
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.isDemo",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "My year with coding agents, from the logs that survived."
+    },
+    {
+      "id": "demo",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.isDemo",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A fictional coding-agent recap from Coauthored."
+    },
+    {
+      "id": "local",
+      "when": {
+        "eq": [
+          "fact.nonempty",
+          true
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "My year with coding agents, compacted."
+    }
+  ],
+  "empty": [
+    {
+      "id": "selected-no-matches",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "ui.scannedSelected",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "No agent sessions found for {year}. Either a quiet year or a different folder."
+    },
+    {
+      "id": "none-found",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "ui.scannedSelected",
+              false
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "observed",
+      "text": "Nothing to recap here yet. A very short film."
+    }
+  ],
+  "empty-help": [
+    {
+      "id": "with-input",
+      "when": {
+        "eq": [
+          "ui.cliInputAvailable",
+          true
+        ]
+      },
+      "tone": "utility",
+      "epistemic": null,
+      "text": "Check the year, or point coauthored at a log directory with --input."
+    },
+    {
+      "id": "with-demo",
+      "when": {
+        "eq": [
+          "ui.canDemo",
+          true
+        ]
+      },
+      "tone": "utility",
+      "epistemic": null,
+      "text": "Or watch a fictional recap to see what a full year looks like."
+    }
+  ],
+  "empty-action": [
+    {
+      "id": "with-demo",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canDemo",
+          true
+        ]
+      },
+      "text": "View demo"
+    },
+    {
+      "id": "no-demo",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canDemo",
+          false
+        ]
+      },
+      "text": "Close report"
+    }
+  ],
+  "identity.conductor": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "conductor"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "conductor"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "You cue. They play. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "conductor"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "You cue. They play. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "conductor"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "You cue. They play. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "conductor"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "You cue. They play. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "conductor"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "You cue. They play. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "conductor"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.delegationPeak",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "One of you. Up to {concurrent} of them. You gave the cues."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "conductor"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "You cue. They play."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "conductor"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Delegation and overlap give this year its shape."
+    }
+  ],
+  "identity.architect": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "architect"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "architect"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "One prompt. A long second line. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "architect"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "One prompt. A long second line. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "architect"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "One prompt. A long second line. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "architect"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "One prompt. A long second line. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "architect"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "One prompt. A long second line. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "architect"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "You say it once. The agents take it from there."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "architect"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "One prompt. A long second line."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "architect"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "The number to watch is what followed each prompt."
+    }
+  ],
+  "identity.pair-programmer": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "pair-programmer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "pair-programmer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short runs, quick replies. You stay in the room. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "pair-programmer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short runs, quick replies. You stay in the room. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "pair-programmer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short runs, quick replies. You stay in the room. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "pair-programmer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short runs, quick replies. You stay in the room. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "pair-programmer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short runs, quick replies. You stay in the room. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "pair-programmer"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "You and your agent finish each other's tool calls."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "pair-programmer"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short runs, quick replies. You stay in the room."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "pair-programmer"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short runs between prompts put this one on the card."
+    }
+  ],
+  "identity.archaeologist": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "archaeologist"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "archaeologist"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Read first. Then read some more. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "archaeologist"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Read first. Then read some more. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "archaeologist"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Read first. Then read some more. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "archaeologist"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Read first. Then read some more. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "archaeologist"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Read first. Then read some more. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "archaeologist"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.readHeavy",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "Measure {readEditRatio} times. Cut once."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "archaeologist"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Read first. Then read some more."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "archaeologist"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Investigate calls heavily outweighed modify calls."
+    }
+  ],
+  "identity.surgeon": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "surgeon"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "surgeon"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short sessions, mostly edits. Small incisions. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "surgeon"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short sessions, mostly edits. Small incisions. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "surgeon"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short sessions, mostly edits. Small incisions. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "surgeon"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short sessions, mostly edits. Small incisions. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "surgeon"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short sessions, mostly edits. Small incisions. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "surgeon"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "In. Edit. Out."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "surgeon"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Short sessions, mostly edits. Small incisions."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "surgeon"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Minutes per session and the share of modify calls give this label its shape."
+    }
+  ],
+  "identity.shell-whisperer": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "shell-whisperer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "shell-whisperer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Your agents live in the terminal. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "shell-whisperer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Your agents live in the terminal. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "shell-whisperer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Your agents live in the terminal. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "shell-whisperer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Your agents live in the terminal. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "shell-whisperer"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Your agents live in the terminal. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "shell-whisperer"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "Run it and find out."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "shell-whisperer"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Your agents live in the terminal."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "shell-whisperer"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Execute calls made up a large share of the recorded tools."
+    }
+  ],
+  "identity.deep-diver": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "deep-diver"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "deep-diver"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Long sessions. Deep water. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "deep-diver"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Long sessions. Deep water. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "deep-diver"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Long sessions. Deep water. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "deep-diver"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Long sessions. Deep water. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "deep-diver"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Long sessions. Deep water. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "deep-diver"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "For you, the context limit is more of a checkpoint."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "deep-diver"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Long sessions. Deep water."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "deep-diver"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Long sessions or compaction marks carry this label."
+    }
+  ],
+  "identity.nomad": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "nomad"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "nomad"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Brand loyalty: not detected. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "nomad"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Brand loyalty: not detected. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "nomad"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Brand loyalty: not detected. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "nomad"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Brand loyalty: not detected. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "nomad"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Brand loyalty: not detected. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "nomad"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "You have a favorite. It rotates."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "nomad"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Brand loyalty: not detected."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "nomad"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "This label comes from the recorded mix of harnesses or model families."
+    }
+  ],
+  "identity.metronome": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "metronome"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "metronome"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Same time tomorrow. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "metronome"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Same time tomorrow. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "metronome"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Same time tomorrow. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "metronome"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Same time tomorrow. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "metronome"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Same time tomorrow. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "metronome"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "You could set a cron job by this."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "metronome"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Same time tomorrow."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "metronome"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "The label comes from how evenly your activity fell across the days you coded."
+    }
+  ],
+  "identity.sprinter": [
+    {
+      "id": "limited-peak",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "sprinter"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          },
+          {
+            "gte": [
+              "fact.peakDayRatio",
+              4
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "estimated",
+      "text": "One day in these logs ran about {peakDayFactor} a typical one. That is a sprint."
+    },
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "sprinter"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "sprinter"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "When it's on, it's on. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "sprinter"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "When it's on, it's on. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "sprinter"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "When it's on, it's on. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "sprinter"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "When it's on, it's on. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "sprinter"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "When it's on, it's on. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "sprinter"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "Quiet. Quiet. Quiet. Everything at once."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "sprinter"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "When it's on, it's on."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "sprinter"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A few high-activity days carry extra weight in this reading."
+    }
+  ],
+  "identity.free-radical": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "free-radical"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A sketch from the logs that made it."
+    },
+    {
+      "id": "threshold",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "free-radical"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.freeScored",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Every label had a threshold. Your year stayed under all of them."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "free-radical"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Unclassified. We checked. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "free-radical"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Unclassified. We checked. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "free-radical"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Unclassified. We checked. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "free-radical"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Unclassified. We checked. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "free-radical"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Unclassified. We checked. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "free-radical"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "We had eleven labels ready. None of them held."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "free-radical"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "Unclassified. We checked."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "free-radical"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "The measured features make a better ending than a single label."
+    }
+  ],
+  "identity.rookie": [
+    {
+      "id": "limited",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "rookie"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.limited",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A provisional card for the sessions we can see."
+    },
+    {
+      "id": "dawn",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "rookie"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Dawn"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A first page worth keeping. {clockTime} on the prompt clock. The early set."
+    },
+    {
+      "id": "daylight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "rookie"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Daylight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A first page worth keeping. {clockTime} on the prompt clock. A matinee."
+    },
+    {
+      "id": "twilight",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "rookie"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Twilight"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A first page worth keeping. {clockTime} on the prompt clock. The evening show."
+    },
+    {
+      "id": "nocturnal",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "rookie"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Nocturnal"
+            ]
+          },
+          {
+            "exists": "fact.clockTime"
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A first page worth keeping. {clockTime} on the prompt clock. The late show."
+    },
+    {
+      "id": "round-the-clock",
+      "when": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "fact.nonempty",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "report.archetype.id",
+                  "rookie"
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "fact.cleanHumanClock",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.chronotype",
+              "Round-the-Clock"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A first page worth keeping. No fixed hour on the prompt clock. Doors always open."
+    },
+    {
+      "id": "reveal",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "rookie"
+            ]
+          }
+        ]
+      },
+      "tone": "humor",
+      "epistemic": "interpretation",
+      "text": "It's too early to typecast you."
+    },
+    {
+      "id": "base",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "rookie"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A first page worth keeping."
+    },
+    {
+      "id": "plain",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "fact.nonempty",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "report.archetype.id",
+              "rookie"
+            ]
+          }
+        ]
+      },
+      "tone": "recognition",
+      "epistemic": "interpretation",
+      "text": "A short record. The card is provisional."
+    }
+  ],
+  "consent-title": [
+    {
+      "id": "no-sources",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.candidateCount",
+          0
+        ]
+      },
+      "text": "No supported log sources found"
+    },
+    {
+      "id": "demo",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.isDemo",
+          true
+        ]
+      },
+      "text": "Choose demo sources"
+    },
+    {
+      "id": "local",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "gt": [
+          "ui.candidateCount",
+          0
+        ]
+      },
+      "text": "Choose which logs to read"
+    }
+  ],
+  "consent-detail": [
+    {
+      "id": "demo",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.isDemo",
+          true
+        ]
+      },
+      "text": "This uses fictional records."
+    },
+    {
+      "id": "local",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.isDemo",
+          false
+        ]
+      },
+      "text": "Coauthored extracts metadata from the logs you select. Prompt text and code are excluded. The scan runs on this device."
+    }
+  ],
+  "consent-db": [
+    {
+      "id": "snapshot",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.selectedCredentialRisk",
+          true
+        ]
+      },
+      "text": "A selected database may contain credentials. Coauthored reads only the supported metadata fields from a temporary local copy."
+    }
+  ],
+  "consent-selection": [
+    {
+      "id": "required",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.selectedCount",
+          0
+        ]
+      },
+      "text": "Select a source to scan."
+    },
+    {
+      "id": "optional-name",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "gt": [
+          "ui.selectedCount",
+          0
+        ]
+      },
+      "text": "Name for the report, optional"
+    }
+  ],
+  "consent-start": [
+    {
+      "id": "demo",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.isDemo",
+              true
+            ]
+          },
+          {
+            "gt": [
+              "ui.selectedCount",
+              0
+            ]
+          }
+        ]
+      },
+      "text": "Show demo recap"
+    },
+    {
+      "id": "scan",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.isDemo",
+              false
+            ]
+          },
+          {
+            "gt": [
+              "ui.selectedCount",
+              0
+            ]
+          }
+        ]
+      },
+      "text": "Scan selected logs"
+    }
+  ],
+  "scan-wait": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.scanState",
+          "ready"
+        ]
+      },
+      "text": "Report ready"
+    },
+    {
+      "id": "cancelled",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.scanState",
+          "cancelled"
+        ]
+      },
+      "text": "Scan cancelled"
+    },
+    {
+      "id": "failed",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.scanState",
+          "error"
+        ]
+      },
+      "text": "Scan stopped"
+    },
+    {
+      "id": "demo",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "eq": [
+              "ui.isDemo",
+              true
+            ]
+          }
+        ]
+      },
+      "text": "Opening fictional records"
+    },
+    {
+      "id": "all-file-progress",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "eq": [
+              "ui.allFilesProcessed",
+              true
+            ]
+          }
+        ]
+      },
+      "text": "Preparing the report"
+    },
+    {
+      "id": "all-file-progress-wink",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "eq": [
+              "ui.allFilesProcessed",
+              true
+            ]
+          }
+        ]
+      },
+      "tone": "utility",
+      "epistemic": null,
+      "text": "Compacting your year…"
+    },
+    {
+      "id": "source",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "exists": "ui.currentHarness"
+          }
+        ]
+      },
+      "text": "Reading metadata from {currentHarness}"
+    },
+    {
+      "id": "progress",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "gt": [
+              "ui.filesDone",
+              0
+            ]
+          }
+        ]
+      },
+      "text": "Counting recorded events"
+    },
+    {
+      "id": "start",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.scanState",
+          "scanning"
+        ]
+      },
+      "text": "Opening selected logs"
+    }
+  ],
+  "scan-count": [
+    {
+      "id": "files",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "gt": [
+              "ui.filesTotal",
+              0
+            ]
+          }
+        ]
+      },
+      "text": "{filesDone} of {filesTotal} files processed"
+    },
+    {
+      "id": "events",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "eq": [
+              "ui.filesTotal",
+              0
+            ]
+          },
+          {
+            "gt": [
+              "ui.eventsProcessed",
+              0
+            ]
+          }
+        ]
+      },
+      "text": "{eventsProcessed} events processed"
+    }
+  ],
+  "scan-cancel": [
+    {
+      "id": "active",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.scanState",
+              "scanning"
+            ]
+          },
+          {
+            "eq": [
+              "ui.canCancel",
+              true
+            ]
+          }
+        ]
+      },
+      "text": "Cancel scan"
+    }
+  ],
+  "scan-skip": [
+    {
+      "id": "demo",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "ui.isDemo",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "ui.canSkipScan",
+              true
+            ]
+          }
+        ]
+      },
+      "text": "Skip demo scan"
+    }
+  ],
+  "scan-open": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.scanState",
+          "ready"
+        ]
+      },
+      "text": "Open report"
+    }
+  ],
+  "error": [
+    {
+      "id": "expired",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "ui.errorCode",
+              "INVALID_TOKEN"
+            ]
+          },
+          {
+            "eq": [
+              "ui.errorCode",
+              "HTTP_401"
+            ]
+          }
+        ]
+      },
+      "text": "This local link is no longer valid. Run coauthored again for a new link."
+    },
+    {
+      "id": "unreachable",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.errorCode",
+          "NETWORK_UNREACHABLE"
+        ]
+      },
+      "text": "Can’t reach Coauthored on this device. Check the terminal and reopen the local link."
+    },
+    {
+      "id": "closed",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.errorCode",
+          "SERVER_CLOSED"
+        ]
+      },
+      "text": "Coauthored has closed. Run it again to open a report."
+    },
+    {
+      "id": "scan",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.errorCode",
+          "SCAN_FAILED"
+        ]
+      },
+      "text": "The scan stopped before the report was ready. Try again or change the selected logs."
+    },
+    {
+      "id": "origin",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "any": [
+          {
+            "eq": [
+              "ui.errorCode",
+              "FORBIDDEN_ORIGIN"
+            ]
+          },
+          {
+            "eq": [
+              "ui.errorCode",
+              "FORBIDDEN_AUTHORITY"
+            ]
+          }
+        ]
+      },
+      "text": "Open the local link printed in the terminal."
+    },
+    {
+      "id": "export",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.errorCode",
+          "EXPORT_FAILED"
+        ]
+      },
+      "text": "The image could not be saved. Try the export again."
+    },
+    {
+      "id": "clipboard",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.errorCode",
+          "CLIPBOARD_FAILED"
+        ]
+      },
+      "text": "The caption could not be copied. You can select and copy it here."
+    },
+    {
+      "id": "other",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "exists": "ui.errorCode"
+      },
+      "text": "Coauthored couldn’t finish this action. Try again."
+    }
+  ],
+  "playback-back": [
+    {
+      "id": "go",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canBack",
+          true
+        ]
+      },
+      "text": "Previous scene"
+    }
+  ],
+  "playback-next": [
+    {
+      "id": "go",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canNext",
+          true
+        ]
+      },
+      "text": "Next scene"
+    }
+  ],
+  "playback-pause": [
+    {
+      "id": "paused",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.paused",
+          true
+        ]
+      },
+      "text": "Play"
+    },
+    {
+      "id": "playing",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.paused",
+          false
+        ]
+      },
+      "text": "Pause"
+    }
+  ],
+  "playback-sound": [
+    {
+      "id": "on",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.sound",
+          true
+        ]
+      },
+      "text": "Mute"
+    },
+    {
+      "id": "off",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.sound",
+          false
+        ]
+      },
+      "text": "Unmute"
+    }
+  ],
+  "playback-replay": [
+    {
+      "id": "end",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canReplay",
+          true
+        ]
+      },
+      "text": "Replay recap"
+    }
+  ],
+  "playback-skip": [
+    {
+      "id": "go",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canSkipStory",
+          true
+        ]
+      },
+      "text": "Skip to summary"
+    }
+  ],
+  "receipt-open": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.hasReceipt",
+          true
+        ]
+      },
+      "text": "View data receipt"
+    }
+  ],
+  "receipt-close": [
+    {
+      "id": "open",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.receiptOpen",
+          true
+        ]
+      },
+      "text": "Close data receipt"
+    }
+  ],
+  "share-title": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canExport",
+          true
+        ]
+      },
+      "text": "Make a share card"
+    }
+  ],
+  "share-detail": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canExport",
+          true
+        ]
+      },
+      "text": "Preview the image and choose which stats it includes."
+    }
+  ],
+  "share-preview": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canExport",
+          true
+        ]
+      },
+      "text": "Preview share card"
+    }
+  ],
+  "share-export": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canExport",
+          true
+        ]
+      },
+      "text": "Save image"
+    }
+  ],
+  "share-copy": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canCopyCaption",
+          true
+        ]
+      },
+      "text": "Copy caption"
+    }
+  ],
+  "share-copied": [
+    {
+      "id": "done",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.captionCopied",
+          true
+        ]
+      },
+      "text": "Caption copied"
+    }
+  ],
+  "report-close": [
+    {
+      "id": "ready",
+      "tone": "utility",
+      "epistemic": null,
+      "when": {
+        "eq": [
+          "ui.canClose",
+          true
+        ]
+      },
+      "text": "Close report"
+    }
+  ]
+}

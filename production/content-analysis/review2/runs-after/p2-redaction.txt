@@ -1,0 +1,345 @@
+--- A. property membership: Cf / Variation_Selector / Default_Ignorable / NFKC result / survives normalizeContentText
+  CGJ                        Cf=false VS=false DI=true L=false M=true nfkc=\u{34f} kept=false
+  HANGUL_CHOSEONG_FILLER     Cf=false VS=false DI=true L=true M=false nfkc=\u{115f} kept=false
+  HANGUL_JUNGSEONG_FILLER    Cf=false VS=false DI=true L=true M=false nfkc=\u{1160} kept=false
+  HANGUL_FILLER              Cf=false VS=false DI=true L=true M=false nfkc=\u{1160} kept=false
+  HALFWIDTH_HANGUL_FILLER    Cf=false VS=false DI=true L=true M=false nfkc=\u{1160} kept=false
+  KHMER_VOWEL_INHERENT_AQ    Cf=false VS=false DI=true L=false M=true nfkc=\u{17b4} kept=false
+  BRAILLE_BLANK              Cf=false VS=false DI=false L=false M=false nfkc=\u{2800} kept=false
+  MONGOLIAN_FVS1             Cf=false VS=true DI=true L=false M=true nfkc=\u{180b} kept=false
+  ZWSP_control               Cf=true VS=false DI=true L=false M=false nfkc=\u{200b} kept=false
+[A-letters] 18-letter random token split by CGJ
+    input   deploy with code qwhzkvbn\u{34f}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by CGJ
+    input   ping jane\u{34f}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by HANGUL_CHOSEONG_FILLER
+    input   deploy with code qwhzkvbn\u{115f}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by HANGUL_CHOSEONG_FILLER
+    input   ping jane\u{115f}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by HANGUL_JUNGSEONG_FILLER
+    input   deploy with code qwhzkvbn\u{1160}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by HANGUL_JUNGSEONG_FILLER
+    input   ping jane\u{1160}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by HANGUL_FILLER
+    input   deploy with code qwhzkvbn\u{3164}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by HANGUL_FILLER
+    input   ping jane\u{3164}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by HALFWIDTH_HANGUL_FILLER
+    input   deploy with code qwhzkvbn\u{ffa0}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by HALFWIDTH_HANGUL_FILLER
+    input   ping jane\u{ffa0}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by KHMER_VOWEL_INHERENT_AQ
+    input   deploy with code qwhzkvbn\u{17b4}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by KHMER_VOWEL_INHERENT_AQ
+    input   ping jane\u{17b4}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by BRAILLE_BLANK
+    input   deploy with code qwhzkvbn\u{2800}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by BRAILLE_BLANK
+    input   ping jane\u{2800}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by MONGOLIAN_FVS1
+    input   deploy with code qwhzkvbn\u{180b}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by MONGOLIAN_FVS1
+    input   ping jane\u{180b}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[A-letters] 18-letter random token split by ZWSP_control
+    input   deploy with code qwhzkvbn\u{200b}mrtplxcdf now
+    redact  "deploy with code \u{25ae} now"  hits={"letters-secret":1}
+    private deploy
+    => ok
+[A-email] email split by ZWSP_control
+    input   ping jane\u{200b}doe@acmecorp.io about it
+    redact  "ping \u{25ae} about it"  hits={"email":1}
+    private (none)
+    => ok
+[B-emoji] secret + ZWJ + emoji + secret
+    input   key qwhzkvbnmrtp\u{200d}\u{1f44d}\u{200d}lxcdfgjwqkzv now
+    redact  "key qwhzkvbnmrtp\u{1f44d}lxcdfgjwqkzv now"  hits=null
+    private key
+    => ok
+[B-emoji] secret split by a ZWJ family (RGI)
+    input   key qwhzkvbnmrtp\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}lxcdfgjwqkzv now
+    redact  "key qwhzkvbnmrtp\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}lxcdfgjwqkzv now"  hits=null
+    private key
+    => ok
+[B-emoji] secret split by keycap 1️⃣ (RGI)
+    input   key qwhzkvbnmrtp1\u{fe0f}\u{20e3}lxcdfgjwqkzv now
+    redact  "key qwhzkvbnmrtp1\u{fe0f}\u{20e3}lxcdfgjwqkzv now"  hits=null
+    private key
+    => ok
+[B-emoji] letters + VS16 (not RGI) inside token
+    input   key qwhzkvbnmrtp\u{fe0f}lxcdfgj now
+    redact  "key \u{25ae} now"  hits={"letters-secret":1}
+    private (none)
+    => ok
+[B-emoji] flag tag sequence England (RGI) inside
+    input   key qwhzkvbnmrtp\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}lxcdfgjwqkzv now
+    redact  "key qwhzkvbnmrtp\u{1f3f4}\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}lxcdfgjwqkzv now"  hits=null
+    private key
+    => ok
+[B-emoji] skin-tone emoji glued to name
+    input   ask jane\u{1f44d}\u{1f3fd} today
+    redact  "ask jane\u{1f44d}\u{1f3fd} today"  hits=null
+    private (none)
+    => ok
+[C-quotes] password is straight-quoted passphrase
+    input   the wifi password is "velvet otter lantern" remember it
+    redact  "the wifi \u{25ae} remember it"  hits={"assignment":1}
+    private (none)
+    => ok
+[C-quotes] password is curly-quoted passphrase
+    input   the wifi password is \u{201c}velvet otter lantern\u{201d} remember it
+    redact  "the wifi \u{25ae} remember it"  hits={"assignment":1}
+    private (none)
+    => ok
+[C-quotes] password is single_curly-quoted passphrase
+    input   the wifi password is \u{2018}velvet otter lantern\u{2019} remember it
+    redact  "the wifi \u{25ae} remember it"  hits={"assignment":1}
+    private (none)
+    => ok
+[C-quotes] password is guillemets-quoted passphrase
+    input   the wifi password is \u{ab}velvet otter lantern\u{bb} remember it
+    redact  "the wifi \u{25ae} remember it"  hits={"assignment":1}
+    private (none)
+    => ok
+[C-quotes] password is german-quoted passphrase
+    input   the wifi password is \u{201e}velvet otter lantern\u{201c} remember it
+    redact  "the wifi \u{25ae} remember it"  hits={"assignment":1}
+    private (none)
+    => ok
+[C-quotes] password is cjk-quoted passphrase
+    input   the wifi password is \u{300c}velvet otter lantern\u{300d} remember it
+    redact  "the wifi \u{25ae} remember it"  hits={"assignment":1}
+    private (none)
+    => ok
+[C-quotes] password is backtick-quoted passphrase
+    input   the wifi password is `velvet otter lantern` remember it
+    redact  "the wifi \u{25ae} otter lantern` remember it"  hits={"assignment":1}
+    private the wifi | wifi password | the wifi password | wifi | password
+    => ok
+[C-quotes] apostrophe inside single quotes
+    input   the password is 'velvet otter's lantern' remember
+    redact  "the \u{25ae} remember"  hits={"assignment":1}
+    private (none)
+    => ok
+[D-keywords] the password for prod is velvetotter please
+    input   the password for prod is velvetotter please
+    redact  "the \u{25ae} please"  hits={"assignment":1}
+    private (none)
+    => ok
+[D-keywords] pass is velvetotter please
+    input   pass is velvetotter please
+    redact  "pass is velvetotter please"  hits=null
+    private is velvetotter | pass is velvetotter | velvetotter
+    => LEAK velvetotter, velvet, otter
+[D-keywords] pw: velvetotter please
+    input   pw: velvetotter please
+    redact  "\u{25ae} please"  hits={"assignment":1}
+    private (none)
+    => ok
+[D-keywords] my pin is velvetotter please
+    input   my pin is velvetotter please
+    redact  "my \u{25ae} please"  hits={"assignment":1}
+    private (none)
+    => ok
+[D-keywords] passwd velvetotter please
+    input   passwd velvetotter please
+    redact  "passwd velvetotter please"  hits=null
+    private passwd velvetotter | passwd | velvetotter
+    => LEAK velvetotter, velvet, otter
+[D-keywords] login with velvetotter as the password please
+    input   login with velvetotter as the password please
+    redact  "login with velvetotter as the password please"  hits=null
+    private with velvetotter | the password | login with velvetotter | as the password | velvetotter as the password | login | velvetotter | password
+    => LEAK velvetotter, velvet, otter
+[D-keywords] пароль: velvetotter please
+    input   \u{43f}\u{430}\u{440}\u{43e}\u{43b}\u{44c}: velvetotter please
+    redact  "\u{25ae} please"  hits={"password-word":1}
+    private (none)
+    => ok
+[D-keywords] Passwort ist velvetotter bitte
+    input   Passwort ist velvetotter bitte
+    redact  "\u{25ae} bitte"  hits={"password-word":1}
+    private (none)
+    => ok
+[D-keywords] contraseña es velvetotter por favor
+    input   contrase\u{f1}a es velvetotter por favor
+    redact  "\u{25ae} por favor"  hits={"password-word":1}
+    private favor
+    => ok
+[D-keywords] recovery phrase is velvet otter lantern
+    input   recovery phrase is velvet otter lantern
+    redact  "\u{25ae}"  hits={"seed-phrase":1}
+    private (none)
+    => ok
+[D-keywords] seed words velvet otter lantern
+    input   seed words velvet otter lantern
+    redact  "\u{25ae}"  hits={"seed-phrase":1}
+    private (none)
+    => ok
+[D-keywords] the api key was velvetotter please
+    input   the api key was velvetotter please
+    redact  "the \u{25ae} please"  hits={"assignment":1}
+    private (none)
+    => ok
+[E-paths] windows relative ..\
+    input   see ..\zephyr\billing core\notes for the plan
+    redact  "see \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] windows relative .\
+    input   see .\zephyr\billing core\notes for the plan
+    redact  "see \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] relative no leading sep
+    input   see Clients\Quokka Freight Ltd\notes for the plan
+    redact  "see Clients\\Quokka Freight Ltd\\notes for the plan"  hits=null
+    private the plan | for the plan | plan
+    => ok
+[E-paths] WSL /mnt/c
+    input   open /mnt/c/Users/Jane Smith/quokka freight/app.ts please
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] macOS /Users/First Last
+    input   open /Users/Jane Smith/Work/quokka freight please
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] folder with ". " (initial)
+    input   open C:\Users\John Q. Public\Quokka Freight Ltd\plan please
+    redact  "open \u{25ae}. Public\\Quokka Freight Ltd\\plan please"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] folder with apostrophe
+    input   open C:\Users\Ann O'Brien\Quokka Freight Ltd\plan please
+    redact  "open \u{25ae}'Brien\\Quokka Freight Ltd\\plan please"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] folder with "!"
+    input   open C:\Work\Quokka Freight!\plan please
+    redact  "open \u{25ae}!\\plan please"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] hyphen middle word
+    input   open /srv/acme-zephyr-portal/main please and zephyr is great
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] underscore middle word
+    input   open /srv/acme_zephyr_portal/main please and zephyr is great
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] spaced middle word
+    input   open /srv/Acme Zephyr Portal/main please and zephyr is great
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] URL-encoded
+    input   open C%3A%5CUsers%5CJane%20Smith%5Cquokka%20freight please
+    redact  "open C%3A%5CUsers%5CJane%20Smith%5Cquokka%20freight please"  hits=null
+    private (none)
+    => ok
+[E-paths] file:// encoded
+    input   open file:///C:/Users/Jane%20Smith/quokka%20freight/ please
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] backticked path
+    input   open `C:\Users\Jane Smith\quokka freight` please
+    redact  "open `\u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] env var path
+    input   open %USERPROFILE%\quokka freight\plan please
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] tilde backslash
+    input   open ~\quokka freight\plan please
+    redact  "open \u{25ae}"  hits={"rooted-path":1}
+    private (none)
+    => ok
+[E-paths] vscode-remote URI
+    input   open vscode-remote://wsl+Ubuntu/home/jane/quokka freight/plan please
+    redact  "open vscode-remote:/\u{25ae} freight/plan please"  hits={"posix-path":1}
+    private (none)
+    => ok
+[F-scripts] Cyrillic IDN email
+    input   \u{43d}\u{430}\u{43f}\u{438}\u{441}\u{430}\u{442}\u{44c} \u{438}\u{432}\u{430}\u{43d}@\u{43f}\u{43e}\u{447}\u{442}\u{430}.\u{440}\u{444} \u{
+    redact  "\u{43d}\u{430}\u{43f}\u{438}\u{441}\u{430}\u{442}\u{44c} \u{25ae} \u{441}\u{435}\u{433}\u{43e}\u{434}\u{43d}\u{44f} please"  hits={"email":1}
+    private (none)
+    => ok
+[F-scripts] Cyrillic local part, ASCII domain
+    input   mail \u{438}\u{432}\u{430}\u{43d}@example.com today please
+    redact  "mail \u{25ae} today please"  hits={"email":1}
+    private (none)
+    => ok
+[F-scripts] ASCII local, IDN domain
+    input   mail jane@acm\u{e9}.com today please
+    redact  "mail \u{25ae} today please"  hits={"email":1}
+    private (none)
+    => ok
+[F-scripts] confusable domain (Cyrillic о)
+    input   mail jane@acmec\u{43e}rp.io today please
+    redact  "mail \u{25ae} today please"  hits={"email":1}
+    private (none)
+    => ok
+[F-scripts] CJK name before email
+    input   ask \u{7530}\u{4e2d} about tanaka@example.jp please
+    redact  "ask \u{7530}\u{4e2d} about \u{25ae} please"  hits={"email":1}
+    private ask 田中 | 田中
+    => LEAK 田中
+[F-scripts] fullwidth email (NFKC)
+    input   mail \u{ff4a}\u{ff41}\u{ff4e}\u{ff45}\u{ff20}\u{ff41}\u{ff43}\u{ff4d}\u{ff45}\u{ff0e}\u{ff43}\u{ff4f}\u{ff4d} today
+    redact  "mail \u{25ae} today"  hits={"email":1}
+    private (none)
+    => ok

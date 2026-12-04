@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chromium', headless: true });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [], ext = [], bad = [];
+p.on('pageerror', (e) => errors.push(e.message));
+p.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
+p.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1:5360')) ext.push(r.url()); });
+await p.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.effectiveDirective} ${e.blockedURI} ${e.sample || ''}`)); });
+await p.goto('http://127.0.0.1:5360/prototypes/round2-proof/index.html');
+await p.click('[data-act="start"]');
+await p.waitForTimeout(28500);
+const r = await p.evaluate(() => ({ csp: window.__csp, t: window.__t, svgNodes: document.querySelectorAll('#frame svg *').length }));
+console.log(JSON.stringify({ ...r, pageErrors: errors, external: ext, failed: bad }));
+await b.close();

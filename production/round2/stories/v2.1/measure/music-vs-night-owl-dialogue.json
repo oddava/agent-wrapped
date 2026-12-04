@@ -1,0 +1,376 @@
+{
+ "ref": "night-owl-dialogue",
+ "query": "fixture=night-owl&keep=1",
+ "bank": "adaptive",
+ "durationS": 125.95,
+ "slides": [
+  "compact",
+  "ourturn",
+  "summary",
+  "harnesses",
+  "quiz",
+  "reveal",
+  "soclose",
+  "crew",
+  "orchestra",
+  "pilot",
+  "bounce",
+  "phrases",
+  "c0",
+  "c1",
+  "c1b",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "mainevent",
+  "nightshift",
+  "night",
+  "talk",
+  "identity",
+  "share"
+ ],
+ "timing": {
+  "slideZeros": 26,
+  "maxSlideDiffMs": 0,
+  "cues": 29,
+  "maxCueDiffMs": 0,
+  "missing": []
+ },
+ "waveform": {
+  "safetyLookaheadSamples": 288,
+  "correlation": 1,
+  "nullResidualDb": -26.5,
+  "nullResidualStageOffDb": -26.8
+ },
+ "loudness": {
+  "referenceSpan": [
+   -16.3,
+   -10.9
+  ],
+  "playerSpan": [
+   -16.4,
+   -10.9
+  ],
+  "maxShortTermDeviationVsReferenceLu": 0.2,
+  "at": 113.799979,
+  "stageOnVsOffMaxLu": 0.1
+ },
+ "safetyStage": {
+  "rawPeakDbfs": -0.59,
+  "limitedPeakDbfs": -1.22,
+  "rawTruePeakDbtp": -0.6,
+  "limitedTruePeakDbtp": -1.2,
+  "referenceTruePeakDbtp": -1.5,
+  "referenceRawTruePeakDbtp": -0.59,
+  "maxGainReductionDb": -14.85,
+  "maxAtS": 0,
+  "msWithReductionOver0_1dB": 140
+ },
+ "slidesDetail": [
+  {
+   "slide": "compact",
+   "refApply": 0,
+   "player": 0,
+   "diffMs": 0
+  },
+  {
+   "slide": "ourturn",
+   "refApply": 5,
+   "player": 5,
+   "diffMs": 0
+  },
+  {
+   "slide": "summary",
+   "refApply": 9.6667,
+   "player": 9.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "harnesses",
+   "refApply": 14.6667,
+   "player": 14.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "quiz",
+   "refApply": 20,
+   "player": 20,
+   "diffMs": 0
+  },
+  {
+   "slide": "reveal",
+   "refApply": 26.6667,
+   "player": 26.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "soclose",
+   "refApply": 32,
+   "player": 32,
+   "diffMs": 0
+  },
+  {
+   "slide": "crew",
+   "refApply": 37.3333,
+   "player": 37.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "orchestra",
+   "refApply": 41.3333,
+   "player": 41.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "pilot",
+   "refApply": 46.6667,
+   "player": 46.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "bounce",
+   "refApply": 51.6667,
+   "player": 51.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "phrases",
+   "refApply": 57,
+   "player": 57,
+   "diffMs": 0
+  },
+  {
+   "slide": "c0",
+   "refApply": 60.6667,
+   "player": 60.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "c1",
+   "refApply": 65.3333,
+   "player": 65.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "c1b",
+   "refApply": 69.3333,
+   "player": 69.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "c2",
+   "refApply": 73.3333,
+   "player": 73.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "c3",
+   "refApply": 77.6667,
+   "player": 77.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "c4",
+   "refApply": 83,
+   "player": 83,
+   "diffMs": 0
+  },
+  {
+   "slide": "c5",
+   "refApply": 88,
+   "player": 88,
+   "diffMs": 0
+  },
+  {
+   "slide": "c6",
+   "refApply": 91.6667,
+   "player": 91.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "mainevent",
+   "refApply": 95.6667,
+   "player": 95.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "nightshift",
+   "refApply": 100,
+   "player": 100,
+   "diffMs": 0
+  },
+  {
+   "slide": "night",
+   "refApply": 104.6667,
+   "player": 104.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "talk",
+   "refApply": 111.6667,
+   "player": 111.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "identity",
+   "refApply": 116,
+   "player": 116,
+   "diffMs": 0
+  },
+  {
+   "slide": "share",
+   "refApply": 120.6667,
+   "player": 120.6667,
+   "diffMs": 0
+  }
+ ],
+ "cuesDetail": [
+  {
+   "cue": "ourturn",
+   "ref": 5,
+   "diffMs": 0
+  },
+  {
+   "cue": "stomp",
+   "ref": 9.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "stomp",
+   "ref": 10.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→groove",
+   "ref": 14.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→tension",
+   "ref": 19.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "guess-high",
+   "ref": 26,
+   "diffMs": 0
+  },
+  {
+   "cue": "reveal",
+   "ref": 26.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "soclose",
+   "ref": 33,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→groove",
+   "ref": 37,
+   "diffMs": 0
+  },
+  {
+   "cue": "dialogue-card",
+   "ref": 60.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→tension",
+   "ref": 65,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 74,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 74.1667,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 74.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 74.5,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 74.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 74.8333,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 75,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 75.1667,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 75.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 75.5,
+   "diffMs": 0
+  },
+  {
+   "cue": "ledger-tick",
+   "ref": 75.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "jar-coin",
+   "ref": 84.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "review-split",
+   "ref": 88,
+   "diffMs": 0
+  },
+  {
+   "cue": "why-clock",
+   "ref": 93,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→night",
+   "ref": 99.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "shutter",
+   "ref": 111.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "stinger",
+   "ref": 112.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "identity",
+   "ref": 118.3333,
+   "diffMs": 0
+  }
+ ]
+}

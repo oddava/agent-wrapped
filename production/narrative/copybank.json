@@ -1,0 +1,371 @@
+{
+  "opening": [
+    {"id":"clock-night","tone":"recognition","epistemic":"observed","when":{"eq":["fact.nightArc",true]},"text":"Your prompt clock centered on {clockTime}.","plants":"night"},
+    {"id":"sources-overlap","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.limited",true]},{"lte":["fact.sourceOverlapDays",7]}]},"text":"Two source windows. {overlapSentence}","plants":"coverage"},
+    {"id":"sources-limited","tone":"recognition","epistemic":"observed","when":{"eq":["fact.limited",true]},"text":"Here is what made it into the report.","plants":"coverage"},
+    {"id":"small-many","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.sparse",true]},{"gte":["report.totals.sessions",2]}]},"text":"{sessionsCap} on {daysActive}.","plants":"small"},
+    {"id":"small-one","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.sparse",true]},{"eq":["report.totals.sessions",1]}]},"text":"One recorded session. Start there.","plants":"small"},
+    {"id":"palette","tone":"recognition","epistemic":"observed","when":{"eq":["fact.multi",true]},"text":"{harnessesCap}. Watch when they enter the record.","plants":"change"},
+    {"id":"read-deadpan","tone":"humor","epistemic":"interpretation","when":{"eq":["fact.readHeavy",true]},"text":"The search function gets top billing.","plants":"read"},
+    {"id":"read-literal","tone":"recognition","epistemic":"observed","when":{"eq":["fact.readHeavy",true]},"text":"{investigateCap}. Keep that number in view.","plants":"read"},
+    {"id":"scatter","tone":"recognition","epistemic":"observed","when":{"eq":["fact.occasional",true]},"text":"{daysActiveCap} across {windowDays}.","plants":"scatter"},
+    {"id":"parallel","tone":"recognition","epistemic":"interpretation","when":{"any":[{"eq":["fact.parallel",true]},{"eq":["fact.delegationPeak",true]}]},"text":"One clock is only part of the record.","plants":"overlap"},
+    {"id":"count","tone":"recognition","epistemic":"observed","when":{"eq":["fact.nonempty",true]},"text":"Start with {sessions}."}
+  ],
+  "clock": [
+    {"id":"human","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.cleanHumanClock",true]},{"exists":"fact.clockTime"}]},"text":"Your recorded prompts center on {clockTime} local."},
+    {"id":"spread","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.cleanHumanClock",true]},{"eq":["report.rhythm.solarNoon.chronotype","Round-the-Clock"]}]},"text":"The prompt clock has no clear center."},
+    {"id":"agent","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["report.rhythm.solarNoon.eligible",true]},{"eq":["report.rhythm.solarNoon.clockSource","agent"]},{"exists":"fact.clockTime"},{"eq":["report.capabilities.agentRequestTimestamps","present"]}]},"text":"Recorded agent requests center on {clockTime} local."}
+  ],
+  "night-span": [
+    {"id":"crosses-midnight","tone":"spectacle","epistemic":"estimated","when":{"all":[{"eq":["fact.nightArc",true]},{"eq":["fact.spanCrossesMidnight",true]}]},"text":"{spanDuration}. Midnight is in the middle somewhere."},
+    {"id":"after-late","tone":"spectacle","epistemic":"estimated","when":{"eq":["fact.nightArc",true]},"text":"The longest recorded night stretch lasted {spanDuration}."}
+  ],
+  "day-shape": [
+    {"id":"scattered","tone":"spectacle","epistemic":"estimated","when":{"all":[{"eq":["fact.scatteredSpike",true]},{"eq":["fact.stableTime",true]}]},"text":"{peakDayDuration} on the biggest recorded day. About {peakDayFactor} the median active day."},
+    {"id":"streak-gap","tone":"recognition","epistemic":"observed","when":{"eq":["fact.streakGap",true]},"text":"{streakDaysCap} in the longest run. {gapDaysCap} in the longest gap between qualifying days."},
+    {"id":"streak-only","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.clear",true]},{"eq":["report.capabilities.humanPromptTimestamps","present"]},{"gte":["report.rhythm.streaks.longestStreakDays",7]}]},"text":"There was a {streakDayCount}-day run of qualifying days."}
+  ],
+  "craft-mix": [
+    {"id":"balanced-three","tone":"humor","epistemic":"interpretation","when":{"eq":["fact.balancedThree",true]},"text":"Look. Change. Run. The counts are almost a tie."},
+    {"id":"balanced-exact-mix","tone":"recognition","epistemic":"observed","when":{"eq":["fact.balancedThree",true]},"text":"{investigateCap}. {modifyCap}. {executeCap}."},
+    {"id":"reads-lead","tone":"recognition","epistemic":"observed","when":{"eq":["fact.readHeavy",true]},"text":"{readEditRatio} investigate calls for each modify call."},
+    {"id":"modify-leads","tone":"recognition","epistemic":"observed","when":{"eq":["fact.editHeavy",true]},"text":"{editReadRatio} modify calls for each investigate call."},
+    {"id":"execute-leads","tone":"recognition","epistemic":"observed","when":{"eq":["fact.executeHeavy",true]},"text":"{executeShare} of recorded tool calls were execute calls."}
+  ],
+  "craft-errors": [
+    {"id":"search-and-shell","tone":"recognition","epistemic":"observed","when":{"eq":["fact.readAndErrors",true]},"text":"{investigateShare} of calls were investigate. Execute had the highest measured error rate."},
+    {"id":"search-and-shell-deadpan","tone":"humor","epistemic":"interpretation","when":{"eq":["fact.readAndErrors",true]},"text":"Search had the numbers. Execute had the incident log."},
+    {"id":"recovery","tone":"recognition","epistemic":"observed","when":{"eq":["fact.recoverHigh",true]},"text":"For {recoveryPct} of recorded errors, a successful call in the same family followed within three calls."}
+  ],
+  "leash": [
+    {"id":"tool-interrupts","tone":"recognition","epistemic":"observed","when":{"eq":["fact.leashInterrupts",true]},"text":"A median of {leashMedian} tool calls after a prompt. {interruptRate} interrupts per 100 prompts."},
+    {"id":"tool-wide-deadpan","tone":"humor","epistemic":"interpretation","when":{"all":[{"eq":["fact.wideLeash",true]},{"eq":["report.craft.leashLength.unit","tool-calls"]}]},"text":"The median was {leashMedian} calls. The footnote had {leashMax}."},
+    {"id":"request-wide-covered","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.wideLeash",true]},{"eq":["report.craft.leashLength.unit","agent-requests"]}]},"text":"In the covered records, the median was {leashMedian} requests after a prompt. The maximum was {leashMax}."},
+    {"id":"short-tools","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.leashReady",true]},{"eq":["report.craft.leashLength.unit","tool-calls"]},{"lte":["report.craft.leashLength.median",3]}]},"text":"A median of {leashMedian} tool calls followed each measured prompt."},
+    {"id":"tools","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.leashReady",true]},{"eq":["report.craft.leashLength.unit","tool-calls"]}]},"text":"{leashMedian} tool calls per measured prompt at the median. {leashP90} at the cutoff for the longest tenth."},
+    {"id":"requests","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.leashReady",true]},{"eq":["report.craft.leashLength.unit","agent-requests"]}]},"text":"A median of {leashMedian} requests followed each measured prompt."}
+  ],
+  "delegation": [
+    {"id":"two-clocks","tone":"spectacle","epistemic":"estimated","when":{"eq":["fact.overlapAndLater",true]},"text":"One clock counted {wallHours}. Add the sessions together and the same record holds {agentHours}."},
+    {"id":"after-prompt","tone":"spectacle","epistemic":"estimated","when":{"eq":["fact.laterRuns",true]},"text":"{laterHours} of agent activity fell at least 30 minutes after the last recorded prompt in its session group."},
+    {"id":"concurrency","tone":"recognition","epistemic":"observed","when":{"eq":["fact.delegationPeak",true]},"text":"Up to {concurrent} subagents active at once. {launchesCap} on record."},
+    {"id":"overlap-alone","tone":"spectacle","epistemic":"estimated","when":{"eq":["fact.parallel",true]},"text":"Summed session time was {parallelFactor} the elapsed active time."}
+  ],
+  "compaction": [
+    {"id":"continuation","tone":"recognition","epistemic":"observed","when":{"eq":["fact.compactionContinuation",true]},"text":"{compactionsCap}. In {survivedSessions}, at least five model requests followed a compaction."},
+    {"id":"count-only","tone":"recognition","epistemic":"observed","when":{"eq":["fact.compactionsSeen",true]},"text":"{compactionsCap} in the covered logs."}
+  ],
+  "harness-mix": [
+    {"id":"new-two","tone":"recognition","epistemic":"observed","when":{"eq":["fact.twoNewHarnesses",true]},"text":"Two harnesses entered the record the same week."},
+    {"id":"mixed-days","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.multi",true]},{"gte":["report.evolution.harnessPolyglot.switchDays",7]}]},"text":"On {switchDays}, the logs show activity in more than one harness."},
+    {"id":"shared-prompts","tone":"recognition","epistemic":"observed","when":{"eq":["fact.multi",true]},"text":"{harnessesCap}. The largest recorded prompt share was {topHarnessShare}."}
+  ],
+  "activity-shift": [
+    {"id":"higher","tone":"spectacle","epistemic":"estimated","when":{"all":[{"eq":["fact.turn",true]},{"gt":["report.evolution.turningPoint.ratio",1]}]},"text":"Around {turnDate}, the weekly activity baseline rose to {turnRatio} its earlier level."},
+    {"id":"lower","tone":"spectacle","epistemic":"estimated","when":{"all":[{"eq":["fact.turn",true]},{"lte":["report.evolution.turningPoint.ratio",0.67]}]},"text":"Around {turnDate}, the weekly activity baseline fell to {turnRatio} the earlier level."}
+  ],
+  "migration": [
+    {"id":"after-turn","tone":"recognition","epistemic":"estimated","when":{"eq":["fact.migrationAfterTurn",true]},"text":"Weekly activity shifted first. The four-week model lead began {migrationGap} later."},
+    {"id":"before-turn","tone":"recognition","epistemic":"estimated","when":{"eq":["fact.migrationBeforeTurn",true]},"text":"The four-week model lead began first. Weekly activity shifted {migrationGap} later."},
+    {"id":"same-week","tone":"recognition","epistemic":"estimated","when":{"eq":["fact.migrationSameWeek",true]},"text":"The activity shift and a four-week model lead both start in the week of {migrationDate}."},
+    {"id":"other","tone":"recognition","epistemic":"observed","when":{"eq":["fact.migration",true]},"text":"{targetModel} took at least half the recorded requests for four weeks from {migrationDate}."},
+    {"id":"callback-share","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.migration",true]},{"gte":["report.evolution.modelRiver.migration.shareAfter",0.55]}]},"text":"From {migrationDate} onward, {targetModel} accounted for {migrationShare} of recorded requests."}
+  ],
+  "cache": [
+    {"id":"heavy","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.cache",true]},{"gte":["report.scale.cacheMastery.hitRate",0.9]}]},"text":"{cacheShare} of measured input came from cache."},
+    {"id":"receipt-reads","tone":"humor","epistemic":"interpretation","when":{"all":[{"eq":["fact.cache",true]},{"gte":["report.scale.cacheMastery.hitRate",0.8]},{"gte":["report.scale.readToWriteRatio",100]}]},"text":"The receipt has a very long input column."},
+    {"id":"tokens","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.cache",true]},{"gte":["report.scale.cacheMastery.hitRate",0.6]}]},"text":"Of the measured input tokens, {cacheShare} were cache reads."}
+  ],
+  "token-scale": [
+    {"id":"book","tone":"spectacle","epistemic":"estimated","when":{"all":[{"eq":["fact.book",true]},{"gte":["report.scale.writtenAnchor.multiple",2]}]},"text":"By token count, the agents’ output came to roughly {bookMultiple} copies of {bookTitle}."},
+    {"id":"output-only","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["report.scale.eligible",true]},{"exists":"report.totals.tokens"},{"eq":["report.capabilities.tokenBreakdown","present"]},{"gte":["report.totals.tokens.written",100000]}]},"text":"{writtenTokensCap} from the agents."}
+  ],
+  "session": [
+    {"id":"small-share","tone":"spectacle","epistemic":"estimated","when":{"eq":["fact.smallCenterpiece",true]},"text":"{sessionDuration}. One session accounts for {sessionTimeShare} of the measured active time."},
+    {"id":"limited-share","tone":"spectacle","epistemic":"estimated","when":{"eq":["fact.partialCenterpiece",true]},"text":"One of the recovered sessions accounts for {sessionTimeShare} of the measured active time in this report."},
+    {"id":"compaction-three","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.sessionCompactions",true]},{"eq":["report.mainEvent.compactions",2]}]},"text":"A compaction. Another compaction. More tool calls."},
+    {"id":"compaction-cont","tone":"recognition","epistemic":"observed","when":{"eq":["fact.sessionCompactions",true]},"text":"The tool calls continued after the last recorded compaction in this session."},
+    {"id":"investigate-minutes","tone":"recognition","epistemic":"observed","when":{"eq":["fact.investigateSession",true]},"text":"{investigateMinutesCap} led by investigate calls in one session."},
+    {"id":"with-tools","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.session",true]},{"eq":["report.capabilities.toolNames","present"]},{"gt":["report.mainEvent.toolCalls",0]}]},"text":"One recorded session held {sessionTools}."},
+    {"id":"with-requests","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.session",true]},{"gt":["report.mainEvent.agentRequests",0]}]},"text":"One recorded session held {sessionRequests}."},
+    {"id":"duration","tone":"spectacle","epistemic":"estimated","when":{"all":[{"eq":["fact.session",true]},{"eq":["fact.stableTime",true]}]},"text":"This session registered {sessionDuration}."}
+  ],
+  "overlap-peak": [
+    {"id":"concurrent-and-time","tone":"spectacle","epistemic":"estimated","when":{"all":[{"eq":["fact.delegationPeak",true]},{"eq":["fact.parallel",true]}]},"text":"Up to {concurrent} subagents were active at once. Across the record, summed session time reached {parallelFactor} wall-clock active time."},
+    {"id":"concurrent-only","tone":"recognition","epistemic":"observed","when":{"eq":["fact.delegationPeak",true]},"text":"{concurrent} at once, out of {launches} on record."},
+    {"id":"clocks","tone":"spectacle","epistemic":"estimated","when":{"eq":["fact.parallel",true]},"text":"Measured on one clock, {wallHours}. Summed across sessions, {agentHours}."}
+  ],
+  "record-edge": [
+    {"id":"overlap-one","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.limited",true]},{"eq":["fact.sourceOverlapDays",1]}]},"text":"Just one calendar day sits inside both recorded source windows."},
+    {"id":"overlap-zero","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.limited",true]},{"eq":["fact.sourceOverlapDays",0]}]},"text":"The recorded source windows do not overlap."},
+    {"id":"named-gaps","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.limited",true]},{"gte":["fact.skippedLines",1]}]},"text":"The receipt lists which sources had skipped lines."},
+    {"id":"possibly-retained","tone":"recognition","epistemic":"observed","when":{"eq":["fact.truncated",true]},"text":"Local retention may have shortened one or more source windows."}
+  ],
+  "quiet": [
+    {"id":"zoom","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.quietSession",true]},"text":"Stay with one session for a moment."},
+    {"id":"overnight","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.nightArc",true]},"text":"Set the usual hour beside one actual stretch."},
+    {"id":"change","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.migration",true]},"text":"Keep those two dates apart."},
+    {"id":"scattered","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.scatteredSpike",true]},"text":"Leave some room between the dates."},
+    {"id":"overlap","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.parallel",true]},"text":"Count it once on the clock, then count it by session."},
+    {"id":"hold","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.nonempty",true]},"text":"Hold this frame."},
+    {"id":"silent-beat","tone":"sincerity","epistemic":null,"when":{"eq":["fact.nonempty",true]},"text":""}
+  ],
+  "closing": [
+    {"id":"night-payoff","tone":"sincerity","epistemic":"interpretation","when":{"all":[{"eq":["fact.nightArc",true]},{"eq":["fact.spanCrossesMidnight",true]}]},"text":"The prompt clock said {clockTime}. One stretch had an epilogue at {spanEnd}.","pays":"night"},
+    {"id":"night-return","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.nightArc",true]},"text":"{clockTime} was the center. A center leaves room on both sides.","pays":"night"},
+    {"id":"mixed-payoff","tone":"sincerity","epistemic":"interpretation","when":{"all":[{"eq":["fact.multi",true]},{"gte":["report.evolution.harnessPolyglot.switchDays",7]}]},"text":"{switchDaysCap} with more than one harness in the log.","pays":"change"},
+    {"id":"multi-return","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.multi",true]},"text":"{harnessesCap} in one record.","pays":"change"},
+    {"id":"read-payoff","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.readHeavy",true]},"text":"Roll credits on the investigate calls.","pays":"read"},
+    {"id":"read-literal","tone":"recognition","epistemic":"interpretation","when":{"eq":["fact.readHeavy",true]},"text":"That’s {investigate} in the record.","pays":"read"},
+    {"id":"small-return","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.sparse",true]},"text":"This is where the record starts.","pays":"small"},
+    {"id":"small-literal","tone":"recognition","epistemic":"interpretation","when":{"eq":["fact.sparse",true]},"text":"Keep this first page of the record.","pays":"small"},
+    {"id":"coverage-payoff","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.truncated",true]},"text":"Leave the missing pages blank.","pays":"coverage"},
+    {"id":"coverage-literal","tone":"recognition","epistemic":"interpretation","when":{"eq":["fact.limited",true]},"text":"This is the part the logs can show.","pays":"coverage"},
+    {"id":"scatter-payoff","tone":"sincerity","epistemic":"interpretation","when":{"eq":["fact.occasional",true]},"text":"Those dates belong to the same record.","pays":"scatter"},
+    {"id":"overlap-return","tone":"sincerity","epistemic":"interpretation","when":{"any":[{"eq":["fact.parallel",true]},{"eq":["fact.delegationPeak",true]}]},"text":"One clock, several threads.","pays":"overlap"},
+    {"id":"local","tone":"sincerity","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.isDemo",false]},{"eq":["report.receipt.externalBytesSent",0]}]},"text":"The record stays with you."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"eq":["fact.nonempty",true]},"text":"End of the record."}
+  ],
+  "share-caption": [
+    {"id":"launches","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.isDemo",false]},{"eq":["ui.shareLaunches",true]},{"eq":["fact.delegationPeak",true]}]},"text":"My coding-agent logs counted {launches}."},
+    {"id":"sessions","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.isDemo",false]},{"eq":["ui.shareSessions",true]}]},"text":"My coding-agent recap, in {sessions}."},
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.isDemo",false]},{"eq":["fact.limited",true]}]},"text":"A recap from the coding-agent logs I could recover."},
+    {"id":"demo","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.isDemo",true]}]},"text":"A fictional coding-agent recap from Coauthored."},
+    {"id":"local","tone":"recognition","epistemic":"interpretation","when":{"eq":["fact.nonempty",true]},"text":"A recap of my coding-agent records."}
+  ],
+  "empty": [
+    {"id":"selected-no-matches","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.nonempty",false]},{"eq":["ui.scannedSelected",true]}]},"text":"No supported coding-agent sessions were found in the selected year."},
+    {"id":"none-found","tone":"recognition","epistemic":"observed","when":{"all":[{"eq":["fact.nonempty",false]},{"eq":["ui.scannedSelected",false]}]},"text":"There are no sessions to show for this selection."}
+  ],
+  "empty-help": [
+    {"id":"with-input","tone":"utility","epistemic":null,"when":{"eq":["ui.cliInputAvailable",true]},"text":"Check the year, or run coauthored with a local log directory using --input."},
+    {"id":"with-demo","tone":"utility","epistemic":null,"when":{"eq":["ui.canDemo",true]},"text":"Open a fictional recap to see what a report looks like."}
+  ],
+  "empty-action": [
+    {"id":"with-demo","tone":"utility","epistemic":null,"when":{"eq":["ui.canDemo",true]},"text":"View demo"},
+    {"id":"no-demo","tone":"utility","epistemic":null,"when":{"eq":["ui.canDemo",false]},"text":"Close report"}
+  ],
+  "identity.conductor": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The record has room for more than one active thread. The prompt clock centers on {clockTime}, before 10."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The record has room for more than one active thread. The prompt clock puts center stage at {clockTime}."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The record has room for more than one active thread. The prompt clock centers on {clockTime}, in the evening."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The record has room for more than one active thread. The prompt clock puts this one on the late bill at {clockTime}."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The record has room for more than one active thread. The prompt clock leaves the call time open."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},"text":"The record has room for more than one active thread."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","conductor"]}]},"text":"Delegation and overlap give this record its shape."}
+  ],
+  "identity.architect": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"One prompt can cover quite a stretch of the agent’s work. The prompts center on {clockTime}."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"One prompt can cover quite a stretch of the agent’s work. The center of the prompt clock is {clockTime}, in daylight."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"One prompt can cover quite a stretch of the agent’s work. The prompt clock centers on {clockTime}, toward evening."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"One prompt can cover quite a stretch of the agent’s work. On the prompt clock, the center is a late {clockTime}."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"One prompt can cover quite a stretch of the agent’s work. Those prompts have no clear center on the clock."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},"text":"One prompt. A long second line."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","architect"]}]},"text":"The count to watch is what followed each measured prompt."}
+  ],
+  "identity.pair-programmer": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The prompts were close together in the measured work. The prompt clock centers early at {clockTime}."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The human part comes in often. The prompt clock centers at {clockTime}."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The prompts were close together in the measured work. The evening center of the prompt clock is {clockTime}."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The prompts were close together in the measured work. The prompt clock puts the center at {clockTime}, in the late hours."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The prompts were close together in the measured work. The back-and-forth has no clear center on the clock."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},"text":"The human part comes in often."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","pair-programmer"]}]},"text":"Short runs between recorded prompts put this one on the card."}
+  ],
+  "identity.archaeologist": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"Search gets top billing. The search story comes with an early prompt clock centered on {clockTime}."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"Investigate calls get top billing. The prompt clock centers at {clockTime}."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"Search gets top billing. The prompts center on {clockTime}, toward evening."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"Search gets top billing. The prompts center on a late {clockTime}."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"Search gets top billing. The prompts have no clear center on the clock."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},"text":"Investigate calls get top billing."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","archaeologist"]}]},"text":"Investigate calls heavily outweighed modify calls."}
+  ],
+  "identity.surgeon": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The report’s short sessions and its modify calls both go into this label. The prompt clock centers on {clockTime}, early in the day."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The report’s short sessions and its modify calls both go into this label. Around {clockTime} is the center of the prompt clock."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The report’s short sessions and its modify calls both go into this label. The prompt clock puts the center in the evening at {clockTime}."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The report’s short sessions and its modify calls both go into this label. The center of the prompt clock is a late {clockTime}."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The report’s short sessions and its modify calls both go into this label. The prompt clock has no clear center to pin beside it."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},"text":"Minutes per session and the share of modify calls give this label its shape."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","surgeon"]}]},"text":"Scale this one in session minutes and modify calls."}
+  ],
+  "identity.shell-whisperer": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"Run is a word the tool log knows well. The prompts center on {clockTime}, early in the day."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"Run is a word the tool log knows well. The prompt clock centers on {clockTime}."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"Run is a word the tool log knows well. On the prompt clock the center is {clockTime}, in the evening."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"Run is a word the tool log knows well. The center of the prompt clock is {clockTime}, in the late hours."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"Run is a word the tool log knows well. The prompt clock points to no single clear center."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},"text":"Run is a word the tool log knows well."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","shell-whisperer"]}]},"text":"Execute calls made up a substantial share of the recorded tools."}
+  ],
+  "identity.deep-diver": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The long sessions or the compaction marks carry this label. The prompt clock centers early at {clockTime}."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The long sessions or the compaction marks carry this label. The prompt clock centers on {clockTime}, in daylight."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The long sessions or the compaction marks carry this label. The prompt clock centers at an evening {clockTime}."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The long sessions or the compaction marks carry this label. The prompt clock centers at a late {clockTime}."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The long sessions or the compaction marks carry this label. There is no clear center on the prompt clock."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},"text":"Long sessions or compaction marks carry this label."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","deep-diver"]}]},"text":"Read this label against the report’s session lengths and context markers."}
+  ],
+  "identity.nomad": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The lineup is the story. The prompt clock puts the center at {clockTime}."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The lineup is the story. The center of the prompt clock is {clockTime}, in daylight."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The lineup is the story. The prompts center on {clockTime} in the evening."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The lineup is the story. The prompt clock centers on {clockTime}, in the late hours."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The lineup is the story. The prompts have no clear center on the clock."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},"text":"The lineup is the story."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","nomad"]}]},"text":"This label comes from the recorded mix of harnesses or model families."}
+  ],
+  "identity.metronome": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The pattern earns its name one day at a time. The prompt clock centers at {clockTime}, early in the day."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The pattern earns its name one day at a time. Daylight goes beside that pattern. The prompts center on {clockTime}."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The pattern earns its name one day at a time. The evening prompt center lands at {clockTime}."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The pattern earns its name one day at a time. The prompt clock centers at {clockTime}, in the late hours."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The pattern earns its name one day at a time. The qualifying days can show a rhythm even when the prompt clock has no clear center."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},"text":"The pattern earns its name one day at a time."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","metronome"]}]},"text":"The label comes from qualifying days and how evenly activity was distributed."}
+  ],
+  "identity.sprinter": [
+    {"id":"limited-peak","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},{"eq":["fact.limited",true]},{"gte":["fact.peakDayRatio",4]}]},"text":"One day in the recovered record reached about {peakDayFactor} the median active day."},
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The peak held much more activity than a typical active day. The prompt clock centers on {clockTime}, early in the day."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The peak held much more activity than a typical active day. The prompt clock centers around {clockTime}."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The peak held much more activity than a typical active day. The center of the prompt clock falls in the evening at {clockTime}."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The peak held much more activity than a typical active day. A late {clockTime} is the center of the prompt clock."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The peak held much more activity than a typical active day. There is no clear center on the prompt clock."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},"text":"The peak held much more activity than a typical active day."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","sprinter"]}]},"text":"A few high-activity days carry extra weight in this reading."}
+  ],
+  "identity.free-radical": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},{"eq":["fact.limited",true]}]},"text":"A reading of the captured records."},
+    {"id":"threshold","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},{"eq":["fact.freeScored",true]}]},"text":"The labels had a threshold. The record stayed below it."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"The recorded measures leave the card open. The early prompt center lands at {clockTime}."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"The recorded measures leave the card open. The prompt clock has a center of {clockTime}."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"The recorded measures leave the card open. On the prompt clock the center is an evening {clockTime}."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"The recorded measures leave the card open. The prompt clock centers on {clockTime}, in the late hours."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"The recorded measures leave the card open. The prompt clock has no clear center either."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},"text":"The recorded measures leave the card open."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","free-radical"]}]},"text":"The measured features make a better ending than a single label."}
+  ],
+  "identity.rookie": [
+    {"id":"limited","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},{"eq":["fact.limited",true]}]},"text":"A provisional card for the sessions we can see."},
+    {"id":"dawn","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Dawn"]},{"exists":"fact.clockTime"}]},"text":"A first page worth keeping. The prompts in that short record center on {clockTime}, early in the day."},
+    {"id":"daylight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Daylight"]},{"exists":"fact.clockTime"}]},"text":"A first page worth keeping. A prompt clock centered on {clockTime} already shows up in this small sample."},
+    {"id":"twilight","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Twilight"]},{"exists":"fact.clockTime"}]},"text":"A first page worth keeping. In this small sample, the prompts center on an evening {clockTime}."},
+    {"id":"nocturnal","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Nocturnal"]},{"exists":"fact.clockTime"}]},"text":"A first page worth keeping. The available prompts center on a late {clockTime}."},
+    {"id":"round-the-clock","tone":"recognition","epistemic":"interpretation","when":{"all":[{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},{"eq":["fact.cleanHumanClock",true]},{"eq":["report.archetype.chronotype","Round-the-Clock"]}]},"text":"A first page worth keeping. The available prompts have no clear center on the clock."},
+    {"id":"base","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},"text":"A first page worth keeping."},
+    {"id":"plain","tone":"recognition","epistemic":"interpretation","when":{"all":[{"eq":["fact.nonempty",true]},{"eq":["report.archetype.id","rookie"]}]},"text":"This is a short record. The card is provisional."}
+  ],
+  "consent-title": [
+    {"id":"no-sources","tone":"utility","epistemic":null,"when":{"eq":["ui.candidateCount",0]},"text":"No supported log sources found"},
+    {"id":"demo","tone":"utility","epistemic":null,"when":{"eq":["ui.isDemo",true]},"text":"Choose demo sources"},
+    {"id":"local","tone":"utility","epistemic":null,"when":{"gt":["ui.candidateCount",0]},"text":"Choose which logs to read"}
+  ],
+  "consent-detail": [
+    {"id":"demo","tone":"utility","epistemic":null,"when":{"eq":["ui.isDemo",true]},"text":"This uses fictional records."},
+    {"id":"local","tone":"utility","epistemic":null,"when":{"eq":["ui.isDemo",false]},"text":"Coauthored extracts metadata from the logs you select. Prompt text and code are excluded. The scan runs on this device."}
+  ],
+  "consent-db": [
+    {"id":"snapshot","tone":"utility","epistemic":null,"when":{"eq":["ui.selectedCredentialRisk",true]},"text":"A selected database may contain credentials. Coauthored reads only the supported metadata fields from a temporary local copy."}
+  ],
+  "consent-selection": [
+    {"id":"required","tone":"utility","epistemic":null,"when":{"eq":["ui.selectedCount",0]},"text":"Select a source to scan."},
+    {"id":"optional-name","tone":"utility","epistemic":null,"when":{"gt":["ui.selectedCount",0]},"text":"Name for the report, optional"}
+  ],
+  "consent-start": [
+    {"id":"demo","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.isDemo",true]},{"gt":["ui.selectedCount",0]}]},"text":"Show demo recap"},
+    {"id":"scan","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.isDemo",false]},{"gt":["ui.selectedCount",0]}]},"text":"Scan selected logs"}
+  ],
+  "scan-wait": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.scanState","ready"]},"text":"Report ready"},
+    {"id":"cancelled","tone":"utility","epistemic":null,"when":{"eq":["ui.scanState","cancelled"]},"text":"Scan cancelled"},
+    {"id":"failed","tone":"utility","epistemic":null,"when":{"eq":["ui.scanState","error"]},"text":"Scan stopped"},
+    {"id":"demo","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.scanState","scanning"]},{"eq":["ui.isDemo",true]}]},"text":"Opening fictional records"},
+    {"id":"all-file-progress","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.scanState","scanning"]},{"eq":["ui.allFilesProcessed",true]}]},"text":"Preparing the report"},
+    {"id":"source","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.scanState","scanning"]},{"exists":"ui.currentHarness"}]},"text":"Reading metadata from {currentHarness}"},
+    {"id":"progress","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.scanState","scanning"]},{"gt":["ui.filesDone",0]}]},"text":"Counting recorded events"},
+    {"id":"start","tone":"utility","epistemic":null,"when":{"eq":["ui.scanState","scanning"]},"text":"Opening selected logs"}
+  ],
+  "scan-count": [
+    {"id":"files","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.scanState","scanning"]},{"gt":["ui.filesTotal",0]}]},"text":"{filesDone} of {filesTotal} files processed"},
+    {"id":"events","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.scanState","scanning"]},{"eq":["ui.filesTotal",0]},{"gt":["ui.eventsProcessed",0]}]},"text":"{eventsProcessed} events processed"}
+  ],
+  "scan-cancel": [
+    {"id":"active","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.scanState","scanning"]},{"eq":["ui.canCancel",true]}]},"text":"Cancel scan"}
+  ],
+  "scan-skip": [
+    {"id":"demo","tone":"utility","epistemic":null,"when":{"all":[{"eq":["ui.isDemo",true]},{"eq":["ui.canSkipScan",true]}]},"text":"Skip demo scan"}
+  ],
+  "scan-open": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.scanState","ready"]},"text":"Open report"}
+  ],
+  "error": [
+    {"id":"expired","tone":"utility","epistemic":null,"when":{"any":[{"eq":["ui.errorCode","INVALID_TOKEN"]},{"eq":["ui.errorCode","HTTP_401"]}]},"text":"This local link is no longer valid. Run coauthored again for a new link."},
+    {"id":"unreachable","tone":"utility","epistemic":null,"when":{"eq":["ui.errorCode","NETWORK_UNREACHABLE"]},"text":"Can’t reach Coauthored on this device. Check the terminal and reopen the local link."},
+    {"id":"closed","tone":"utility","epistemic":null,"when":{"eq":["ui.errorCode","SERVER_CLOSED"]},"text":"Coauthored has closed. Run it again to open a report."},
+    {"id":"scan","tone":"utility","epistemic":null,"when":{"eq":["ui.errorCode","SCAN_FAILED"]},"text":"The scan stopped before the report was ready. Try again or change the selected logs."},
+    {"id":"origin","tone":"utility","epistemic":null,"when":{"any":[{"eq":["ui.errorCode","FORBIDDEN_ORIGIN"]},{"eq":["ui.errorCode","FORBIDDEN_AUTHORITY"]}]},"text":"Open the local link printed in the terminal."},
+    {"id":"export","tone":"utility","epistemic":null,"when":{"eq":["ui.errorCode","EXPORT_FAILED"]},"text":"The image could not be saved. Try the export again."},
+    {"id":"clipboard","tone":"utility","epistemic":null,"when":{"eq":["ui.errorCode","CLIPBOARD_FAILED"]},"text":"The caption could not be copied. You can select and copy it here."},
+    {"id":"other","tone":"utility","epistemic":null,"when":{"exists":"ui.errorCode"},"text":"Coauthored couldn’t finish this action. Try again."}
+  ],
+  "playback-back": [
+    {"id":"go","tone":"utility","epistemic":null,"when":{"eq":["ui.canBack",true]},"text":"Previous scene"}
+  ],
+  "playback-next": [
+    {"id":"go","tone":"utility","epistemic":null,"when":{"eq":["ui.canNext",true]},"text":"Next scene"}
+  ],
+  "playback-pause": [
+    {"id":"paused","tone":"utility","epistemic":null,"when":{"eq":["ui.paused",true]},"text":"Play"},
+    {"id":"playing","tone":"utility","epistemic":null,"when":{"eq":["ui.paused",false]},"text":"Pause"}
+  ],
+  "playback-sound": [
+    {"id":"on","tone":"utility","epistemic":null,"when":{"eq":["ui.sound",true]},"text":"Mute"},
+    {"id":"off","tone":"utility","epistemic":null,"when":{"eq":["ui.sound",false]},"text":"Unmute"}
+  ],
+  "playback-replay": [
+    {"id":"end","tone":"utility","epistemic":null,"when":{"eq":["ui.canReplay",true]},"text":"Replay recap"}
+  ],
+  "playback-skip": [
+    {"id":"go","tone":"utility","epistemic":null,"when":{"eq":["ui.canSkipStory",true]},"text":"Skip to summary"}
+  ],
+  "receipt-open": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.hasReceipt",true]},"text":"View data receipt"}
+  ],
+  "receipt-close": [
+    {"id":"open","tone":"utility","epistemic":null,"when":{"eq":["ui.receiptOpen",true]},"text":"Close data receipt"}
+  ],
+  "share-title": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.canExport",true]},"text":"Make a share card"}
+  ],
+  "share-detail": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.canExport",true]},"text":"Preview the image and choose which stats it includes."}
+  ],
+  "share-preview": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.canExport",true]},"text":"Preview share card"}
+  ],
+  "share-export": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.canExport",true]},"text":"Save image"}
+  ],
+  "share-copy": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.canCopyCaption",true]},"text":"Copy caption"}
+  ],
+  "share-copied": [
+    {"id":"done","tone":"utility","epistemic":null,"when":{"eq":["ui.captionCopied",true]},"text":"Caption copied"}
+  ],
+  "report-close": [
+    {"id":"ready","tone":"utility","epistemic":null,"when":{"eq":["ui.canClose",true]},"text":"Close report"}
+  ]
+}

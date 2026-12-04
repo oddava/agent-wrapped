@@ -1,0 +1,64 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=polyglot&keep=1",
+ "frames": 3333,
+ "heldFrames": 2251,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "harnesses: of prompts",
+   22.5
+  ],
+  [
+   "harnesses: 142 sessions · 96 days",
+   22.5
+  ],
+  [
+   "harnesses: 81 sessions · 70 days",
+   22.5
+  ],
+  [
+   "harnesses: 59 sessions · 53 days",
+   22.5
+  ],
+  [
+   "harnesses: 39 sessions · 37 days",
+   22.5
+  ],
+  [
+   "crew: CURL",
+   22.5
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "harnesses: of prompts",
+   22.5
+  ],
+  [
+   "harnesses: 81 sessions · 70 days",
+   22.5
+  ],
+  [
+   "harnesses: 59 sessions · 53 days",
+   22.5
+  ],
+  [
+   "harnesses: 39 sessions · 37 days",
+   22.5
+  ],
+  [
+   "crew: CURL",
+   22.5
+  ],
+  [
+   "crew: PATCH",
+   22.5
+  ]
+ ]
+}

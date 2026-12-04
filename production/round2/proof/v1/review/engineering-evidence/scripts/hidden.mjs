@@ -1,0 +1,25 @@
+import { createRequire } from 'node:module';
+const require = createRequire(process.cwd() + '/package.json');
+const { chromium } = require('playwright');
+const browser = await chromium.launch({ channel: 'chromium', headless: false, ignoreDefaultArgs: ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'], args: ['--autoplay-policy=no-user-gesture-required'] });
+const context = await browser.newContext({ viewport: { width: 1000, height: 600 } });
+const page = await context.newPage();
+await page.addInitScript(() => {
+  const AC = window.AudioContext; window.__src = [];
+  window.AudioContext = class extends AC { constructor(o) { super(o); window.__ac = this; } createBufferSource() { const s = super.createBufferSource(); const r = { }; window.__src.push(r); const st = s.start.bind(s); s.start = (w, o) => { r.w = w; r.o = o; st(w, o); }; const sp = s.stop.bind(s); s.stop = () => { r.stopped = true; sp(); }; s.addEventListener('ended', () => (r.ended = this.currentTime)); return s; } };
+  window.__vis = []; document.addEventListener('visibilitychange', () => window.__vis.push([document.visibilityState, +(window.__ac?.currentTime || 0).toFixed(2)]));
+});
+await page.goto('http://localhost:5352/prototypes/round2-proof/index.html');
+await page.waitForSelector('.start'); await page.waitForTimeout(800);
+await page.keyboard.press('Enter'); await page.waitForTimeout(1500);
+const snap = () => page.evaluate(() => { const s = window.__src.at(-1), ac = window.__ac; return { vis: document.visibilityState, t: +document.querySelector('.hud').textContent.match(/· ([\d.]+) s/)[1], audioPos: +(ac.currentTime - s.w + s.o).toFixed(2), ac: ac.state, stopped: !!s.stopped, ended: s.ended != null, bufferDur: undefined }; });
+console.log('before', await snap());
+const cdp = await context.newCDPSession(page);
+const { windowId } = await cdp.send('Browser.getWindowForTarget');
+await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'minimized' } });
+await page.waitForTimeout(4000); console.log('minimised 4s', await snap());
+await page.waitForTimeout(23000); console.log('minimised 27s', await snap());
+await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'normal' } });
+await page.waitForTimeout(1500); console.log('restored', await snap());
+console.log('events', JSON.stringify(await page.evaluate(() => window.__vis)));
+await browser.close();

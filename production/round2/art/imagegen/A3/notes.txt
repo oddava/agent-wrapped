@@ -1,0 +1,23 @@
+A3 | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v3.
+
+All faces have two hands and unlabeled dial ticks. Minute and hour positions were compared visually with the rendered dial ticks. The generated hand angles do not establish exactly 3:58.
+
+v1.png | 1254 × 1254 px | 2 retries | selected attempt 3
+The longer hand is near minute 58. The shorter hand points slightly early relative to the 4 tick. White clearance is short above and below.
+Applied a strict luma-128 cutoff after checking the appearance. v1-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 9.9% / 5.3% / 11.3% / 5.3%.
+Below the 8% margin target: top 5.3%, bottom 5.3%.
+
+v2.png | 1254 × 1254 px | 2 retries | selected attempt 3
+The clock reads approximately 3:58. Exact hand geometry is unresolved. A solid ground stroke remains under the planted leg. Margins are short.
+Applied a strict luma-128 cutoff after checking the appearance. v2-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 7.3% / 5.8% / 9.5% / 4.3%.
+Below the 8% margin target: left 7.3%, top 5.8%, bottom 4.3%.
+
+v3.png | 1254 × 1254 px | 2 retries | selected attempt 3
+Closest visual read of 3:58, with the short hand near the 4 tick. Exact time remains unverified. Top and bottom margins are short.
+Applied a strict luma-128 cutoff after checking the appearance. v3-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 7.9% / 3.8% / 10.3% / 4.0%.
+Below the 8% margin target: left 7.9%, top 3.8%, bottom 4.0%.

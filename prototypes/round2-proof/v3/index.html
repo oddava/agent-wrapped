@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coauthored 2026 · proof v2</title>
+<link rel="stylesheet" href="./proof.css">
+</head>
+<body>
+<main id="app">
+  <div id="frame"></div>
+  <section id="start" class="start" aria-label="Start">
+    <h1>Your 2026 is ready<span class="cur" aria-hidden="true"></span></h1>
+    <div class="start-actions">
+      <button type="button" data-act="start" class="primary">Play with sound</button>
+      <button type="button" data-act="start-muted">Play muted</button>
+    </div>
+    <p class="hint">Space pauses · ← → step · M mutes · tap the picture to pause</p>
+  </section>
+  <nav id="controls" class="controls" aria-label="Playback" hidden>
+    <button type="button" data-act="prev" aria-label="Previous card">Back</button>
+    <button type="button" data-act="play" aria-pressed="false">Play</button>
+    <button type="button" data-act="next" aria-label="Next card">Next</button>
+    <button type="button" data-act="mute" aria-pressed="false">Sound on</button>
+    <button type="button" data-act="restart">Restart</button>
+  </nav>
+  <p id="error" class="error" hidden>Your year could not be loaded. Nothing left your machine.</p>
+  <section class="sr-only" aria-label="Transcript"><ol id="transcript"></ol></section>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

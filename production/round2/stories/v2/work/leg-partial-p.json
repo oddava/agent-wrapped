@@ -1,0 +1,112 @@
+{
+ "layout": "390x844",
+ "query": "fixture=partial",
+ "frames": 1778,
+ "heldFrames": 1176,
+ "overlapFrames": 128,
+ "heldOverlapFrames": 103,
+ "clippedFrames": 303,
+ "heldClippedFrames": 287,
+ "overlaps": [
+  {
+   "pair": "identity/: Daylight × Sprinter",
+   "from": 1.52,
+   "to": 9.98,
+   "frames": 128,
+   "held": false
+  }
+ ],
+ "clipped": [
+  {
+   "text": "harnesses/: of sessions",
+   "from": 0.45,
+   "to": 7.92,
+   "frames": 113,
+   "held": false,
+   "box": [
+    281,
+    215,
+    405,
+    227
+   ]
+  },
+  {
+   "text": "pilot/: requests before",
+   "from": 1.38,
+   "to": 7.65,
+   "frames": 95,
+   "held": false,
+   "box": [
+    17,
+    842,
+    260,
+    860
+   ]
+  },
+  {
+   "text": "pilot/: you stepped back in.",
+   "from": 1.38,
+   "to": 7.65,
+   "frames": 95,
+   "held": false,
+   "box": [
+    17,
+    872,
+    329,
+    889
+   ]
+  }
+ ],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "harnesses: of sessions",
+   16.2
+  ],
+  [
+   "harnesses: 34 sessions · 15 days",
+   16.2
+  ],
+  [
+   "harnesses: 13 sessions · 13 days",
+   16.2
+  ],
+  [
+   "identity: Peak daily activity was ≈",
+   16.6
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ],
+  [
+   "harnesses: of sessions",
+   16.2
+  ],
+  [
+   "harnesses: 34 sessions · 15 days",
+   16.2
+  ],
+  [
+   "harnesses: 13 sessions · 13 days",
+   16.2
+  ],
+  [
+   "identity: Peak daily activity was ≈",
+   16.6
+  ]
+ ]
+}

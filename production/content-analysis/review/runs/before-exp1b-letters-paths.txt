@@ -1,0 +1,18 @@
+
+[letters-only lowercase 24] redact= "login as deploy with password qwhzkvbnmrtplxcdfgjwqkzv now"
+  private: phrases:as deploy | phrases:with password | phrases:login as deploy | phrases:deploy with password | phrases:as deploy with password | words:login | words:deploy | words:password | words:qwhzkvbnmrtplxcdfgjwqkzv
+
+[letters-only uppercase 32 line] redact= "the recovery code\nQWHZKVBNMRTPLXCDFGJWQKZVBNMRTYUI"
+  private: phrases:the recovery | phrases:recovery code | phrases:the recovery code | words:recovery | words:code | words:qwhzkvbnmrtplxcdfgjwqkzvbnmrtyui
+
+[alnum 24 (control)] redact= "login as deploy with password ▮ now"
+  private: phrases:as deploy | phrases:with password | phrases:login as deploy | phrases:deploy with password | phrases:as deploy with password | words:login | words:deploy | words:password
+
+[posix path spaces] redact= "check ▮ Projects/quokka ▮ again"
+  private: words:check | words:quokka
+
+[icloud path] redact= "see ▮ Documents/com~apple~CloudDocs/zephyr ▮ today"
+  private: phrases:com apple | words:apple | words:zephyr
+
+[bare signed url] redact= "fetch ▮/reset?sig=zxqvbnmlkjhgfdsapoiu again"
+  private: phrases:sig zxqvbnmlkjhgfdsapoiu | words:fetch | words:reset | words:sig | words:zxqvbnmlkjhgfdsapoiu

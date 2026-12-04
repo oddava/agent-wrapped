@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main Title — Coauthored 2026 (Direction A prototype)</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="night">
+  <main id="stage" aria-live="polite" aria-label="Coauthored 2026, a title sequence"></main>
+  <div id="hud" aria-hidden="true">
+    <div class="hud-tl credit"><span id="hud-mark">Coauthored · Main title</span></div>
+    <div class="hud-tr credit"><span id="hud-card" class="tnum"></span></div>
+    <div class="hud-bl credit dim"><span id="hud-title"></span></div>
+    <div class="hud-br credit dim"><span id="hud-tc" class="tnum">00:00:00:00</span></div>
+  </div>
+  <nav id="controls" aria-label="Playback">
+    <button id="b-prev" type="button" aria-label="Previous card (left arrow)">Back</button>
+    <button id="b-pause" type="button" aria-label="Pause or play (K)">Pause</button>
+    <button id="b-next" type="button" aria-label="Next card (right arrow or space)">Next</button>
+  </nav>
+  <p id="sr-text" class="sr" aria-live="polite"></p>
+</body>
+</html>

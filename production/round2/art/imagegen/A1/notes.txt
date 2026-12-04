@@ -1,0 +1,21 @@
+A1 | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v1.
+
+v1.png | 1774 × 887 px | 2 retries | selected attempt 3
+Intentional wrist crops. The lower white margin remains slightly tight.
+Applied a strict luma-128 cutoff after checking the appearance. v1-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 0.1% / 8.2% / 0.2% / 7.6%.
+Below the 8% margin target: bottom 7.6%.
+
+v2.png | 1774 × 887 px | 2 retries | selected attempt 3
+Intentional wrist crops. Full flying sheets and paper stack remain visible, with tight top and bottom margins.
+Applied a strict luma-128 cutoff after checking the appearance. v2-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 0.0% / 7.7% / 0.0% / 5.7%.
+Below the 8% margin target: top 7.7%, bottom 5.7%.
+
+v3.png | 1774 × 887 px | 2 retries | selected attempt 2
+Intentional wrist crops. Full paper remains visible. The margin is short, especially above the flying sheets.
+Applied a strict luma-128 cutoff after checking the appearance. v3-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 0.0% / 3.4% / 0.0% / 6.9%.
+Below the 8% margin target: top 3.4%, bottom 6.9%.
