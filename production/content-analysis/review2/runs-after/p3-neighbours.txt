@@ -1,0 +1,28 @@
+--- path once, codename typed elsewhere (12 prompts) ---
+control: own segment /srv/zephyr/main                            vetoed
+hyphen middle /srv/acme-zephyr-portal/                           vetoed
+underscore middle /srv/acme_zephyr_portal/                       vetoed
+dot middle /srv/acme.zephyr.portal/                              vetoed
+spaced middle /srv/Acme Zephyr Portal/                           vetoed
+spaced middle C:\Clients\Quokka Freight Ltd\                     vetoed
+relative ..\acme-zephyr-api\                                     vetoed
+initial stops redaction C:\Users\John Q. Public\Quokka Freight Ltd\ vetoed
+git remote style org/acme-zephyr-api                             vetoed
+path only in agent reply (agent text)                            vetoed
+
+--- "word that touched a redaction marker" (PRIVACY.md claim) ---
+shipped test shape: "mail jane.doe@example.com cobalt now"       vetoed
+email with comma: "mail jane.doe@example.com, cobalt now"        vetoed
+email then words: "ping jane.doe@example.com about cobalt"       NOT vetoed
+secret before word: "token sk-ant-api03-…AAAA cobalt"            vetoed
+url before word: "see https://example.com/x cobalt"              vetoed
+no marker control: "mail jane cobalt now"                        NOT vetoed
+
+--- bound: agent text alone can switch every phrase candidate off ---
+user candidates without the listing: 11; with an agent reply listing 33,000 path words: 11
+
+--- per-message skip: one long agent reply switches every phrase candidate off ---
+user candidates before: 11; after one 4,800-word agent reply: 0; timeBudgetMessagesSkipped=0
+control, 4000-word agent reply: 11 candidates; timeBudgetMessagesSkipped=0; add() took 12 ms (same process, loaded host)
+control, 2000-word agent reply: 11 candidates; timeBudgetMessagesSkipped=0; add() took 5 ms (same process, loaded host)
+control, 800-word agent reply: 11 candidates; timeBudgetMessagesSkipped=0; add() took 9 ms (same process, loaded host)

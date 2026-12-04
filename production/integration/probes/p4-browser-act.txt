@@ -1,0 +1,30 @@
+[without] address bar after boot: http://127.0.0.1:57345/
+[without] buttons: [{"text":"Start with word stats","type":"button","cls":"cta cta--xl"},{"text":"Start without","type":"button","cls":"cta cta--xl"}]
+[without] focused element: coauthoredYour 2026 coding receipts are ready.Claude Code· 48 files100% localZero uploadsStart with word statsStart withoutRead: the text of your prompts and your agents’ replies.Left out: tool output, file contents, command arguments, the agent’s private reasoning.Stored: nothing. 0 bytes of text written anywhere.Try it on sample textPresentation mode
+[without] explanation: ["Read: the text of your prompts and your agents’ replies.","Left out: tool output, file contents, command arguments, the agent’s private reasoning.","Stored: nothing. 0 bytes of text written anywhere."]
+[without] after Enter: scan calls = 0 | still on the source screen: true
+[without] sample chips: ["“Please” ×66","“Thanks” ×17","“Why” ×63","“You’re absolutely right” ×262"]
+[without] film start screen hidden: true
+[without] slides seen (10): ["Our turn.","48 sessions","Loyal. 100% Claude Code.","How many hours with your agents?","≈ 27 hours","Agents took 50% of the turns.","Mar 8. One session. ≈ 41 min.","We need to talk.","Nocturnal Pair Programmer","Nocturnal Pair Programmer. Tight loops, hands on the wheel."]
+[without] dialogue-act slides: []
+[without] api calls: ["/api/session 200 {}","/api/content/sample 200 {}","/api/scan 202 {\"planId\":\"plan_a36e16da91588514e9b8511154613e39\",\"candidateIds\":[\"rec_01\"],\"countWords\":false,\"investigatorInitials\":\"probe\"}","/api/status 200 {}","/api/status 200 {}","/api/report 200 {}"]
+[without] drawer: {"hidden":true,"htmlLength":0} | word-stat toggles: []
+[without] planted in DOM: [] | in API bodies: [] | window.__* keys: []
+[without] report.content? false private? false receipt.content? false
+[without] console: []
+[without] planted in CLI output: []
+[with] address bar after boot: http://127.0.0.1:63737/
+[with] buttons: [{"text":"Start with word stats","type":"button","cls":"cta cta--xl"},{"text":"Start without","type":"button","cls":"cta cta--xl"}]
+[with] focused element: coauthoredYour 2026 coding receipts are ready.Claude Code· 48 files100% localZero uploadsStart with word statsStart withoutRead: the text of your prompts and your agents’ replies.Left out: tool output, file contents, command arguments, the agent’s private reasoning.Stored: nothing. 0 bytes of text written anywhere.Try it on sample textPresentation mode
+[with] explanation: ["Read: the text of your prompts and your agents’ replies.","Left out: tool output, file contents, command arguments, the agent’s private reasoning.","Stored: nothing. 0 bytes of text written anywhere."]
+[with] after Enter: scan calls = 0 | still on the source screen: true
+[with] sample chips: ["“Please” ×66","“Thanks” ×17","“Why” ×63","“You’re absolutely right” ×262"]
+[with] film start screen hidden: true
+[with] slides seen (17): ["Our turn.","48 sessions","Loyal. 100% Claude Code.","How many hours with your agents?","≈ 27 hours","Agents took 50% of the turns.","Act two: the dialogue.","“You're absolutely right.” 115 times, about 3.3 per coding day. A daily affirmation.","Apologies this year. Agents: 97. You: 40. They're ahead, and sorry about it.","150 pleases. 60 thank-yous. On file, in case it ever matters.","89 prompts that said “continue” and nothing else. Brevity is a management style.","“All tests pass”: 56, from your agents. “Still failing”: 28, from you. The tests declined to comment.","Your “why”s peak at 04:00. The big questions keep late hours.","Mar 8. One session. ≈ 41 min.","We need to talk.","Nocturnal Pair Programmer","Nocturnal Pair Programmer. Tight loops, hands on the wheel."]
+[with] dialogue-act slides: ["Act two: the dialogue.","Apologies this year. Agents: 97. You: 40. They're ahead, and sorry about it.","150 pleases. 60 thank-yous. On file, in case it ever matters.","Your “why”s peak at 04:00. The big questions keep late hours."]
+[with] api calls: ["/api/session 200 {}","/api/content/sample 200 {}","/api/scan 202 {\"planId\":\"plan_85098a89626167f6c1667e25ce54d8be\",\"candidateIds\":[\"rec_01\"],\"countWords\":true,\"investigatorInitials\":\"probe\"}","/api/status 200 {}","/api/status 200 {}","/api/report 200 {}","/api/content/phrases 200 {\"action\":\"list\"}"]
+[with] drawer: {"hidden":true,"htmlLength":0} | word-stat toggles: ["Please150","Thanks60","User apologies40","Why145","Repeat requests28","Failure phrases28","Instructions278","Go-on words126","Undo40","Agent agreement167","Agent apologies97","Agent confidence106","Agent praise52"]
+[with] planted in DOM: [] | in API bodies: [] | window.__* keys: []
+[with] report.content? true private? false receipt.content? true
+[with] console: []
+[with] planted in CLI output: []

@@ -1,0 +1,14 @@
+.lab-index { overflow: auto; background: #F3EEE3; color: #141217; padding: 32px 16px 64px; }
+.lab-index header { max-width: 1240px; margin: 0 auto 28px; }
+.lab-index h1 { font-size: clamp(48px, 9vw, 128px); font-weight: 900; font-stretch: 130%; line-height: .85; margin: 0 0 16px; text-transform: uppercase; }
+.lab-index p { max-width: 70ch; font-size: 17px; line-height: 1.45; font-weight: 500; margin: 0; }
+.lab-index code { font-weight: 800; }
+.grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.card { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+.card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #141217; border: 3px solid #141217; }
+.card .n { font-weight: 900; font-size: 14px; }
+.card b { font-size: 26px; font-weight: 900; font-stretch: 120%; line-height: 1; text-transform: uppercase; }
+.card .tool { font-size: 14px; line-height: 1.35; }
+.card .serves { font-size: 14px; font-weight: 700; color: #C2300D; }
+.card:hover img, .card:focus-visible img { border-color: #2335FF; }
+.card:focus-visible { outline: 3px solid #2335FF; outline-offset: 4px; }

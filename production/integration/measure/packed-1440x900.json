@@ -1,0 +1,44 @@
+{
+ "layout": "1440x900",
+ "oggServedByCli": true,
+ "steps": [
+  "packed coauthored-1.0.0.tgz: 5531556 B compressed, 8103969 B unpacked",
+  "installed offline with --ignore-scripts",
+  "CLI serving on loopback",
+  "consented to the metadata scan",
+  "played 8 slides to the share card",
+  "Save image → coauthored-2026.png (195999 B, local download)",
+  "receipt → shut down"
+ ],
+ "tarball": {
+  "file": "coauthored-1.0.0.tgz",
+  "size": 5531556,
+  "unpackedSize": 8103969,
+  "entries": 130
+ },
+ "csp": "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'",
+ "tokenScrubbed": true,
+ "sealOnStartScreen": 0,
+ "slidesSeen": [
+  "/compact ×4",
+  "Our turn.",
+  "3 sessions",
+  "Loyal. 100% Claude Code.",
+  "Agents took 75% of the turns.",
+  "We need to talk.",
+  "Rookie Card",
+  "Rookie Card. It’s too early to typecast you."
+ ],
+ "saved": {
+  "name": "coauthored-2026.png",
+  "bytes": 195999
+ },
+ "sentinelsInDom": [],
+ "cspViolations": [],
+ "shutdown": "That’s a wrap.",
+ "externalRequests": [],
+ "pageErrors": [],
+ "console": [],
+ "failedResponses": [],
+ "oggLoaded": 40
+}

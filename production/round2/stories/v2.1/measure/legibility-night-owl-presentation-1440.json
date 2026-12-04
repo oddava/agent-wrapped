@@ -1,0 +1,64 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=night-owl&presentation",
+ "frames": 3410,
+ "heldFrames": 2187,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "crew: FORK",
+   22.5
+  ],
+  [
+   "crew: GREP",
+   22.5
+  ],
+  [
+   "crew: BASH",
+   22.5
+  ],
+  [
+   "crew: PATCH",
+   22.5
+  ],
+  [
+   "crew: TODO",
+   22.5
+  ],
+  [
+   "crew: CURL",
+   22.5
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "crew: FORK",
+   22.5
+  ],
+  [
+   "crew: GREP",
+   22.5
+  ],
+  [
+   "crew: BASH",
+   22.5
+  ],
+  [
+   "crew: PATCH",
+   22.5
+  ],
+  [
+   "crew: TODO",
+   22.5
+  ],
+  [
+   "crew: CURL",
+   22.5
+  ]
+ ]
+}

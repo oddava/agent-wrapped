@@ -1,0 +1,138 @@
+{
+ "layout": "390x844",
+ "query": "fixture=night-owl",
+ "frames": 2644,
+ "heldFrames": 1645,
+ "overlapFrames": 114,
+ "heldOverlapFrames": 90,
+ "clippedFrames": 451,
+ "heldClippedFrames": 394,
+ "overlaps": [
+  {
+   "pair": "identity/: Nocturnal × Conductor",
+   "from": 2.05,
+   "to": 9.58,
+   "frames": 114,
+   "held": false
+  }
+ ],
+ "clipped": [
+  {
+   "text": "harnesses/: of prompts",
+   "from": 0.45,
+   "to": 9.25,
+   "frames": 133,
+   "held": false,
+   "box": [
+    281,
+    215,
+    394,
+    227
+   ]
+  },
+  {
+   "text": "crew/: 30%",
+   "from": 1.05,
+   "to": 9.25,
+   "frames": 124,
+   "held": false,
+   "box": [
+    361,
+    280,
+    426,
+    296
+   ]
+  },
+  {
+   "text": "crew/: 27%",
+   "from": 1.05,
+   "to": 1.05,
+   "frames": 2,
+   "held": false,
+   "box": [
+    335,
+    374,
+    399,
+    390
+   ]
+  },
+  {
+   "text": "pilot/: calls before you",
+   "from": 1.38,
+   "to": 7.72,
+   "frames": 96,
+   "held": false,
+   "box": [
+    17,
+    842,
+    258,
+    860
+   ]
+  },
+  {
+   "text": "pilot/: stepped back in.",
+   "from": 1.38,
+   "to": 7.72,
+   "frames": 96,
+   "held": false,
+   "box": [
+    17,
+    872,
+    267,
+    889
+   ]
+  }
+ ],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: TODO planned",
+   15.3
+  ],
+  [
+   "crew: FORK delegated",
+   15.3
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: TODO planned",
+   15.3
+  ],
+  [
+   "crew: FORK delegated",
+   15.3
+  ]
+ ]
+}

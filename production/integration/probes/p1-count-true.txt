@@ -1,0 +1,29 @@
+session contentUi: true | bootstrap reuse: 401 Unauthorized
+phrases before scan: 409 Conflict | retired consent route: 404 Not Found
+  scan with missing countWords: 400 Bad Request
+  scan with countWords "true": 400 Bad Request
+  scan with countWords 1: 400 Bad Request
+  scan with countWords null: 400 Bad Request
+  scan with retired defer flag: 400 Bad Request
+  scan with unknown key: 400 Bad Request
+state after bad scans: awaiting-consent
+  counted scan with no token: 401 Unauthorized
+  counted scan with cross-site fetch-site: 403 Forbidden
+  counted scan with same-site fetch-site: 403 Forbidden
+  counted scan with evil origin: 403 Forbidden
+  counted scan with localhost origin: 403 Forbidden
+  counted scan with rebind host: 403 Forbidden
+  counted scan with localhost host: 403 Forbidden
+  counted scan with text/plain: 415 Unsupported Media Type
+  counted scan with no origin: 403 Forbidden
+state still awaiting-consent: awaiting-consent
+scan countWords=true: 202 Accepted scanning Counting words…
+final state: ready
+retired consent route after ready: 404 Not Found | counted rescan after ready: 409 Conflict | rescan without after ready: 409 Conflict
+report: 200 OK content? true private? false receipt.content? true planted in report: []
+list: 200 OK {"candidates":[]}
+counted local scan holds no phrase candidates (the invariant): the browser drawer cannot open
+forget: 200 OK
+after forget: report content? false receipt.content? false
+planted in CLI stderr/stdout: [] | planted in any API body: []
+cli exited; stderr tail: "  (Prefer terminal-only mode? Run with --terminal. Press Ctrl+C to close.) /  /   coauthored exited (0) — Local readout complete. / "

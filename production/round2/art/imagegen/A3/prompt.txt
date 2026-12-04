@@ -1,0 +1,121 @@
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A3
+A classic round twin-bell wind-up alarm clock with both bells mid-ring and chunky vibration strokes. One leg lifts off the ground as the clock jumps. The clock is centered, tilted about 12° and fills 75% of the height. The face has twelve evenly spaced ticks and no numerals. Crucial: two hands only, with the longer minute hand positioned at the 58th minute (12° counterclockwise from the dial's own 12 o'clock axis), and the shorter hour hand at 3:58 (119° clockwise from that same axis, just before the 4 o'clock tick). Both angles are relative to the tilted face. No second hand. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+--- v1, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A3
+A classic round twin-bell wind-up alarm clock with both bells mid-ring and chunky vibration strokes. One leg lifts off the ground as the clock jumps. The clock is centered, tilted about 12° and fills 75% of the height. The face has twelve evenly spaced ticks and no numerals. Crucial: two hands only, with the longer minute hand positioned at the 58th minute (12° counterclockwise from the dial's own 12 o'clock axis), and the shorter hour hand at 3:58 (119° clockwise from that same axis, just before the 4 o'clock tick). Both angles are relative to the tilted face. No second hand. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Keep at least 8% unmarked white on all four edges, including around all vibration marks and the feet. The rotated dial’s own 12 o’clock tick lies about 12° clockwise from image-up. Draw the long hand near image-up accordingly, at -12° relative to the dial’s 12 tick. The short hand is at 119° clockwise from the dial’s 12 tick, just before the 4 tick, with a distinct gap before the 4 tick. Twelve ticks only, and two hands only.
+
+--- v1, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A3
+A classic round twin-bell wind-up alarm clock with both bells mid-ring and chunky vibration strokes. One leg lifts off the ground as the clock jumps. The clock is centered, tilted about 12° and fills 75% of the height. The face has twelve evenly spaced ticks and no numerals. Crucial: two hands only, with the longer minute hand positioned at the 58th minute (12° counterclockwise from the dial's own 12 o'clock axis), and the shorter hour hand at 3:58 (119° clockwise from that same axis, just before the 4 o'clock tick). Both angles are relative to the tilted face. No second hand. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+PRECISION GEOMETRY: Imagine an untilted dial of radius R in an x-right/y-down coordinate system, with the hub at the origin and the 12 o'clock tick directly above. Minute hand tip = (−0.18R, −0.86R); hour hand tip = (+0.53R, +0.29R). Exactly twelve evenly spaced large marks with no numerals. Render this exact face at 3:58, then tilt the whole clock and dial by around 12° as a single unit. Place the entire drawing including bells, bottom feet and motion marks inside the central 74% of the image, leaving the outer 13% as blank RGB 255,255,255.
+
+--- v2, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A3
+A classic round twin-bell wind-up alarm clock with both bells mid-ring and chunky vibration strokes. One leg lifts off the ground as the clock jumps. The clock is centered, tilted about 12° and fills 75% of the height. The face has twelve evenly spaced ticks and no numerals. Crucial: two hands only, with the longer minute hand positioned at the 58th minute (12° counterclockwise from the dial's own 12 o'clock axis), and the shorter hour hand at 3:58 (119° clockwise from that same axis, just before the 4 o'clock tick). Both angles are relative to the tilted face. No second hand. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Keep at least 8% unmarked white on all four edges, including around all vibration marks and the feet. The rotated dial’s own 12 o’clock tick lies about 12° clockwise from image-up. Draw the long hand near image-up accordingly, at -12° relative to the dial’s 12 tick. The short hand is at 119° clockwise from the dial’s 12 tick, just before the 4 tick, with a distinct gap before the 4 tick. Twelve ticks only, and two hands only.
+
+--- v2, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A3
+A classic round twin-bell wind-up alarm clock with both bells mid-ring and chunky vibration strokes. One leg lifts off the ground as the clock jumps. The clock is centered, tilted about 12° and fills 75% of the height. The face has twelve evenly spaced ticks and no numerals. Crucial: two hands only, with the longer minute hand positioned at the 58th minute (12° counterclockwise from the dial's own 12 o'clock axis), and the shorter hour hand at 3:58 (119° clockwise from that same axis, just before the 4 o'clock tick). Both angles are relative to the tilted face. No second hand. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+PRECISION GEOMETRY: Imagine an untilted dial of radius R in an x-right/y-down coordinate system, with the hub at the origin and the 12 o'clock tick directly above. Minute hand tip = (−0.18R, −0.86R); hour hand tip = (+0.53R, +0.29R). Exactly twelve evenly spaced large marks with no numerals. Render this exact face at 3:58, then tilt the whole clock and dial by around 12° as a single unit. Place the entire drawing including bells, bottom feet and motion marks inside the central 74% of the image, leaving the outer 13% as blank RGB 255,255,255.
+
+--- v3, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A3
+A classic round twin-bell wind-up alarm clock with both bells mid-ring and chunky vibration strokes. One leg lifts off the ground as the clock jumps. The clock is centered, tilted about 12° and fills 75% of the height. The face has twelve evenly spaced ticks and no numerals. Crucial: two hands only, with the longer minute hand positioned at the 58th minute (12° counterclockwise from the dial's own 12 o'clock axis), and the shorter hour hand at 3:58 (119° clockwise from that same axis, just before the 4 o'clock tick). Both angles are relative to the tilted face. No second hand. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Keep at least 8% unmarked white on all four edges, including around all vibration marks and the feet. The rotated dial’s own 12 o’clock tick lies about 12° clockwise from image-up. Draw the long hand near image-up accordingly, at -12° relative to the dial’s 12 tick. The short hand is at 119° clockwise from the dial’s 12 tick, just before the 4 tick, with a distinct gap before the 4 tick. Twelve ticks only, and two hands only.
+
+--- v3, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A3
+A classic round twin-bell wind-up alarm clock with both bells mid-ring and chunky vibration strokes. One leg lifts off the ground as the clock jumps. The clock is centered, tilted about 12° and fills 75% of the height. The face has twelve evenly spaced ticks and no numerals. Crucial: two hands only, with the longer minute hand positioned at the 58th minute (12° counterclockwise from the dial's own 12 o'clock axis), and the shorter hour hand at 3:58 (119° clockwise from that same axis, just before the 4 o'clock tick). Both angles are relative to the tilted face. No second hand. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+PRECISION GEOMETRY: Imagine an untilted dial of radius R in an x-right/y-down coordinate system, with the hub at the origin and the 12 o'clock tick directly above. Minute hand tip = (−0.18R, −0.86R); hour hand tip = (+0.53R, +0.29R). Exactly twelve evenly spaced large marks with no numerals. Render this exact face at 3:58, then tilt the whole clock and dial by around 12° as a single unit. Place the entire drawing including bells, bottom feet and motion marks inside the central 74% of the image, leaving the outer 13% as blank RGB 255,255,255.

@@ -1,0 +1,10 @@
+{
+ "layout": "1440x900",
+ "base": "prototypes/round2-proof/v3.1/",
+ "frames": 840,
+ "maxTexts": 9,
+ "overlapFrames": 0,
+ "clippedFrames": 0,
+ "overlaps": [],
+ "clipped": []
+}

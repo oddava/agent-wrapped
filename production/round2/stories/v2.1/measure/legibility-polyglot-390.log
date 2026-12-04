@@ -1,0 +1,64 @@
+{
+ "layout": "390x844",
+ "query": "fixture=polyglot&keep=1",
+ "frames": 3333,
+ "heldFrames": 2251,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "harnesses: of prompts · 142 sessions · 96 days",
+   14.5
+  ],
+  [
+   "harnesses: of prompts · 81 sessions · 70 days",
+   14.9
+  ],
+  [
+   "harnesses: of prompts · 59 sessions · 53 days",
+   14.9
+  ],
+  [
+   "harnesses: of prompts · 39 sessions · 37 days",
+   14.9
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "harnesses: of prompts · 142 sessions · 96 days",
+   14.6
+  ],
+  [
+   "harnesses: of prompts · 81 sessions · 70 days",
+   14.9
+  ],
+  [
+   "harnesses: of prompts · 59 sessions · 53 days",
+   14.9
+  ],
+  [
+   "harnesses: of prompts · 39 sessions · 37 days",
+   14.9
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ]
+ ]
+}

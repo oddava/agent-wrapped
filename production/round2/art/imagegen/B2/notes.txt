@@ -1,0 +1,23 @@
+B2 | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v2.
+
+The Y is the only glyph. Each press is visually indicated by a seated cap. Exact 20% travel cannot be measured from the single frame. The model returned RGB drift and additional shadow colors on all three.
+
+v1.png | 1254 × 1254 px | 2 retries | selected attempt 3
+Cap held against the switch assembly, with a clean impact star.
+Pixels outside the five exact sRGB values: 95.55%. Contains unmodified tool RGB values.
+Artwork margins (left, top, right, bottom): 5.1% / 9.7% / 5.6% / 5.7%.
+Below the 8% margin target: left 5.1%, right 5.6%, bottom 5.7%.
+
+v2.png | 1254 × 1254 px | 2 retries | selected attempt 3
+Clearest seated-cap silhouette, with a clean star and Y.
+Pixels outside the five exact sRGB values: 97.40%. Contains unmodified tool RGB values.
+Artwork margins (left, top, right, bottom): 7.3% / 8.1% / 7.3% / 6.6%.
+Below the 8% margin target: left 7.3%, right 7.3%, bottom 6.6%.
+
+v3.png | 1254 × 1254 px | 2 retries | selected attempt 3
+The cap is visibly seated. The total art footprint leaves tighter clearances.
+Pixels outside the five exact sRGB values: 97.57%. Contains unmodified tool RGB values.
+Artwork margins (left, top, right, bottom): 4.2% / 5.4% / 4.1% / 4.8%.
+Below the 8% margin target: left 4.2%, top 5.4%, right 4.1%, bottom 4.8%.

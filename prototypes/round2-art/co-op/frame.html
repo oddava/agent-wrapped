@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:#000}
+svg,canvas{display:block;position:absolute;left:0;top:0}
+</style>
+<script type="importmap">{"imports":{"three":"../../../node_modules/three/build/three.module.js","three/addons/":"../../../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<svg id="bg" xmlns="http://www.w3.org/2000/svg"></svg>
+<canvas id="gl"></canvas>
+<svg id="fg" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Route B — CO-OP. Flat cel-shaded game/broadcast key-art system. No textures, no gradients.
+const P = { red:'#FF2B1C', redD:'#D9170B', yel:'#FFD21F', yelD:'#F2B705', ink:'#0E0E10', wht:'#FFFFFF', uv:'#5B21FF', uvD:'#4512D6', uvDD:'#2E0A99' };
+const q = new URLSearchParams(location.search);
+const F = q.get('f') || 'reveal', V = q.get('v') === '1';
+const W = V ? 1080 : 1920, H = V ? 1920 : 1080;
+let s = document.getElementById('bg'); const FG = document.getElementById('fg');
+for (const e of [s, FG]) { e.setAttribute('width', W); e.setAttribute('height', H); e.setAttribute('viewBox', `0 0 ${W} ${H}`); }
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent = s) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+function rect(x, y, w, h, fill, p = s) { return el('rect', { x, y, width: w, height: h, fill }, p); }
+function poly(pts, fill, p = s, extra = {}) { return el('polygon', { points: pts.map(a => a.join(',')).join(' '), fill, ...extra }, p); }
+
+// radial wedges: speed lines / sunburst
+function rays(cx, cy, n, color, { r0 = 0, r1 = 3000, jitter = 0.6, width = 0.5, p = s } = {}) {
+  const g = el('g', {}, p);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + (rnd() - 0.5) * jitter * (Math.PI * 2 / n);
+    const w = (Math.PI * 2 / n) * width * (0.35 + rnd() * 0.9);
+    const rr0 = r0 * (0.8 + rnd() * 0.6);
+    poly([[cx + Math.cos(a) * rr0, cy + Math.sin(a) * rr0], [cx + Math.cos(a - w / 2) * r1, cy + Math.sin(a - w / 2) * r1], [cx + Math.cos(a + w / 2) * r1, cy + Math.sin(a + w / 2) * r1]], color, g);
+  }
+  return g;
+}
+// extruded display type: black side, white rim light, black keyline
+function ext(txt, { x, y, size, font = 'Dela', face = P.red, side = P.ink, depth = 26, dx = 1, dy = 1.15, skew = -8, rot = 0, anchor = 'middle', ls = 0, key = 10, rim = P.wht, p = s, scaleX = 1 }) {
+  const g = el('g', { transform: `translate(${x} ${y}) rotate(${rot}) skewX(${skew}) scale(${scaleX} 1)` }, p);
+  const base = { 'font-family': font, 'font-size': size, 'text-anchor': anchor, 'letter-spacing': ls, 'dominant-baseline': 'alphabetic' };
+  for (let i = depth; i >= 1; i--) { const t = el('text', { ...base, x: dx * i, y: dy * i, fill: side, stroke: side, 'stroke-width': key * 2, 'stroke-linejoin': 'round' }, g); t.textContent = txt; }
+  const k = el('text', { ...base, x: 0, y: 0, fill: P.ink, stroke: P.ink, 'stroke-width': key * 2, 'stroke-linejoin': 'round' }, g); k.textContent = txt;
+  if (rim) { const r = el('text', { ...base, x: -Math.max(3, size * 0.012), y: -Math.max(3, size * 0.012), fill: rim }, g); r.textContent = txt; }
+  const f = el('text', { ...base, x: Math.max(2, size * 0.004), y: Math.max(2, size * 0.004), fill: face }, g); f.textContent = txt;
+  return g;
+}
+function text(txt, { x, y, size, font = 'Dela', fill = P.ink, anchor = 'start', rot = 0, skew = 0, ls = 0, p = s, stroke, sw = 0 }) {
+  const g = el('g', { transform: `translate(${x} ${y}) rotate(${rot}) skewX(${skew})` }, p);
+  const t = el('text', { 'font-family': font, 'font-size': size, 'text-anchor': anchor, 'letter-spacing': ls, fill, ...(stroke ? { stroke, 'stroke-width': sw, 'paint-order': 'stroke', 'stroke-linejoin': 'round' } : {}) }, g);
+  t.textContent = txt; return g;
+}
+// slanted banner with hard drop
+function banner(txt, { x, y, size, padX = 40, padY = 22, bg = P.ink, fg = P.wht, rot = -4, skew = -14, drop = P.red, dropOff = 12, font = 'Dela', anchor = 'start' }) {
+  const g = el('g', { transform: `translate(${x} ${y}) rotate(${rot})` });
+  const t = text(txt, { x: 0, y: 0, size, fill: fg, font, p: g });
+  const bb = t.getBBox();
+  const bx = bb.x - padX, by = bb.y - padY * 0.6, bw = bb.width + padX * 2, bh = bb.height + padY * 0.6;
+  const sk = Math.tan(skew * Math.PI / 180) * bh;
+  const pts = [[bx - sk / 2, by + bh], [bx + sk / 2, by], [bx + bw + sk / 2, by], [bx + bw - sk / 2, by + bh]];
+  if (drop) g.insertBefore(poly(pts.map(([a, b]) => [a + dropOff, b + dropOff]), drop, g, { stroke: P.ink, 'stroke-width': 6, 'stroke-linejoin': 'round' }), t);
+  g.insertBefore(poly(pts, bg, g, { stroke: P.ink, 'stroke-width': 6, 'stroke-linejoin': 'round' }), t);
+  if (anchor === 'middle') g.setAttribute('transform', `translate(${x - bb.width / 2} ${y}) rotate(${rot})`);
+  return g;
+}
+function starburst(cx, cy, r1, r2, n, fill, { rot = 0, stroke = P.ink, sw = 8, p = s, dropFill = P.ink, drop = 12 } = {}) {
+  const pts = []; for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2 + rot; const r = i % 2 ? r2 * (0.9 + rnd() * 0.2) : r1 * (0.95 + rnd() * 0.1); pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+  if (drop) poly(pts.map(([a, b]) => [a + drop, b + drop]), dropFill, p, { stroke, 'stroke-width': sw, 'stroke-linejoin': 'round' });
+  return poly(pts, fill, p, { stroke, 'stroke-width': sw, 'stroke-linejoin': 'round' });
+}
+function hazard(pts, { a = P.yel, b = P.ink, w = 70, id }) {
+  const pat = el('pattern', { id, patternUnits: 'userSpaceOnUse', width: w * 2, height: w * 2, patternTransform: 'rotate(45)' }, defs);
+  rect(0, 0, w, w * 2, a, pat); rect(w, 0, w, w * 2, b, pat);
+  return poly(pts, `url(#${id})`, s, { stroke: P.ink, 'stroke-width': 12, 'stroke-linejoin': 'round' });
+}
+function sparkle(cx, cy, r, fill = P.wht) {
+  const k = r * 0.22; const pts = [[cx, cy - r], [cx + k, cy - k], [cx + r, cy], [cx + k, cy + k], [cx, cy + r], [cx - k, cy + k], [cx - r, cy], [cx - k, cy - k]];
+  return poly(pts, fill, s, { stroke: P.ink, 'stroke-width': 6, 'stroke-linejoin': 'round' });
+}
+const defs = el('defs');
+
+function hud(txt, x, y, color = P.wht, anchor = 'start', size = 30) { return text(txt, { x, y, size, font: 'Bungee', fill: color, anchor, ls: 2 }); }
+
+// ---------------- frames: each = { bg(), fg() }; the 3D layer renders between them
+const FR = {
+ open: {
+  bg() { rect(0, 0, W, H, P.red); rays(W / 2, H * 0.62, 26, P.redD, { r0: 80, width: 0.55 }); },
+  fg() {
+    const bx = 600, by = 62, bw = 720, bh = 46;
+    poly([[bx + 14, by], [bx + bw + 14, by], [bx + bw, by + bh], [bx, by + bh]], P.ink, s, { stroke: P.ink, 'stroke-width': 10 });
+    for (let i = 0; i < 24; i++) { const x0 = bx + 10 + i * 29.4; poly([[x0 + 10, by + 8], [x0 + 32, by + 8], [x0 + 24, by + bh - 8], [x0 + 2, by + bh - 8]], i < 23 ? P.yel : P.red); }
+    text('CONTEXT', { x: bx - 18, y: by + 38, size: 40, fill: P.wht, anchor: 'end', font: 'Bungee', stroke: P.ink, sw: 10 });
+    banner('COMPACTING', { x: 600, y: 1010, size: 104, rot: -3, bg: P.ink, fg: P.wht, drop: P.yel });
+    [0, 1, 2].forEach(i => poly([[1290 + i * 58, 985], [1330 + i * 58, 985], [1322 + i * 58, 1025], [1282 + i * 58, 1025]], i < 2 ? P.yel : P.wht, s, { stroke: P.ink, 'stroke-width': 7 }));
+    hud('1P + AGENTS', 40, 1050, P.wht, 'start', 28);
+  } },
+ reveal: {
+  bg() { rect(0, 0, W, H, P.yel); if (!V) rays(1150, 380, 46, P.ink, { r0: 600, width: 0.30, jitter: 0.9 }); else rays(540, 820, 46, P.ink, { r0: 520, width: 0.3, jitter: 0.9 }); },
+  fg() {
+    if (!V) {
+      banner('HOURS', { x: 1240, y: 1030, size: 104, rot: -5, bg: P.ink, fg: P.yel, drop: P.red, padX: 46 });
+      starburst(290, 830, 200, 158, 14, P.wht, { rot: 0.2 });
+      text("THAT'S", { x: 290, y: 768, size: 42, anchor: 'middle', rot: -8 });
+      text('≈41', { x: 290, y: 873, size: 128, anchor: 'middle', rot: -8, fill: P.red, stroke: P.ink, sw: 12 });
+      text('DAYS', { x: 302, y: 936, size: 52, anchor: 'middle', rot: -8 });
+      hud('CO-OP · 2026', W - 40, 58, P.ink, 'end', 30);
+    } else {
+      banner('HOURS', { x: 540, y: 1600, size: 120, rot: -6, bg: P.ink, fg: P.yel, drop: P.red, padX: 46, anchor: 'middle' });
+      starburst(800, 1780, 160, 125, 14, P.wht, { rot: 0.2 });
+      text("THAT'S", { x: 800, y: 1735, size: 34, anchor: 'middle', rot: -8 });
+      text('≈41', { x: 800, y: 1815, size: 100, anchor: 'middle', rot: -8, fill: P.red, stroke: P.ink, sw: 10 });
+      text('DAYS', { x: 808, y: 1862, size: 42, anchor: 'middle', rot: -8 });
+      hud('CO-OP · 2026', W - 40, 70, P.ink, 'end', 34);
+    }
+  } },
+ cliff: {
+  bg() {
+    rect(0, 0, W, H, P.uv); rays(1560, 250, 22, P.uvD, { r0: 300, width: 0.6 });
+    const m = el('g'); const cp = el('clipPath', { id: 'moonclip' }, defs); el('circle', { cx: 1560, cy: 250, r: 300 }, cp);
+    el('circle', { cx: 1574, cy: 264, r: 300, fill: P.ink }, m);
+    el('circle', { cx: 1560, cy: 250, r: 300, fill: P.yel, stroke: P.ink, 'stroke-width': 12 }, m);
+    el('circle', { cx: 1400, cy: 120, r: 270, fill: P.uv, stroke: P.ink, 'stroke-width': 12, 'clip-path': 'url(#moonclip)' }, m);
+    [[300, 160, 34], [180, 420, 22], [1040, 120, 26], [1200, 600, 18], [90, 640, 16]].forEach(a => sparkle(...a));
+    text('TIME', { x: 140, y: 205, size: 64, font: 'Bungee', fill: P.yel, stroke: P.ink, sw: 12, ls: 6 });
+  },
+  fg() {
+    const bx = 220, by = 830, bw = 1480, bh = 196;
+    rect(bx + 14, by + 14, bw, bh, P.ink);
+    const b = rect(bx, by, bw, bh, P.ink); b.setAttribute('stroke', P.wht); b.setAttribute('stroke-width', 8);
+    const b2 = rect(bx + 16, by + 16, bw - 32, bh - 32, 'none'); b2.setAttribute('stroke', P.wht); b2.setAttribute('stroke-width', 3);
+    banner('CO-OP', { x: bx + 40, y: by - 4, size: 44, bg: P.red, fg: P.wht, drop: null, rot: 0, skew: -14, padX: 24, padY: 18 });
+    text('We need to talk about 03:58.', { x: bx + 70, y: by + 130, size: 76, fill: P.wht });
+    poly([[bx + bw - 90, by + bh - 70], [bx + bw - 40, by + bh - 70], [bx + bw - 65, by + bh - 36]], P.yel, s, { stroke: P.ink, 'stroke-width': 4 });
+    hud('21:49 →', 40, 70, P.wht, 'start', 40);
+  } },
+};
+window.__P = P; window.__F = F; window.__V = V; window.__W = W; window.__H = H;
+window.__draw = (layer) => { s = layer === 'fg' ? FG : document.getElementById('bg'); FR[F][layer](); };
+</script>
+<script type="module" src="scene3d.js"></script>
+</body></html>

@@ -1,0 +1,11 @@
+/* Collage layer (stickers, tape) sits above the riso print, like the styleframes. */
+.tape { background: #f2ede4; color: #221e20; font-family: 'Bricolage'; font-weight: 800; font-stretch: 75%; white-space: nowrap; padding: 0.18em 0.7em 0.12em; line-height: 1;
+  clip-path: polygon(0 4%, 2% 0, 4% 6%, 6% 1%, 50% 0, 94% 3%, 96% 0, 98% 5%, 100% 1%, 99% 30%, 100% 55%, 98.5% 80%, 100% 100%, 96% 96%, 93% 100%, 50% 99%, 6% 100%, 3% 95%, 0 100%, 1% 70%, 0 45%, 1.5% 20%);
+  filter: drop-shadow(5px 9px 7px rgba(20, 10, 30, 0.35)); }
+.tape.mono { font-family: 'SpaceMono'; font-weight: 700; font-stretch: normal; }
+.sticker { border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; color: #221e20;
+  font-family: 'Bricolage'; font-weight: 800; font-stretch: 75%; line-height: 0.86; text-transform: uppercase; box-shadow: 0 0 0 12px #f2ede4, 6px 12px 18px 12px rgba(20, 10, 30, 0.3); }
+.sticker.y { background: #f2d500; }
+.sticker.p { background: #f448aa; }
+.dot { width: 120px; height: 120px; border-radius: 50%; background: #f2d500; box-shadow: 0 0 0 9px #f2ede4, 5px 9px 12px 9px rgba(20, 10, 30, 0.3); }
+.bars { font-family: 'SpaceMono'; letter-spacing: -0.08em; }

@@ -1,0 +1,52 @@
+[
+ {
+  "f": "/assets/app-ff1HWEak.js",
+  "raw": 43466,
+  "gz": 18593
+ },
+ {
+  "f": "/assets/Archivo-VF-DuIT1y7V.ttf",
+  "raw": 658596,
+  "gz": 257006
+ },
+ {
+  "f": "/assets/DelaGothicOne-Regular-CDTM2190.ttf",
+  "raw": 2508848,
+  "gz": 1584489
+ },
+ {
+  "f": "/assets/DotGothic16-Regular-CH-V-U_I.ttf",
+  "raw": 2069236,
+  "gz": 813603
+ },
+ {
+  "f": "/assets/fine-grain-D16Zv9R6.png",
+  "raw": 1521715,
+  "gz": 1522198
+ },
+ {
+  "f": "/assets/index-CXAksWpN.css",
+  "raw": 2487,
+  "gz": 955
+ },
+ {
+  "f": "/assets/MartianMono-VF-Diap2Vfn.ttf",
+  "raw": 148460,
+  "gz": 78384
+ },
+ {
+  "f": "/production/round2/music/shortcut-parade.cues.json",
+  "raw": 14199,
+  "gz": 2266
+ },
+ {
+  "f": "/production/round2/music/shortcut-parade.ogg",
+  "raw": 452096,
+  "gz": 440017
+ },
+ {
+  "f": "/prototypes/round2-proof/index.html",
+  "raw": 532,
+  "gz": 347
+ }
+]

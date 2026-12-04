@@ -1,0 +1,411 @@
+{
+  "seed": 72619,
+  "sampleRate": 48000,
+  "durationSamples": 4102962,
+  "transitions": [
+    {
+      "slide": "compact",
+      "section": "intro",
+      "tap": 0,
+      "picture": 0,
+      "apply": 0,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.74,
+        "bass": 0.95,
+        "harmony": 1,
+        "lead": 0.85
+      }
+    },
+    {
+      "slide": "ourturn",
+      "section": "intro",
+      "tap": 238147,
+      "picture": 240000,
+      "apply": 240000,
+      "changed": false,
+      "accent": "ourturn",
+      "layers": {
+        "drums": 0.91,
+        "bass": 0.98,
+        "harmony": 1,
+        "lead": 0.94
+      }
+    },
+    {
+      "slide": "summary",
+      "section": "intro",
+      "tap": 450149,
+      "picture": 464000,
+      "apply": 464000,
+      "changed": false,
+      "accent": "stomp",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.98,
+        "lead": 0.92
+      }
+    },
+    {
+      "slide": "harnesses",
+      "section": "groove",
+      "tap": 670146,
+      "picture": 672000,
+      "apply": 704000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.86,
+        "bass": 0.94,
+        "harmony": 1,
+        "lead": 0.79
+      }
+    },
+    {
+      "slide": "quiz",
+      "section": "tension",
+      "tap": 926460,
+      "picture": 928000,
+      "apply": 960000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.87,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.44
+      }
+    },
+    {
+      "slide": "reveal",
+      "section": "chorus",
+      "tap": 1272960,
+      "picture": 1280000,
+      "apply": 1280000,
+      "changed": true,
+      "accent": "reveal",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "soclose",
+      "section": "tension",
+      "tap": 1533853,
+      "picture": 1536000,
+      "apply": 1536000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.69,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.16
+      }
+    },
+    {
+      "slide": "crew",
+      "section": "groove",
+      "tap": 1762396,
+      "picture": 1776000,
+      "apply": 1792000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.95,
+        "lead": 0.92
+      }
+    },
+    {
+      "slide": "orchestra",
+      "section": "groove",
+      "tap": 1979387,
+      "picture": 1984000,
+      "apply": 1984000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 0.98,
+        "harmony": 0.97,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "pilot",
+      "section": "groove",
+      "tap": 2226307,
+      "picture": 2240000,
+      "apply": 2240000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.86,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.78
+      }
+    },
+    {
+      "slide": "bounce",
+      "section": "groove",
+      "tap": 2468660,
+      "picture": 2480000,
+      "apply": 2480000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.96,
+        "lead": 0.78
+      }
+    },
+    {
+      "slide": "mainevent",
+      "section": "tension",
+      "tap": 2724458,
+      "picture": 2736000,
+      "apply": 2752000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.88,
+        "bass": 0.97,
+        "harmony": 1,
+        "lead": 0.66
+      }
+    },
+    {
+      "slide": "nightshift",
+      "section": "night",
+      "tap": 2918421,
+      "picture": 2928000,
+      "apply": 2944000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 0.9,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.82
+      }
+    },
+    {
+      "slide": "night",
+      "section": "night",
+      "tap": 3125268,
+      "picture": 3136000,
+      "apply": 3136000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.93,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.86
+      }
+    },
+    {
+      "slide": "talk",
+      "section": "night",
+      "tap": 3464320,
+      "picture": 3472000,
+      "apply": 3472000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.85,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.54
+      }
+    },
+    {
+      "slide": "identity",
+      "section": "chorus",
+      "tap": 3653606,
+      "picture": 3664000,
+      "apply": 3712000,
+      "changed": true,
+      "accent": null,
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      }
+    },
+    {
+      "slide": "share",
+      "section": "chorus",
+      "tap": 3898626,
+      "picture": 3904000,
+      "apply": 3904000,
+      "changed": false,
+      "accent": null,
+      "layers": {
+        "drums": 0.87,
+        "bass": 0.96,
+        "harmony": 1,
+        "lead": 0.87
+      }
+    }
+  ],
+  "cues": [
+    {
+      "sample": 240000,
+      "name": "ourturn"
+    },
+    {
+      "sample": 464000,
+      "name": "stomp"
+    },
+    {
+      "sample": 512000,
+      "name": "stomp"
+    },
+    {
+      "sample": 688000,
+      "name": "fill → groove"
+    },
+    {
+      "sample": 944000,
+      "name": "fill → tension"
+    },
+    {
+      "sample": 1248000,
+      "name": "guess-high"
+    },
+    {
+      "sample": 1280000,
+      "name": "reveal"
+    },
+    {
+      "sample": 1584000,
+      "name": "soclose"
+    },
+    {
+      "sample": 1776000,
+      "name": "fill → groove"
+    },
+    {
+      "sample": 2736000,
+      "name": "fill → tension"
+    },
+    {
+      "sample": 2928000,
+      "name": "fill → night"
+    },
+    {
+      "sample": 3456000,
+      "name": "shutter"
+    },
+    {
+      "sample": 3520000,
+      "name": "stinger"
+    },
+    {
+      "sample": 3696000,
+      "name": "fill → chorus"
+    },
+    {
+      "sample": 3824000,
+      "name": "identity"
+    }
+  ],
+  "loudnessLufsShort": [
+    -16.4,
+    -10.9
+  ],
+  "truePeakDbtp": -1.16,
+  "transitionDeltaLu": [
+    {
+      "slide": "ourturn",
+      "maxDeltaLu": 0.5,
+      "accent": true
+    },
+    {
+      "slide": "summary",
+      "maxDeltaLu": 0.20000000000000107,
+      "accent": true
+    },
+    {
+      "slide": "harnesses",
+      "maxDeltaLu": 1.3000000000000007,
+      "accent": false
+    },
+    {
+      "slide": "quiz",
+      "maxDeltaLu": 0.9000000000000004,
+      "accent": false
+    },
+    {
+      "slide": "reveal",
+      "maxDeltaLu": 5.100000000000001,
+      "accent": true
+    },
+    {
+      "slide": "soclose",
+      "maxDeltaLu": 3.200000000000001,
+      "accent": true
+    },
+    {
+      "slide": "crew",
+      "maxDeltaLu": 2.0,
+      "accent": false
+    },
+    {
+      "slide": "orchestra",
+      "maxDeltaLu": 0.29999999999999893,
+      "accent": false
+    },
+    {
+      "slide": "pilot",
+      "maxDeltaLu": 0.5,
+      "accent": false
+    },
+    {
+      "slide": "bounce",
+      "maxDeltaLu": 0.29999999999999893,
+      "accent": false
+    },
+    {
+      "slide": "mainevent",
+      "maxDeltaLu": 0.7999999999999989,
+      "accent": false
+    },
+    {
+      "slide": "nightshift",
+      "maxDeltaLu": 0.5999999999999996,
+      "accent": false
+    },
+    {
+      "slide": "night",
+      "maxDeltaLu": 0.1999999999999993,
+      "accent": false
+    },
+    {
+      "slide": "talk",
+      "maxDeltaLu": 0.40000000000000213,
+      "accent": true
+    },
+    {
+      "slide": "identity",
+      "maxDeltaLu": 5.499999999999998,
+      "accent": true
+    },
+    {
+      "slide": "share",
+      "maxDeltaLu": 1.200000000000001,
+      "accent": false
+    }
+  ]
+}

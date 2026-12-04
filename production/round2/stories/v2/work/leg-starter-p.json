@@ -1,0 +1,130 @@
+{
+ "layout": "390x844",
+ "query": "fixture=starter",
+ "frames": 1716,
+ "heldFrames": 1109,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 610,
+ "heldClippedFrames": 542,
+ "overlaps": [],
+ "clipped": [
+  {
+   "text": "harnesses/: of prompts",
+   "from": 0.45,
+   "to": 5.05,
+   "frames": 70,
+   "held": false,
+   "box": [
+    307,
+    232,
+    420,
+    244
+   ]
+  },
+  {
+   "text": "crew/: 35%",
+   "from": 1.05,
+   "to": 8.72,
+   "frames": 116,
+   "held": false,
+   "box": [
+    361,
+    280,
+    426,
+    296
+   ]
+  },
+  {
+   "text": "crew/: 33%",
+   "from": 1.05,
+   "to": 8.72,
+   "frames": 232,
+   "held": false,
+   "box": [
+    347,
+    374,
+    412,
+    390
+   ]
+  },
+  {
+   "text": "pilot/: calls before you",
+   "from": 1.38,
+   "to": 7.72,
+   "frames": 96,
+   "held": false,
+   "box": [
+    17,
+    842,
+    258,
+    860
+   ]
+  },
+  {
+   "text": "pilot/: stepped back in.",
+   "from": 1.38,
+   "to": 7.72,
+   "frames": 96,
+   "held": false,
+   "box": [
+    17,
+    872,
+    267,
+    889
+   ]
+  }
+ ],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: CURL research:",
+   15.3
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: CURL research:",
+   15.3
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ]
+ ]
+}

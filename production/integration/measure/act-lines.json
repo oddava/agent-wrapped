@@ -1,0 +1,64 @@
+{
+ "night-owl": {
+  "slides": 26,
+  "kept": [
+   "amber build"
+  ],
+  "act": [
+   "c0: Act two: the dialogue. | Your lines and theirs, counted.",
+   "c1: Your agents said “You're absolutely right” 200 times. Hard to argue with. | ",
+   "c1b: Your phrase of the year: “amber build”, in 23+ sessions. If it's on a mug next year, it wasn't us. | ",
+   "c2: Apologies this year. Agents: 72. You: 19. They're ahead, and sorry about it. | ",
+   "c3: 66 pleases. 17 thank-yous. On file, in case it ever matters. | ",
+   "c4: The swear jar: 52. Busiest at 23:00. The jar keeps office hours. | ",
+   "c5: Your agents: “Production ready”, 74 times. You: “Still failing”, 33 times. Mixed reviews. | ",
+   "c6: Your “why”s peak at 22:00. The big questions keep late hours. | "
+  ],
+  "mainEvent": "≈ 4 h 40 min. 118 tool calls. What were you building? We don't know. We only counted."
+ },
+ "polyglot": {
+  "slides": 20,
+  "kept": [
+   "rainbow parser"
+  ],
+  "act": [
+   "c0: Act two: the dialogue. | Your lines and theirs, counted.",
+   "c1: Your agents' most-used line for you: “Great question”. 89 times. | ",
+   "c1b: Your phrase of the year: “rainbow parser”, in 14+ sessions. If it's on a mug next year, it wasn't us. | ",
+   "c3: You typed please 27 times and thanks 9 times. | ",
+   "c4: 27 prompts that said “continue” and nothing else. Brevity is a management style. | ",
+   "c5: Your most-typed instruction: “check the…”. 20 times. | "
+  ],
+  "mainEvent": "≈ 1 h 20 min. 30 tool calls. What were you building? We don't know. We only counted."
+ },
+ "specialist": {
+  "slides": 20,
+  "kept": [
+   "dependency boundary"
+  ],
+  "act": [
+   "c0: Act two: the dialogue. | Your lines and theirs, counted.",
+   "c1: “You're absolutely right.” 115 times, about 1.4 per coding day. A daily affirmation. | ",
+   "c1b: Your phrase of the year: “dependency boundary”, in 15+ sessions. If it's on a mug next year, it wasn't us. | ",
+   "c4: 32 prompts that said “continue” and nothing else. Brevity is a management style. | ",
+   "c5: Your most-used instruction: “make sure”. 38 times. Trust, but make sure. | "
+  ],
+  "mainEvent": "≈ 4 h 5 min. 35 tool calls. What were you building? We don't know. We only counted."
+ },
+ "partial": {
+  "slides": 11,
+  "kept": [
+   "quiet branch"
+  ],
+  "act": [],
+  "mainEvent": null
+ },
+ "starter": {
+  "slides": 11,
+  "kept": [
+   "tiny preview"
+  ],
+  "act": [],
+  "mainEvent": "≈ 1 h 16 min. 16 tool calls. What were you building? We don't know. We only counted."
+ }
+}

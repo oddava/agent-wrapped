@@ -1,0 +1,19 @@
+{
+ "checked": 689,
+ "problems": [],
+ "lines": {
+  "night-owl": 174,
+  "polyglot": 150,
+  "specialist": 144,
+  "partial": 112,
+  "starter": 109
+ },
+ "contentLines": {
+  "night-owl": 106,
+  "polyglot": 91,
+  "specialist": 89,
+  "partial": 69,
+  "starter": 64
+ },
+ "unfilled": []
+}

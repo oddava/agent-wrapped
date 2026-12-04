@@ -1,0 +1,30 @@
+[without] address bar after boot: http://127.0.0.1:57177/
+[without] buttons: [{"text":"Start with word stats","type":"button","cls":"cta cta--xl"},{"text":"Start without","type":"button","cls":"cta cta--xl"}]
+[without] focused element: coauthoredYour 2026 coding receipts are ready.Claude Code· 10 files100% localZero uploadsStart with word statsStart withoutRead: the text of your prompts and your agents’ replies.Left out: tool output, file contents, command arguments, the agent’s private reasoning.Stored: nothing. 0 bytes of text written anywhere.Try it on sample textPresentation mode
+[without] explanation: ["Read: the text of your prompts and your agents’ replies.","Left out: tool output, file contents, command arguments, the agent’s private reasoning.","Stored: nothing. 0 bytes of text written anywhere."]
+[without] after Enter: scan calls = 0 | still on the source screen: true
+[without] sample chips: ["“Please” ×66","“Thanks” ×17","“Why” ×63","“You’re absolutely right” ×262"]
+[without] film start screen hidden: true
+[without] slides seen (7): ["Our turn.","10 sessions","Loyal. 100% Claude Code.","Agents took 50% of the turns.","We need to talk.","Rookie Card","Rookie Card. It’s too early to typecast you."]
+[without] dialogue-act slides: []
+[without] api calls: ["/api/session 200 {}","/api/content/sample 200 {}","/api/scan 202 {\"planId\":\"plan_81a295ebc4d3fcc0d579f6d588e3cfb6\",\"candidateIds\":[\"rec_01\"],\"countWords\":false,\"investigatorInitials\":\"probe\"}","/api/status 200 {}","/api/report 200 {}"]
+[without] drawer: {"hidden":true,"htmlLength":0} | word-stat toggles: []
+[without] planted in DOM: [] | in API bodies: [] | window.__* keys: []
+[without] report.content? false private? false receipt.content? false
+[without] console: []
+[without] planted in CLI output: []
+[with] address bar after boot: http://127.0.0.1:51890/
+[with] buttons: [{"text":"Start with word stats","type":"button","cls":"cta cta--xl"},{"text":"Start without","type":"button","cls":"cta cta--xl"}]
+[with] focused element: coauthoredYour 2026 coding receipts are ready.Claude Code· 10 files100% localZero uploadsStart with word statsStart withoutRead: the text of your prompts and your agents’ replies.Left out: tool output, file contents, command arguments, the agent’s private reasoning.Stored: nothing. 0 bytes of text written anywhere.Try it on sample textPresentation mode
+[with] explanation: ["Read: the text of your prompts and your agents’ replies.","Left out: tool output, file contents, command arguments, the agent’s private reasoning.","Stored: nothing. 0 bytes of text written anywhere."]
+[with] after Enter: scan calls = 0 | still on the source screen: true
+[with] sample chips: ["“Please” ×66","“Thanks” ×17","“Why” ×63","“You’re absolutely right” ×262"]
+[with] film start screen hidden: true
+[with] slides seen (7): ["Our turn.","10 sessions","Loyal. 100% Claude Code.","Agents took 50% of the turns.","We need to talk.","Rookie Card","Rookie Card. It’s too early to typecast you."]
+[with] dialogue-act slides: []
+[with] api calls: ["/api/session 200 {}","/api/content/sample 200 {}","/api/scan 202 {\"planId\":\"plan_42f2c8c0c9d4ed88750b6d8438fe2803\",\"candidateIds\":[\"rec_01\"],\"countWords\":true,\"investigatorInitials\":\"probe\"}","/api/status 200 {}","/api/status 200 {}","/api/report 200 {}","/api/content/phrases 200 {\"action\":\"list\"}"]
+[with] drawer: {"hidden":true,"htmlLength":0} | word-stat toggles: ["Thanks10","Agent agreement60"]
+[with] planted in DOM: [] | in API bodies: [] | window.__* keys: []
+[with] report.content? true private? false receipt.content? true
+[with] console: []
+[with] planted in CLI output: []

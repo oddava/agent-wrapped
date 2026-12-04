@@ -1,0 +1,39 @@
+{
+ "ref": "night-owl-dialogue",
+ "thresholdDbfs": -1.5,
+ "lookaheadSamples": 288,
+ "truePeak": {
+  "unlimitedDbtp": -0.6,
+  "limitedDbtp": -1.2,
+  "referenceDbtp": -1.5,
+  "referenceUnlimitedDbtp": -0.59
+ },
+ "whole": {
+  "msWithGrOver0_1dB": 60,
+  "msWithGrOver1dB": 0,
+  "maxGrDb": -0.48,
+  "events": 1
+ },
+ "events": [
+  {
+   "from": 116.005,
+   "to": 116.047,
+   "rawSamplePeakDbfs": -0.59,
+   "samplesOver": 68,
+   "maxGainReductionDb": -0.48,
+   "at": 116.02,
+   "msOver0_1dB": 60,
+   "msOver0_5dB": 0,
+   "msOver1dB": 0,
+   "recoveryMsAfterLastOver": 13,
+   "momentaryOnVsOffMaxLu": 0.2,
+   "shortTermOnVsOffMaxLu": 0.1,
+   "momentaryOnVsReferenceMaxLu": 0.1,
+   "shortTermOnVsReferenceMaxLu": 0.2,
+   "momentaryRangeOn": [
+    -17.4,
+    -9.6
+   ]
+  }
+ ]
+}

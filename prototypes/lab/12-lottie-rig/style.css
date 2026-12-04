@@ -1,0 +1,6 @@
+.lr { background: #0E1240; }
+.lr-type { position: absolute; left: 4vw; top: 50%; translate: 0 -54%; font-weight: 900; text-transform: uppercase; line-height: .8; color: #FFE03D; z-index: 0; }
+.lr-type span { display: block; font-size: min(12.5vw, 19vh); font-stretch: 62%; letter-spacing: -.02em; will-change: transform; }
+.lr-type span:nth-child(2) { color: #FF9BD2; }
+.lr-owl { position: absolute; right: 0; bottom: 0; width: min(88vh, 62vw); height: min(88vh, 62vw); z-index: 1; }
+.lr-owl svg { display: block; }

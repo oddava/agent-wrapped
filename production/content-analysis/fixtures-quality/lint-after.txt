@@ -1,0 +1,88 @@
+bank variants: 202 across 65 beats · NOTES.md lines: 17 · fixtures: 5 (+ presentation mode) · scenarios: 4
+strings checked: 609
+
+[fixture night-owl] 28 beats
+  bridge.act-two: Act two: the dialogue. Your lines and theirs, counted.
+  main-event.only-counted: ≈ 4 h 40 min. 118 tool calls. What were you building? We don't know. We only counted.
+  catchphrase.hard-to-argue: Your agents said “You're absolutely right” 200 times. Hard to argue with.
+  apology.ahead-and-sorry: Apologies this year. Agents: 72. You: 19. They're ahead, and sorry about it.
+  manners.on-file: 66 pleases. 17 thank-yous. On file, in case it ever matters.
+  one-word.continue: 153 prompts that said “continue” and nothing else. Brevity is a management style.
+  swear-jar.office-hours: The swear jar: 52. Busiest at 23:00. The jar keeps office hours.
+  why.best-question: You typed “why” 63 times. Still the best question in engineering.
+  confidence.mixed-reviews: Your agents: “Production ready”, 74 times. You: “Still failing”, 33 times. Mixed reviews.
+  instruction.plain: Your most-typed instruction: “check the…”. 54 times.
+  openers.absolutely-first: 156 replies opened with “You're absolutely right.” Straight out of the gate.
+  exclaim.none-here: Your agents put an exclamation mark in 107 replies. This film used none. You're welcome.
+  undo.revert: “Revert.” 14 times. Ctrl+Z with extra steps.
+  caps.sparingly: 11 prompts in ALL CAPS. Used sparingly, as intended.
+  lowercase.formality: 96% of your prompts had no capital letters. capitals are a formality.
+  questions.tickets: Out of every 100 prompts, 10 ended in a question mark. The rest were tickets.
+  length.plain: Your prompts usually run 4 to 10 words. The longest ran 7.
+  please-year.politest: Your politest month: September. 18 pleases per 100 prompts.
+  streak.momentum: 6 go-aheads in a row, no other words. Momentum.
+  code.plain-words: ≈ 83% of what you typed was plain words, no code.
+  stack.seen-things: ≈ 120 stack-trace lines went to your agents. They've seen things.
+  phrase.mug: Your phrase of the year: “amber build”, in 23+ sessions. If it's on a mug next year, it wasn't us.
+  your-words.accent: Words you use more than your agents do: amber, failing and hangs. Your accent, in text.
+  opening-move.plain: Your opening move: “please rebuild”. At least 42 prompts start that way.
+  safety-title.title: Things we didn't count
+  safety.contact: We skipped one thing shaped like an email address, phone number, IP address or card number. Each was dropped before counting.
+  closing.counted-not-kept: Counted, not kept. That was your 2026.
+  share-caption.generic: My year with coding agents, in word counts. Counted on my machine, kept nowhere.
+
+[fixture polyglot] 19 beats
+  bridge.act-two: Act two: the dialogue. Your lines and theirs, counted.
+  main-event.only-counted: ≈ 1 h 20 min. 30 tool calls. What were you building? We don't know. We only counted.
+  catchphrase.top-line: Your agents' most-used line for you: “Great question”. 89 times.
+  manners.plain: You typed please 27 times and thanks 9 times.
+  one-word.continue: 27 prompts that said “continue” and nothing else. Brevity is a management style.
+  instruction.plain: Your most-typed instruction: “check the…”. 20 times.
+  grade-inflation.kept-yours: Your agents handed out 61 “Excellent”s. You kept yours.
+  openers.great-question: 75 replies opened with “Great question.” We'll take their word for it.
+  exclaim.none-here: Your agents put an exclamation mark in 79 replies. This film used none. You're welcome.
+  length.plain: Your prompts usually run 4 to 10 words. The longest ran 8.
+  emoji.out-emojied: You out-emojied your agents, 72 to 0. They kept it professional.
+  please-year.politer: Pleases per 100 prompts: 13 in January, 21 in June. Politer by the end.
+  code.just-words: 167 prompts, and the classifier found no code in them. Just words.
+  scripts.one-box: 3 writing systems, one prompt box: Latin, Cyrillic and Han.
+  phrase.mug: Your phrase of the year: “rainbow parser”, in 14+ sessions. If it's on a mug next year, it wasn't us.
+  your-words.accent: Words you use more than your agents do: rainbow, parser and output. Your accent, in text.
+  opening-move.plain: Your opening move: “rainbow parser”. At least 26 prompts start that way.
+  closing.counted-not-kept: Counted, not kept. That was your 2026.
+  share-caption.generic: My year with coding agents, in word counts. Counted on my machine, kept nowhere.
+
+[fixture specialist] 14 beats
+  bridge.act-two: Act two: the dialogue. Your lines and theirs, counted.
+  main-event.only-counted: ≈ 4 h 5 min. 35 tool calls. What were you building? We don't know. We only counted.
+  catchphrase.daily-affirmation: “You're absolutely right.” 115 times, about 1.4 per coding day. A daily affirmation.
+  one-word.continue: 32 prompts that said “continue” and nothing else. Brevity is a management style.
+  instruction.make-sure: Your most-used instruction: “make sure”. 38 times. Trust, but make sure.
+  openers.absolutely-first: 86 replies opened with “You're absolutely right.” Straight out of the gate.
+  undo.rough-drafts: 17 brakes and do-overs. Rough drafts are part of it.
+  length.plain: Your prompts usually run 4 to 10 words. The longest ran 7.
+  code.just-words: 150 prompts, and the classifier found no code in them. Just words.
+  phrase.mug: Your phrase of the year: “dependency boundary”, in 15+ sessions. If it's on a mug next year, it wasn't us.
+  your-words.accent: Words you use more than your agents do: boundary, dependency and holds. Your accent, in text.
+  opening-move.plain: Your opening move: “dependency boundary”. At least 33 prompts start that way.
+  closing.counted-not-kept: Counted, not kept. That was your 2026.
+  share-caption.generic: My year with coding agents, in word counts. Counted on my machine, kept nowhere.
+
+[fixture partial] 9 beats
+  bridge.act-two: Act two: the dialogue. Your lines and theirs, counted.
+  catchphrase.top-line: Your agents' most-used line for you: “Good catch”. 59 times.
+  manners.plain: You typed please 13 times and thanks 8 times.
+  length.plain: Your prompts usually run 4 to 10 words. The longest ran 6.
+  code.just-words: 62 prompts, and the classifier found no code in them. Just words.
+  phrase.mug: Your phrase of the year: “quiet branch”, in 7+ sessions. If it's on a mug next year, it wasn't us.
+  your-words.accent: Words you use more than your agents do: quiet and branch. Your accent, in text.
+  closing.counted-not-kept: Counted, not kept. That was your 2026.
+  share-caption.generic: My year with coding agents, in word counts. Counted on my machine, kept nowhere.
+
+[fixture starter] 5 beats
+  bridge.act-two: Act two: the dialogue. Your lines and theirs, counted.
+  main-event.only-counted: ≈ 1 h 16 min. 16 tool calls. What were you building? We don't know. We only counted.
+  phrase.mug: Your phrase of the year: “tiny preview”, in 3+ sessions. If it's on a mug next year, it wasn't us.
+  closing.counted-not-kept: Counted, not kept. That was your 2026.
+  share-caption.generic: My year with coding agents, in word counts. Counted on my machine, kept nowhere.
+0 violations (copy-lint rules + house rules + content rules + bank checks + fixture renders).

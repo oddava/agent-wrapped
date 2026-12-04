@@ -1,0 +1,23 @@
+B1 | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v2.
+
+All three have nine panels and a baton in the conductor's right hand. All retain visually flat cel-style shapes, but pixel colors, shadow swatches and neutral values drift from the five exact values. The hip crop is intentional.
+
+v1.png | 1672 × 941 px | 2 retries | selected attempt 3
+The nine panels are intact. Some speed lines and clothing reach the left edge, and top clearance is tight.
+Pixels outside the five exact sRGB values: 94.96%. Contains unmodified tool RGB values.
+Artwork margins (left, top, right, bottom): 0.0% / 3.4% / 6.3% / 0.0%.
+Below the 8% margin target: left 0.0%, top 3.4%, right 6.3%.
+
+v2.png | 1672 × 941 px | 2 retries | selected attempt 3
+The composition preserves the nine panels with the least peripheral speed-line clutter. Clothing and some speed lines approach the left edge.
+Pixels outside the five exact sRGB values: 96.65%. Contains unmodified tool RGB values.
+Artwork margins (left, top, right, bottom): 1.0% / 6.9% / 8.8% / 0.0%.
+Below the 8% margin target: left 1.0%, top 6.9%.
+
+v3.png | 1672 × 941 px | 2 retries | selected attempt 3
+The nine-panel arc is readable. Clothing crops at the lower-left corner, leaving less than the specified left margin.
+Pixels outside the five exact sRGB values: 95.08%. Contains unmodified tool RGB values.
+Artwork margins (left, top, right, bottom): 0.0% / 5.2% / 6.6% / 0.0%.
+Below the 8% margin target: left 0.0%, top 5.2%, right 6.6%.

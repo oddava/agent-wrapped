@@ -1,0 +1,121 @@
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A4
+An open laptop seen from behind in the lower half. The lid is covered in blank die-cut sticker shapes including circles, stars, and rounded rectangles. One big painted crescent moon hooks over the lid's upper edge and dominates the upper right. No emblems or writing. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+--- v1, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A4
+An open laptop seen from behind in the lower half. The lid is covered in blank die-cut sticker shapes including circles, stars, and rounded rectangles. One big painted crescent moon hooks over the lid's upper edge and dominates the upper right. No emblems or writing. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Shrink the complete laptop and moon composition to the inner 80% of the square; leave 10% completely unmarked pure white on all four sides. Keep the visual weight, relative moon scale and bottom-half placement inside that safe area. Leave the black/white edges hard, no haze.
+
+--- v1, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A4
+An open laptop seen from behind in the lower half. The lid is covered in blank die-cut sticker shapes including circles, stars, and rounded rectangles. One big painted crescent moon hooks over the lid's upper edge and dominates the upper right. No emblems or writing. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+An ample pure white sticker margin takes priority: keep the entire drawing, including the laptop’s lowermost tip, inside the middle 74% of the canvas on both axes. At least 13% blank white at the bottom edge, and matching minimum clearance on all remaining edges. Crescent dominates the upper right within this boundary. Blank sticker shapes only.
+
+--- v2, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A4
+An open laptop seen from behind in the lower half. The lid is covered in blank die-cut sticker shapes including circles, stars, and rounded rectangles. One big painted crescent moon hooks over the lid's upper edge and dominates the upper right. No emblems or writing. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Shrink the complete laptop and moon composition to the inner 80% of the square; leave 10% completely unmarked pure white on all four sides. Keep the visual weight, relative moon scale and bottom-half placement inside that safe area. Leave the black/white edges hard, no haze.
+
+--- v2, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A4
+An open laptop seen from behind in the lower half. The lid is covered in blank die-cut sticker shapes including circles, stars, and rounded rectangles. One big painted crescent moon hooks over the lid's upper edge and dominates the upper right. No emblems or writing. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+An ample pure white sticker margin takes priority: keep the entire drawing, including the laptop’s lowermost tip, inside the middle 74% of the canvas on both axes. At least 13% blank white at the bottom edge, and matching minimum clearance on all remaining edges. Crescent dominates the upper right within this boundary. Blank sticker shapes only.
+
+--- v3, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A4
+An open laptop seen from behind in the lower half. The lid is covered in blank die-cut sticker shapes including circles, stars, and rounded rectangles. One big painted crescent moon hooks over the lid's upper edge and dominates the upper right. No emblems or writing. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Shrink the complete laptop and moon composition to the inner 80% of the square; leave 10% completely unmarked pure white on all four sides. Keep the visual weight, relative moon scale and bottom-half placement inside that safe area. Leave the black/white edges hard, no haze.
+
+--- v3, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A4
+An open laptop seen from behind in the lower half. The lid is covered in blank die-cut sticker shapes including circles, stars, and rounded rectangles. One big painted crescent moon hooks over the lid's upper edge and dominates the upper right. No emblems or writing. Square 2048 × 2048 plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+An ample pure white sticker margin takes priority: keep the entire drawing, including the laptop’s lowermost tip, inside the middle 74% of the canvas on both axes. At least 13% blank white at the bottom edge, and matching minimum clearance on all remaining edges. Crescent dominates the upper right within this boundary. Blank sticker shapes only.

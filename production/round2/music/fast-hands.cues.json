@@ -1,0 +1,305 @@
+{
+  "title": "Fast Hands",
+  "mix": "fast-hands.wav",
+  "audition": "fast-hands.ogg",
+  "bpm": 120,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "sampleRate": 48000,
+  "sequenceBars": 12,
+  "tailBars": 2,
+  "sequenceEndSeconds": 24.0,
+  "sequenceEndSample": 1152000,
+  "fileLengthSeconds": 28.0,
+  "fileLengthSamples": 1344000,
+  "tailMode": "resolve",
+  "clock": "Seconds and zero-based sample frames relative to decoded audio start. Downbeat times use the 4/4 grid. Subdivision offsets in fills and ghost notes do not move the grid.",
+  "events": [
+    {
+      "name": "downbeat",
+      "bar": 1,
+      "beat": 1,
+      "seconds": 0,
+      "sample": 0
+    },
+    {
+      "name": "downbeat",
+      "bar": 2,
+      "beat": 1,
+      "seconds": 2,
+      "sample": 96000
+    },
+    {
+      "name": "downbeat",
+      "bar": 3,
+      "beat": 1,
+      "seconds": 4,
+      "sample": 192000
+    },
+    {
+      "name": "downbeat",
+      "bar": 4,
+      "beat": 1,
+      "seconds": 6,
+      "sample": 288000
+    },
+    {
+      "name": "opening riser",
+      "seconds": 6.25,
+      "sample": 300000,
+      "detail": "Filtered air and pitch rise.",
+      "endSeconds": 7.625,
+      "endSample": 366000,
+      "bar": 4,
+      "beat": 1.5
+    },
+    {
+      "name": "opening drum fill",
+      "seconds": 7.125,
+      "sample": 342000,
+      "detail": "Alternating ghosts and center hits speed into a hard stop.",
+      "endSeconds": 7.625,
+      "endSample": 366000,
+      "bar": 4,
+      "beat": 3.25
+    },
+    {
+      "name": "pre-impact stop",
+      "seconds": 7.625,
+      "sample": 366000,
+      "detail": "Full arrangement pause. End is the next musical entry.",
+      "endSeconds": 8.0,
+      "endSample": 384000,
+      "bar": 4,
+      "beat": 4.25
+    },
+    {
+      "name": "downbeat",
+      "bar": 5,
+      "beat": 1,
+      "seconds": 8,
+      "sample": 384000
+    },
+    {
+      "name": "bar-5 hit",
+      "seconds": 8.0,
+      "sample": 384000,
+      "detail": "Kick, crash, pitched impact and wide harmony.",
+      "bar": 5,
+      "beat": 1.0
+    },
+    {
+      "name": "tease starts",
+      "seconds": 8.625,
+      "sample": 414000,
+      "detail": "Density drops after the bar-5 hit. Hold the number for 12.000 s.",
+      "bar": 5,
+      "beat": 2.25
+    },
+    {
+      "name": "downbeat",
+      "bar": 6,
+      "beat": 1,
+      "seconds": 10,
+      "sample": 480000
+    },
+    {
+      "name": "guess card",
+      "seconds": 10.0,
+      "sample": 480000,
+      "detail": "The sparse bar-6 downbeat leaves room for Go on. Guess.",
+      "bar": 6,
+      "beat": 1.0
+    },
+    {
+      "name": "higher 1",
+      "seconds": 11.0,
+      "sample": 528000,
+      "detail": "First pitched hit for the first Higher card.",
+      "bar": 6,
+      "beat": 3.0
+    },
+    {
+      "name": "reveal riser",
+      "seconds": 11.0,
+      "sample": 528000,
+      "detail": "Filtered air and pitch rise.",
+      "endSeconds": 11.875,
+      "endSample": 570000,
+      "bar": 6,
+      "beat": 3.0
+    },
+    {
+      "name": "higher 2",
+      "seconds": 11.5,
+      "sample": 552000,
+      "detail": "Second pitched hit for the larger Higher card.",
+      "bar": 6,
+      "beat": 4.0
+    },
+    {
+      "name": "reveal drum fill",
+      "seconds": 11.625,
+      "sample": 558000,
+      "detail": "Ghost and snare answer the rising stabs.",
+      "endSeconds": 11.875,
+      "endSample": 570000,
+      "bar": 6,
+      "beat": 4.25
+    },
+    {
+      "name": "pre-reveal stop",
+      "seconds": 11.875,
+      "sample": 570000,
+      "detail": "Full arrangement pause. End is the next musical entry.",
+      "endSeconds": 12.0,
+      "endSample": 576000,
+      "bar": 6,
+      "beat": 4.75
+    },
+    {
+      "name": "downbeat",
+      "bar": 7,
+      "beat": 1,
+      "seconds": 12,
+      "sample": 576000
+    },
+    {
+      "name": "number reveal accent",
+      "seconds": 12.0,
+      "sample": 576000,
+      "detail": "Full groove and upper-register statement. Land ≈ 994 hours here.",
+      "bar": 7,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "bar": 8,
+      "beat": 1,
+      "seconds": 14,
+      "sample": 672000
+    },
+    {
+      "name": "recognition accent",
+      "seconds": 14.75,
+      "sample": 708000,
+      "detail": "Hook peaks at B-flat and a short cymbal accent answers.",
+      "bar": 8,
+      "beat": 2.5
+    },
+    {
+      "name": "downbeat",
+      "bar": 9,
+      "beat": 1,
+      "seconds": 16,
+      "sample": 768000
+    },
+    {
+      "name": "punchline accent",
+      "seconds": 17.0,
+      "sample": 816000,
+      "detail": "Dry rim and short pitched stab for So close.",
+      "bar": 9,
+      "beat": 3.0
+    },
+    {
+      "name": "bar-9 break fill",
+      "seconds": 17.625,
+      "sample": 846000,
+      "detail": "Cut-up snare and tom answer the last hook phrase.",
+      "endSeconds": 18.0,
+      "endSample": 864000,
+      "bar": 9,
+      "beat": 4.25
+    },
+    {
+      "name": "downbeat",
+      "bar": 10,
+      "beat": 1,
+      "seconds": 18,
+      "sample": 864000
+    },
+    {
+      "name": "transition switch-up",
+      "seconds": 18.0,
+      "sample": 864000,
+      "detail": "Half-time break, darker voicings, F pedal, then C7(b9) pickup.",
+      "bar": 10,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "bar": 11,
+      "beat": 1,
+      "seconds": 20,
+      "sample": 960000
+    },
+    {
+      "name": "downbeat",
+      "bar": 12,
+      "beat": 1,
+      "seconds": 22,
+      "sample": 1056000
+    },
+    {
+      "name": "transition pitch fall",
+      "seconds": 23.0,
+      "sample": 1104000,
+      "detail": "Falling pitch and filtered air.",
+      "endSeconds": 23.75,
+      "endSample": 1140000,
+      "bar": 12,
+      "beat": 3.0
+    },
+    {
+      "name": "cliffhanger accent",
+      "seconds": 23.0,
+      "sample": 1104000,
+      "detail": "Snare stab on a pitch fall leaves the 120 BPM break open.",
+      "bar": 12,
+      "beat": 3.0
+    },
+    {
+      "name": "tail pickup stop",
+      "seconds": 23.75,
+      "sample": 1140000,
+      "detail": "Full arrangement pause. End is the next musical entry.",
+      "endSeconds": 24.0,
+      "endSample": 1152000,
+      "bar": 12,
+      "beat": 4.5
+    },
+    {
+      "name": "downbeat",
+      "bar": 13,
+      "beat": 1,
+      "seconds": 24,
+      "sample": 1152000
+    },
+    {
+      "name": "next chapter / optional tail",
+      "seconds": 24.0,
+      "sample": 1152000,
+      "detail": "Tail resolves C7(b9) into Fm and Fm6/9. Restore the chopped break on this F downbeat to extend.",
+      "bar": 13,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "bar": 14,
+      "beat": 1,
+      "seconds": 26,
+      "sample": 1248000
+    },
+    {
+      "name": "tail end",
+      "seconds": 28.0,
+      "sample": 1344000,
+      "detail": "End of resolved audition file.",
+      "bar": 15,
+      "beat": 1.0
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A1
+Two human hands seen from the front, squeezing a thick ream of paper inward symmetrically from the sides until the stack buckles into an accordion, with a few sheets flying up. Low angle and strongly foreshortened, with huge knuckles. Stack occupies the central 40% of the image. Hands enter left and right, wrists intentionally cut by those edges. Keep the paper and fingers completely in view and preserve white clearance elsewhere. Wide 3072 × 1536 (2:1) plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+--- v1, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A1
+Two human hands seen from the front, squeezing a thick ream of paper inward symmetrically from the sides until the stack buckles into an accordion, with a few sheets flying up. Low angle and strongly foreshortened, with huge knuckles. Stack occupies the central 40% of the image. Hands enter left and right, wrists intentionally cut by those edges. Keep the paper and fingers completely in view and preserve white clearance elsewhere. Wide 3072 × 1536 (2:1) plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Leave the top 8% and bottom 8% of the canvas completely unmarked pure white. Only the wrists cut the left and right edges. Preserve this even for flying sheets. Use pure black solid fills and discrete black dry brush marks; keep all white fields RGB 255,255,255.
+
+--- v1, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A1
+Two human hands seen from the front, squeezing a thick ream of paper inward symmetrically from the sides until the stack buckles into an accordion, with a few sheets flying up. Low angle and strongly foreshortened, with huge knuckles. Stack occupies the central 40% of the image. Hands enter left and right, wrists intentionally cut by those edges. Keep the paper and fingers completely in view and preserve white clearance elsewhere. Wide 3072 × 1536 (2:1) plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Compose a shallow letterbox composition. The illustration’s entire marked footprint, including the paper that flies upward, fits within the middle 72% of the canvas height, centered vertically. The upper and lower 14% are a continuous pure-white blank field with no line or border. Only the forearms extend to the left and right edges. Preserve confident thick black brush lines and no gray fills.
+
+--- v2, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A1
+Two human hands seen from the front, squeezing a thick ream of paper inward symmetrically from the sides until the stack buckles into an accordion, with a few sheets flying up. Low angle and strongly foreshortened, with huge knuckles. Stack occupies the central 40% of the image. Hands enter left and right, wrists intentionally cut by those edges. Keep the paper and fingers completely in view and preserve white clearance elsewhere. Wide 3072 × 1536 (2:1) plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Leave the top 8% and bottom 8% of the canvas completely unmarked pure white. Only the wrists cut the left and right edges. Preserve this even for flying sheets. Use pure black solid fills and discrete black dry brush marks; keep all white fields RGB 255,255,255.
+
+--- v2, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A1
+Two human hands seen from the front, squeezing a thick ream of paper inward symmetrically from the sides until the stack buckles into an accordion, with a few sheets flying up. Low angle and strongly foreshortened, with huge knuckles. Stack occupies the central 40% of the image. Hands enter left and right, wrists intentionally cut by those edges. Keep the paper and fingers completely in view and preserve white clearance elsewhere. Wide 3072 × 1536 (2:1) plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Fit the uppermost flying sheet and the lowermost page into the central 70% of the canvas height. Leave the outer 15% on top and on bottom completely blank pure white; side wrists still crop. The stack remains the middle 40% of frame width. Two human hands with correctly drawn thumbs. White empty space must be explicit.
+
+--- v3, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A1
+Two human hands seen from the front, squeezing a thick ream of paper inward symmetrically from the sides until the stack buckles into an accordion, with a few sheets flying up. Low angle and strongly foreshortened, with huge knuckles. Stack occupies the central 40% of the image. Hands enter left and right, wrists intentionally cut by those edges. Keep the paper and fingers completely in view and preserve white clearance elsewhere. Wide 3072 × 1536 (2:1) plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Leave the top 8% and bottom 8% of the canvas completely unmarked pure white. Only the wrists cut the left and right edges. Preserve this even for flying sheets. Use pure black solid fills and discrete black dry brush marks; keep all white fields RGB 255,255,255.
+
+--- v3, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 OVERPRINT single-ink plate. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+1. **One hand.** Batch 1: thick brush-pen and sumi-ink drawing, confident single-pass strokes, dry-brush breaks at stroke ends, 8–40 px stroke weight at 2048 px, no hatching finer than 6 px, no sketch lines. Think 1980s–90s punk/skate gig-flyer illustrator meets Japanese manga ink, not children's book, not vector clip-art.
+2. **Pure black on pure white.** #000 on #FFF, no grey, no anti-aliased haze, no paper texture, no shadows, no signature, no text, no watermark, no frame/border.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+4. **Graphic, not realistic, not cute.** Exaggerated perspective and scale; heavy blacks; swagger. No faces with eyes unless requested; no mascots; no robots; no glowing screens; no brand logos; no real keyboard brand marks.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+
+Request A1
+Two human hands seen from the front, squeezing a thick ream of paper inward symmetrically from the sides until the stack buckles into an accordion, with a few sheets flying up. Low angle and strongly foreshortened, with huge knuckles. Stack occupies the central 40% of the image. Hands enter left and right, wrists intentionally cut by those edges. Keep the paper and fingers completely in view and preserve white clearance elsewhere. Wide 3072 × 1536 (2:1) plate.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Place the uppermost flying sheet and the lowest buckled page inside the central 72% of canvas height. At least 14% pure white with zero marks above every flying sheet and below the lowest page. Keep only the intentional wrist crops left and right, framing the stack centrally at roughly 40% of overall width.

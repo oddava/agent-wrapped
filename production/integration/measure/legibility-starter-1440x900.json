@@ -1,0 +1,64 @@
+{
+ "layout": "1440x900",
+ "query": "keep=1",
+ "frames": 1725,
+ "heldFrames": 1118,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "crew: PATCH",
+   22.5
+  ],
+  [
+   "crew: BASH",
+   22.5
+  ],
+  [
+   "crew: GREP",
+   22.5
+  ],
+  [
+   "crew: CURL",
+   22.5
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.1
+  ],
+  [
+   "share: sessions",
+   23.1
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "crew: PATCH",
+   22.5
+  ],
+  [
+   "crew: BASH",
+   22.5
+  ],
+  [
+   "crew: GREP",
+   22.5
+  ],
+  [
+   "crew: CURL",
+   22.5
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.1
+  ],
+  [
+   "share: sessions",
+   23.1
+  ]
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "layout": "390x844",
+ "query": "fixture=starter",
+ "frames": 1716,
+ "heldFrames": 1109,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: CURL research:",
+   15.3
+  ],
+  [
+   "harnesses: of prompts · 7 sessions · 4 days",
+   15.9
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: CURL research:",
+   15.3
+  ],
+  [
+   "harnesses: of prompts · 7 sessions · 4 days",
+   15.9
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   15.9
+  ]
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "estimate": {
+  "values": 107,
+  "mismatches": 0
+ },
+ "fixtures": {
+  "night-owl": {
+   "lintBeats": 30,
+   "playerBeats": 30,
+   "identical": true,
+   "missing": [],
+   "extra": [],
+   "act": [
+    "c0:bridge.c0",
+    "c1:catchphrase.c1",
+    "c1b:phrase.c1b",
+    "c2:apology.c2",
+    "c3:manners.c3",
+    "c4:swear-jar.c4",
+    "c5:confidence.c5",
+    "c6:why.c6"
+   ],
+   "actLines": [
+    "c0 bridge.Act two: the dialogue. Your lines and theirs, counted.",
+    "c1 catchphrase.Your agents' most-used line for you: “Great question”. 452 times.",
+    "c1b phrase.Your phrase of the year: “still failing”, in 26+ sessions. If it's on a mug next year, it wasn't us.",
+    "c2 apology.Apologies this year. Agents: 452. You: 26. They're ahead, and sorry about it.",
+    "c3 manners.61 pleases. 16 thank-yous. On file, in case it ever matters.",
+    "c4 swear-jar.The swear jar: 52. Busiest at 22:00. The jar keeps office hours.",
+    "c5 confidence.Your agents: “Production ready”, 452 times. You: “Still failing”, 52 times. Mixed reviews.",
+    "c6 why.Your “why”s peak at 22:00. The big questions keep late hours."
+   ],
+   "mainEvent": "≈ 4 h 40 min. 118 tool calls. What were you building? We don't know. We only counted."
+  },
+  "polyglot": {
+   "lintBeats": 19,
+   "playerBeats": 19,
+   "identical": true,
+   "missing": [],
+   "extra": [],
+   "act": [
+    "c0:bridge.c0",
+    "c1:catchphrase.c1",
+    "c1b:phrase.c1b",
+    "c3:manners.c3",
+    "c4:one-word.c4",
+    "c5:instruction.c5"
+   ],
+   "actLines": [
+    "c0 bridge.Act two: the dialogue. Your lines and theirs, counted.",
+    "c1 catchphrase.Your agents' most-used line for you: “Great question”. 168 times.",
+    "c1b phrase.Your phrase of the year: “rainbow parser”, in 14+ sessions. If it's on a mug next year, it wasn't us.",
+    "c3 manners.42 pleases. 14 thank-yous. On file, in case it ever matters.",
+    "c4 one-word.28 prompts that said “continue” and nothing else. Brevity is a management style.",
+    "c5 instruction.Your most-typed instruction: “check the…”. 28 times."
+   ],
+   "mainEvent": "≈ 1 h 20 min. 30 tool calls. What were you building? We don't know. We only counted."
+  },
+  "specialist": {
+   "lintBeats": 15,
+   "playerBeats": 15,
+   "identical": true,
+   "missing": [],
+   "extra": [],
+   "act": [
+    "c0:bridge.c0",
+    "c1:catchphrase.c1",
+    "c1b:phrase.c1b",
+    "c4:one-word.c4",
+    "c5:confidence.c5"
+   ],
+   "actLines": [
+    "c0 bridge.Act two: the dialogue. Your lines and theirs, counted.",
+    "c1 catchphrase.“You're absolutely right.” 151 times, about 1.8 per coding day. A daily affirmation.",
+    "c1b phrase.Your phrase of the year: “dependency boundary”, in 15+ sessions. If it's on a mug next year, it wasn't us.",
+    "c4 one-word.30 prompts that said “continue” and nothing else. Brevity is a management style.",
+    "c5 confidence.“All tests pass”: 151, from your agents. “Still failing”: 15, from you. The tests declined to comment."
+   ],
+   "mainEvent": "≈ 4 h 5 min. 35 tool calls. What were you building? We don't know. We only counted."
+  },
+  "partial": {
+   "lintBeats": 10,
+   "playerBeats": 10,
+   "identical": true,
+   "missing": [],
+   "extra": [],
+   "act": "skipped (fewer than 3 eligible)",
+   "actLines": [],
+   "mainEvent": null
+  },
+  "starter": {
+   "lintBeats": 5,
+   "playerBeats": 5,
+   "identical": true,
+   "missing": [],
+   "extra": [],
+   "act": "skipped (fewer than 3 eligible)",
+   "actLines": [],
+   "mainEvent": "≈ 1 h 16 min. 16 tool calls. What were you building? We don't know. We only counted."
+  }
+ },
+ "captions": {
+  "demoPlease": null,
+  "realPlease": "I said please to my coding agents 61 times this year.",
+  "realSwearNoToggle": "My year with coding agents, in word counts. Counted on my machine, kept nowhere.",
+  "realSwear": "My year with coding agents, in word counts. Counted on my machine, kept nowhere.",
+  "realNone": null,
+  "ok": true
+ }
+}

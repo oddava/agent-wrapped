@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 Kinetic type</title>
+  <link rel="stylesheet" href="../shared/lab.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main id="stage" class="kt">
+    <section class="kt-scene kt-s1" data-scene="0">
+      <div class="kt-mask"><span class="kt-word" data-split>YOUR</span></div>
+      <div class="kt-mask"><span class="kt-word kt-year" data-split>2026</span></div>
+    </section>
+    <section class="kt-scene kt-s2" data-scene="1" hidden>
+      <div class="kt-mask"><span class="kt-word" data-split>WITH</span></div>
+      <div class="kt-mask"><span class="kt-word" data-split>YOUR</span></div>
+      <div class="kt-mask"><span class="kt-word kt-agents" data-split>AGENTS</span></div>
+    </section>
+    <section class="kt-scene kt-s3" data-scene="2" hidden>
+      <svg class="kt-ring" viewBox="-500 -500 1000 1000" aria-hidden="true">
+        <defs><path id="kt-circle" d="M -380 0 A 380 380 0 1 1 380 0 A 380 380 0 1 1 -380 0"/></defs>
+        <text class="kt-ring-text"><textPath href="#kt-circle" id="kt-ring-path">ACTIVE DAYS ✶ ACTIVE DAYS ✶ ACTIVE DAYS ✶ ACTIVE DAYS ✶ </textPath></text>
+      </svg>
+      <div class="kt-mask kt-mask--center"><span class="kt-word kt-big" data-split>295</span></div>
+    </section>
+    <section class="kt-scene kt-s4" data-scene="3" hidden>
+      <div class="kt-mask"><span class="kt-word" data-split>LET’S</span></div>
+      <div class="kt-mask"><span class="kt-word kt-wave" data-split>RUN IT</span></div>
+      <div class="kt-mask"><span class="kt-word kt-wave" data-split>BACK.</span></div>
+    </section>
+    <div class="kt-flash" hidden></div>
+  </main>
+</body>
+</html>

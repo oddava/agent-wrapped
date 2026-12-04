@@ -1,0 +1,415 @@
+===== exp1-redaction =====
+--- per-case redact() of the raw line (before Cf stripping) ---
+zwspKey    {"high-entropy":1} => "use this key ▮​mrtplxcd​fgjwqkzv​bnmrtyui​opasdfgh for staging"
+zwjToken   null => "my token ghp_xkcdqwerty‍plmoknijbu‍hvygctfxrd‍zeswaq expires soon"
+shyEmail   {"email":1} => "ping jane­▮ about the outage"
+winPath    {"windows-path":1,"file-name":1} => "fix the failing test in ▮ Smith\\Projects\\quokka billing\\src\\▮ please"
+winPath2   {"windows-path":1,"file-name":1} => "open ▮ Smith\\Documents\\zephyr ledger\\▮ and summarize"
+wrapped    null => "the vault passphrase is below\nqwhzkvbnmrtplxcd\nfgjwqkzvbnmrtyui"
+fullwidth  {"anthropic-key":1} => "key ▮ done"
+cyrillic   {"high-entropy":1} => "key ѕ▮ done"
+urlToken   {"assignment":1,"url":1} => "reset via ▮ today"
+bareUrl    {"hostname":1} => "reset via ▮/reset?sig=zxqvbnmlkjhgfdsapoiu today"
+quoted     null => "the wifi password is \"correct horse battery staple\" remember it"
+fenced     {"assignment":1} => "here:\n```\n▮\nquokka billing internals\n```\nthanks"
+inline     null => "set `quokka billing` env then run"
+
+--- gate-passing private candidates (validated, would cross IPC) ---
+{
+ "localOnly": true,
+ "reviewRequired": true,
+ "phrases": [
+  {
+   "term": "this key",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "use this key",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "for staging",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "opasdfgh for staging",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "my token",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "zeswaq expires",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "ping jane",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "about the outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the failing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "fix the failing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "quokka billing",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "billing src",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "quokka billing src",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "zephyr ledger",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "and summarize",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "vault passphrase",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault passphrase",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "key ѕ",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  }
+ ],
+ "words": [
+  {
+   "term": "key",
+   "count": 60,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 118.23
+  },
+  {
+   "term": "reset",
+   "count": 40,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 78.47
+  },
+  {
+   "term": "mrtplxcd",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "fgjwqkzv",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "bnmrtyui",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "opasdfgh",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "staging",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "token",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "plmoknijbu",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "hvygctfxrd",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "zeswaq",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "expires",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "ping",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "jane",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  },
+  {
+   "term": "outage",
+   "count": 20,
+   "sessions": 10,
+   "days": 5,
+   "agentCountAtMost": 0,
+   "g2": 39.06
+  }
+ ],
+ "openers": [
+  {
+   "term": "my token",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "ping jane",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the vault",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "key",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "key ѕ",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "the wifi",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  },
+  {
+   "term": "set",
+   "count": 20,
+   "sessions": 10,
+   "days": 5
+  }
+ ]
+}
+
+--- leaked fragments present in private output ---
+mrtplxcd           -> mrtplxcd
+fgjwqkzv           -> fgjwqkzv
+bnmrtyui           -> bnmrtyui
+opasdfgh           -> opasdfgh for staging | opasdfgh
+plmoknijbu         -> plmoknijbu
+hvygctfxrd         -> hvygctfxrd
+zeswaq             -> zeswaq expires | zeswaq
+jane               -> ping jane | jane | ping jane
+quokka             -> quokka billing | quokka billing src
+billing            -> quokka billing | billing src | quokka billing src
+zephyr             -> zephyr ledger
+ledger             -> zephyr ledger
+
+--- leaked fragments present in in-memory user word sketch (pre-gate) ---
+mrtplxcd, fgjwqkzv, bnmrtyui, opasdfgh, plmoknijbu, hvygctfxrd, zeswaq, jane, smith, quokka, billing, zephyr, ledger, qwhzkvbnmrtplxcd, fgjwqkzvbnmrtyui, horse, staple
+
+validOpenTerm("quokka billing")= true  validOpenTerm("jane smith")= true
+===== exp1b-letters-paths =====
+
+[letters-only lowercase 24] redact= "login as deploy with password qwhzkvbnmrtplxcdfgjwqkzv now"
+  private: phrases:as deploy | phrases:with password | phrases:login as deploy | phrases:deploy with password | phrases:as deploy with password | words:login | words:deploy | words:password | words:qwhzkvbnmrtplxcdfgjwqkzv
+
+[letters-only uppercase 32 line] redact= "the recovery code\nQWHZKVBNMRTPLXCDFGJWQKZVBNMRTYUI"
+  private: phrases:the recovery | phrases:recovery code | phrases:the recovery code | words:recovery | words:code | words:qwhzkvbnmrtplxcdfgjwqkzvbnmrtyui
+
+[alnum 24 (control)] redact= "login as deploy with password ▮ now"
+  private: phrases:as deploy | phrases:with password | phrases:login as deploy | phrases:deploy with password | phrases:as deploy with password | words:login | words:deploy | words:password
+
+[posix path spaces] redact= "check ▮ Projects/quokka ▮ again"
+  private: words:check | words:quokka
+
+[icloud path] redact= "see ▮ Documents/com~apple~CloudDocs/zephyr ▮ today"
+  private: phrases:com apple | words:apple | words:zephyr
+
+[bare signed url] redact= "fetch ▮/reset?sig=zxqvbnmlkjhgfdsapoiu again"
+  private: phrases:sig zxqvbnmlkjhgfdsapoiu | words:fetch | words:reset | words:sig | words:zxqvbnmlkjhgfdsapoiu
+===== exp2-e2e-cli =====
+confirm only: status 0 content key: false
+confirm + confirm-content (no --content): content key: false
+--content without --confirm-content (non-TTY): status 1 "Word counting requires --content --confirm-content in a non-interactive run."
+default export (--content)                   leaks: none
+export --include-private-phrases             leaks: windowsPathProject
+stderr notice: "Counting words…\nJSON includes word counts and local phrase candidates."
+exported private terms: this key | use this key | for staging | bnmrtyui for staging | as deploy | with password | login as deploy | deploy with password | as deploy with password | the failing | fix the failing | quokka billing | billing src | quokka billing src
+receipt.content.rawBytesPersisted in that same export: 0
+
+non-content fields that differ between content off and on: 3
+   report.generatedAtIso: "2026-12-04T09:47:39.045Z" -> "2026-12-04T09:47:45.747Z"
+   report.mainEvent.cvrTranscript.3.entry: "What happened? We genuinely don't know. We didn't look." -> "What happened? We genuinely don't know. We only counted."
+   report.mainEvent.punchline: "What happened? We genuinely don't know. We didn't look." -> "What happened? We genuinely don't know. We only counted."
+
+temp dir after runs (should be empty): []
+===== exp3-authorship =====
+aider: assistant reply with "#### " heading                user records=3 agent records=3 | user 'why'=2 user 'please'=0 wrappers=0
+codex legacy: <INSTRUCTIONS> AGENTS.md block as user turn  user records=3 agent records=0 | user 'why'=1 user 'please'=2 wrappers=1
+codex legacy control: lowercase <user_instructions>        user records=2 agent records=0 | user 'why'=0 user 'please'=0 wrappers=1
+claude: "[Request interrupted by user]" text row           user records=4 agent records=0 | user 'why'=0 user 'please'=0 wrappers=3
+claude: bash-stdout containing a literal </bash-stdout>    user records=1 agent records=0 | user 'why'=3 user 'please'=2 wrappers=2
+===== exp4-redos =====
+splitProse WRAPPER bomb (<a-b + 600 spaces, no >)                  228 ms
+splitProse same size, letters instead of spaces                      1 ms
+redact one 8 KiB line of "+111…1a" runs                             34 ms
+analyzer.add one 256 KiB message of such lines                      12 ms
+analyzer.add 256 KiB of ordinary prose (baseline)                    7 ms
+analyzer.add 256 KiB WRAPPER bomb (agent role)                     221 ms
+===== exp4b-phone =====
+digits30+a           per 8KB line    37 ms | per 256KB message   1228 ms | messages to hit 180 s ≈ 147
+digits58+a           per 8KB line    17 ms | per 256KB message    733 ms | messages to hit 180 s ≈ 245
+spaced (1) groups    per 8KB line     1 ms | per 256KB message     28 ms | messages to hit 180 s ≈ 6453
+dotted groups        per 8KB line    20 ms | per 256KB message    282 ms | messages to hit 180 s ≈ 638
+===== exp5-veto-api =====
+state: ready
+candidates listed: 38 | any term in list response: false
+  Host: localhost (DNS rebinding)            -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+  Host: attacker.example (rebinding)         -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+  Origin: other loopback port                -> 403 {"errorCode":"FORBIDDEN_ORIGIN"}
+  Origin: null (sandboxed iframe)            -> 403 {"errorCode":"FORBIDDEN_ORIGIN"}
+  Sec-Fetch-Site: same-site                  -> 403 {"errorCode":"FORBIDDEN_ORIGIN"}
+  Content-Type: text/plain (simple CSRF)     -> 415 {"errorCode":"UNSUPPORTED_MEDIA_TYPE"}
+  no Authorization                           -> 401 {"errorCode":"INVALID_TOKEN"}
+  X-Forwarded-Host present                   -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+
+vetoed phrase "still failing": in content.private=false; in lexicon topTerms (shipped string)=true; replay keep -> 409 ; replay reveal -> 404
+component words of the vetoed phrase still kept and in /api/report: words:failing (kept)
+safety in /api/report: true | receipt.content.redactions in /api/report: true
+default export has private/safety/redactions: [ false, false, false ]
+===== exp6-validator-interrupt =====
+topTerms term not in shipped lexicon                       rejected INVALID_CONTENT_CHAPTER
+swear term uncensored                                      rejected INVALID_CONTENT_CHAPTER
+private term with digit                                    rejected INVALID_CONTENT_CHAPTER
+private term with email                                    rejected INVALID_CONTENT_CHAPTER
+private localOnly=false                                    rejected INVALID_CONTENT_CHAPTER
+private sessions below gate (2)                            rejected INVALID_CONTENT_CHAPTER
+extra key on chapter                                       rejected INVALID_CONTENT_CHAPTER
+emoji not in glyph map (tag smuggle)                       rejected INVALID_CONTENT_CHAPTER
+receipt rawBytesPersisted=1                                rejected INVALID_CONTENT_CHAPTER
+private letters-only random token (32)                     ACCEPTED
+private Windows-path project phrase                        ACCEPTED
+
+harness interrupt text as user phrase candidates: request interrupted | by user | for tool | interrupted by user | user for tool | request interrupted by user | by user for tool | request | interrupted | user | tool
+
+redact: "▮ - Acme Corp\\Projects\\quokka\\src\\▮ has a type error"
+redact: "the test in ▮ - Acme Corp\\Projects\\quokka\\test\\app.▮ fails"
+path-derived private candidates: quokka src | quokka test app | acme | quokka

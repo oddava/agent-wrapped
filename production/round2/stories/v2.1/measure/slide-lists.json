@@ -1,0 +1,132 @@
+{
+ "night-owl": {
+  "content+kept": {
+   "n": 26,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · soclose · crew · orchestra · pilot · bounce · phrases · c0 · c1 · c1b · c2 · c3 · c4 · c5 · c6 · mainevent · nightshift · night · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.top-line c1b:phrase.mug c2:apology.ahead-and-sorry c3:manners.on-file c4:swear-jar.office-hours c5:confidence.mixed-reviews c6:why.late-hours",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "content, nothing kept": {
+   "n": 25,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · soclose · crew · orchestra · pilot · bounce · phrases · c0 · c1 · c2 · c3 · c4 · c5 · c6 · mainevent · nightshift · night · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.top-line c2:apology.ahead-and-sorry c3:manners.on-file c4:swear-jar.office-hours c5:confidence.mixed-reviews c6:why.late-hours",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "presentation": {
+   "n": 24,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · soclose · crew · orchestra · pilot · bounce · c0 · c1 · c2 · c3 · c4 · c5 · c6 · mainevent · nightshift · night · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.top-line c2:apology.ahead-and-sorry c3:manners.on-file c4:one-word.continue c5:confidence.mixed-reviews c6:why.late-hours",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "nocontent": {
+   "n": 17,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · soclose · crew · orchestra · pilot · bounce · mainevent · nightshift · night · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We didn’t look."
+  }
+ },
+ "polyglot": {
+  "content+kept": {
+   "n": 20,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · phrases · c0 · c1 · c1b · c3 · c4 · c5 · mainevent · nightshift · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.top-line c1b:phrase.mug c3:manners.on-file c4:one-word.continue c5:instruction.plain",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "content, nothing kept": {
+   "n": 19,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · phrases · c0 · c1 · c3 · c4 · c5 · mainevent · nightshift · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.top-line c3:manners.on-file c4:one-word.continue c5:instruction.plain",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "presentation": {
+   "n": 18,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · c0 · c1 · c3 · c4 · c5 · mainevent · nightshift · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.top-line c3:manners.on-file c4:one-word.continue c5:instruction.plain",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "nocontent": {
+   "n": 13,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · mainevent · nightshift · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We didn’t look."
+  }
+ },
+ "specialist": {
+  "content+kept": {
+   "n": 20,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · phrases · c0 · c1 · c1b · c4 · c5 · mainevent · nightshift · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.daily-affirmation c1b:phrase.mug c4:one-word.continue c5:confidence.tests-declined",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "content, nothing kept": {
+   "n": 19,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · phrases · c0 · c1 · c4 · c5 · mainevent · nightshift · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.daily-affirmation c4:one-word.continue c5:confidence.tests-declined",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "presentation": {
+   "n": 18,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · c0 · c1 · c4 · c5 · mainevent · nightshift · talk · identity · share",
+   "act": "c0:bridge.act-two c1:catchphrase.daily-affirmation c4:one-word.continue c5:confidence.tests-declined",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "nocontent": {
+   "n": 14,
+   "ids": "compact · ourturn · summary · harnesses · quiz · reveal · crew · pilot · bounce · mainevent · nightshift · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We didn’t look."
+  }
+ },
+ "partial": {
+  "content+kept": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · pilot · mainevent · nightshift · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "content, nothing kept": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · pilot · mainevent · nightshift · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "presentation": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · pilot · mainevent · nightshift · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "nocontent": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · pilot · mainevent · nightshift · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We didn’t look."
+  }
+ },
+ "starter": {
+  "content+kept": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · mainevent · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "content, nothing kept": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · mainevent · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "presentation": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · mainevent · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We only counted."
+  },
+  "nocontent": {
+   "n": 11,
+   "ids": "ourturn · summary · harnesses · quiz · reveal · crew · pilot · mainevent · talk · identity · share",
+   "act": "",
+   "mainevent": "What were you building? We don’t know. We didn’t look."
+  }
+ }
+}

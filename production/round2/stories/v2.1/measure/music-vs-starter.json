@@ -1,0 +1,181 @@
+{
+ "ref": "starter",
+ "query": "fixture=starter",
+ "bank": "adaptive",
+ "durationS": 58.09,
+ "slides": [
+  "ourturn",
+  "summary",
+  "harnesses",
+  "quiz",
+  "reveal",
+  "crew",
+  "pilot",
+  "mainevent",
+  "talk",
+  "identity",
+  "share"
+ ],
+ "timing": {
+  "slideZeros": 11,
+  "maxSlideDiffMs": 0,
+  "cues": 11,
+  "maxCueDiffMs": 0,
+  "missing": []
+ },
+ "waveform": {
+  "safetyLookaheadSamples": 288,
+  "correlation": 1,
+  "nullResidualDb": -25.6,
+  "nullResidualStageOffDb": -25.5
+ },
+ "loudness": {
+  "referenceSpan": [
+   -16.1,
+   -10.8
+  ],
+  "playerSpan": [
+   -16.3,
+   -10.9
+  ],
+  "maxShortTermDeviationVsReferenceLu": 0.2,
+  "at": 45.099979,
+  "stageOnVsOffMaxLu": 0.2
+ },
+ "safetyStage": {
+  "rawPeakDbfs": 1.33,
+  "limitedPeakDbfs": -0.88,
+  "rawTruePeakDbtp": 1.3,
+  "limitedTruePeakDbtp": -0.9,
+  "referenceTruePeakDbtp": -1.5,
+  "referenceRawTruePeakDbtp": 1.33,
+  "maxGainReductionDb": -14.83,
+  "maxAtS": 0,
+  "msWithReductionOver0_1dB": 260
+ },
+ "slidesDetail": [
+  {
+   "slide": "ourturn",
+   "refApply": 0,
+   "player": 0,
+   "diffMs": 0
+  },
+  {
+   "slide": "summary",
+   "refApply": 5,
+   "player": 5,
+   "diffMs": 0
+  },
+  {
+   "slide": "harnesses",
+   "refApply": 10.6667,
+   "player": 10.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "quiz",
+   "refApply": 16,
+   "player": 16,
+   "diffMs": 0
+  },
+  {
+   "slide": "reveal",
+   "refApply": 22.6667,
+   "player": 22.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "crew",
+   "refApply": 28,
+   "player": 28,
+   "diffMs": 0
+  },
+  {
+   "slide": "pilot",
+   "refApply": 33.3333,
+   "player": 33.3333,
+   "diffMs": 0
+  },
+  {
+   "slide": "mainevent",
+   "refApply": 38.6667,
+   "player": 38.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "talk",
+   "refApply": 42.6667,
+   "player": 42.6667,
+   "diffMs": 0
+  },
+  {
+   "slide": "identity",
+   "refApply": 48,
+   "player": 48,
+   "diffMs": 0
+  },
+  {
+   "slide": "share",
+   "refApply": 53,
+   "player": 53,
+   "diffMs": 0
+  }
+ ],
+ "cuesDetail": [
+  {
+   "cue": "ourturn",
+   "ref": 0,
+   "diffMs": 0
+  },
+  {
+   "cue": "stomp",
+   "ref": 5,
+   "diffMs": 0
+  },
+  {
+   "cue": "stomp",
+   "ref": 6,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→groove",
+   "ref": 10.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→tension",
+   "ref": 15.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "guess-high",
+   "ref": 22,
+   "diffMs": 0
+  },
+  {
+   "cue": "reveal",
+   "ref": 22.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→groove",
+   "ref": 27.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "fill→tension",
+   "ref": 38.3333,
+   "diffMs": 0
+  },
+  {
+   "cue": "stinger",
+   "ref": 43.6667,
+   "diffMs": 0
+  },
+  {
+   "cue": "identity",
+   "ref": 49.5,
+   "diffMs": 0
+  }
+ ]
+}

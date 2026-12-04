@@ -1,0 +1,169 @@
+{
+ "file": "walkthrough-1440x900.mp4",
+ "audioTrimmedForLookaheadS": 0.006,
+ "hits": 17,
+ "within1frame": 11,
+ "within2frames": 14,
+ "accents": {
+  "n": 11,
+  "within1frame": 5,
+  "within2frames": 8
+ },
+ "medianAbsMs": 3,
+ "maxAbsMs": 92,
+ "rows": [
+  {
+   "name": "accent ourturn",
+   "scheduled": 8.667,
+   "audio": 8.69,
+   "picture": 8.667,
+   "offsetMs": -23,
+   "audioRiseDb": 7.1,
+   "pictureChange": 98.4
+  },
+  {
+   "name": "accent stomp",
+   "scheduled": 12.667,
+   "audio": 12.715,
+   "picture": 12.667,
+   "offsetMs": -48,
+   "audioRiseDb": 4.7,
+   "pictureChange": 108.1
+  },
+  {
+   "name": "accent stomp",
+   "scheduled": 13.667,
+   "audio": 13.745,
+   "picture": 13.667,
+   "offsetMs": -78,
+   "audioRiseDb": 4.2,
+   "pictureChange": 17.7
+  },
+  {
+   "name": "harnesses downbeat (new section)",
+   "scheduled": 20,
+   "audio": 20,
+   "picture": 20,
+   "offsetMs": 0,
+   "audioRiseDb": 16.8,
+   "pictureChange": 5.3
+  },
+  {
+   "name": "quiz downbeat (new section)",
+   "scheduled": 26.667,
+   "audio": 26.665,
+   "picture": 26.667,
+   "offsetMs": 2,
+   "audioRiseDb": 13.8,
+   "pictureChange": 156.1
+  },
+  {
+   "name": "quiz guess-low",
+   "scheduled": 32,
+   "audio": 32,
+   "picture": 32,
+   "offsetMs": 0,
+   "audioRiseDb": 5,
+   "pictureChange": 5.9
+  },
+  {
+   "name": "quiz guess-high",
+   "scheduled": 34.667,
+   "audio": 34.695,
+   "picture": 34.667,
+   "offsetMs": -28,
+   "audioRiseDb": 8.2,
+   "pictureChange": 2.7
+  },
+  {
+   "name": "accent reveal",
+   "scheduled": 38.667,
+   "audio": 38.665,
+   "picture": 38.7,
+   "offsetMs": 35,
+   "audioRiseDb": 8.7,
+   "pictureChange": 169.8
+  },
+  {
+   "name": "soclose downbeat (new section)",
+   "scheduled": 46.667,
+   "audio": 46.665,
+   "picture": 46.667,
+   "offsetMs": 2,
+   "audioRiseDb": 36.3,
+   "pictureChange": 23.2
+  },
+  {
+   "name": "accent soclose",
+   "scheduled": 47.667,
+   "audio": 47.62,
+   "picture": 47.667,
+   "offsetMs": 47,
+   "audioRiseDb": 6.2,
+   "pictureChange": 5.3
+  },
+  {
+   "name": "crew downbeat (new section)",
+   "scheduled": 52,
+   "audio": 52,
+   "picture": 52,
+   "offsetMs": 0,
+   "audioRiseDb": 10.5,
+   "pictureChange": 6.1
+  },
+  {
+   "name": "mainevent downbeat (new section)",
+   "scheduled": 82.667,
+   "audio": 82.665,
+   "picture": 82.667,
+   "offsetMs": 2,
+   "audioRiseDb": 14,
+   "pictureChange": 39.1
+  },
+  {
+   "name": "nightshift downbeat (new section)",
+   "scheduled": 88,
+   "audio": 88,
+   "picture": 88,
+   "offsetMs": 0,
+   "audioRiseDb": 7.3,
+   "pictureChange": 48.4
+  },
+  {
+   "name": "accent shutter",
+   "scheduled": 103.333,
+   "audio": 103.425,
+   "picture": 103.333,
+   "offsetMs": -92,
+   "audioRiseDb": 8.2,
+   "pictureChange": 35.3
+  },
+  {
+   "name": "accent stinger",
+   "scheduled": 110.333,
+   "audio": 110.425,
+   "picture": 110.333,
+   "offsetMs": -92,
+   "audioRiseDb": 6.9,
+   "pictureChange": 22
+  },
+  {
+   "name": "identity downbeat (new section)",
+   "scheduled": 117.333,
+   "audio": 117.335,
+   "picture": 117.333,
+   "offsetMs": -2,
+   "audioRiseDb": 7.4,
+   "pictureChange": 2
+  },
+  {
+   "name": "accent identity",
+   "scheduled": 119.667,
+   "audio": 119.67,
+   "picture": 119.667,
+   "offsetMs": -3,
+   "audioRiseDb": 9.8,
+   "pictureChange": 23.6
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+.mw-scene { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
+.mw-scene[hidden] { display: none; }
+.mw-in { position: relative; text-align: center; line-height: .82; font-weight: 900; text-transform: uppercase; will-change: transform; }
+.mw-big { display: block; font-size: min(40vw, 60vh); letter-spacing: -.05em; }
+.mw-sub { display: block; font-size: min(7vw, 10vh); font-stretch: 140%; letter-spacing: .01em; }
+.mw-a { background: #2335FF; color: #FFE03D; }
+.mw-a .mw-sub { color: #F3EEE3; }
+.mw-b { background: #FF4A1C; color: #141217; }
+.mw-b .mw-big { font-stretch: 60%; font-size: min(46vw, 66vh); }
+.mw-c { background: #0E1240; color: #F3EEE3; }
+.mw-c .mw-big { font-size: min(17vw, 26vh); font-stretch: 75%; letter-spacing: -.03em; }
+.mw-c .mw-sub { color: #FF9BD2; margin-top: .3em; }
+.mw-moon { position: absolute; left: 78%; top: 22%; width: 12vmin; height: 12vmin; margin: -6vmin; border-radius: 50%; background: #FFE03D; }
+.mw-d { background: #FFE03D; color: #141217; }
+.mw-d .mw-big { font-size: min(62vw, 86vh); }
+.mw-d .mw-sub { color: #2335FF; }
+.mw-band { position: absolute; inset: 0; z-index: 4; }
+.mw-band[hidden], .mw-rip[hidden] { display: none; }
+.mw-rip { position: absolute; inset: 0; z-index: 3; background: #F3EEE3; }
+.mw-defs { position: absolute; width: 0; height: 0; }
+.mw-defs text { font-family: 'Anybody', sans-serif; font-weight: 900; }

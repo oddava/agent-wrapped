@@ -1,0 +1,368 @@
+{
+ "basic": {
+  "beforeStart": {
+   "t": 0,
+   "audio": null,
+   "liveSources": 0,
+   "totalSources": 0,
+   "loopsPerFrame": 0,
+   "vis": "visible",
+   "focus": "BUTTON.start",
+   "live": "Compacting 2026."
+  },
+  "playing": {
+   "t": 2.26,
+   "audio": 2.274,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Your agents did this 260 times."
+  },
+  "driftMs_visualMinusAudio": [
+   -6,
+   -4,
+   -22,
+   -8,
+   -14,
+   -15,
+   -4,
+   -21,
+   -8,
+   -10
+  ],
+  "paused": {
+   "a": {
+    "t": 4.45,
+    "audio": null,
+    "state": "running",
+    "liveSources": 0,
+    "totalSources": 1,
+    "loopsPerFrame": 1,
+    "gain": 1,
+    "vis": "visible",
+    "focus": "BODY.",
+    "live": "Our turn."
+   },
+   "b": {
+    "t": 4.45,
+    "audio": null,
+    "state": "running",
+    "liveSources": 0,
+    "totalSources": 1,
+    "loopsPerFrame": 1,
+    "gain": 1,
+    "vis": "visible",
+    "focus": "BODY.",
+    "live": "Our turn."
+   },
+   "visualMoved": 0
+  },
+  "resumed": {
+   "t": 4.97,
+   "audio": 4.972,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 2,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Our turn."
+  },
+  "muted": {
+   "t": 5.1,
+   "audio": 5.111,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 2,
+   "loopsPerFrame": 1,
+   "gain": 0,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "820 sessions."
+  },
+  "unmuted": {
+   "t": 5.21,
+   "audio": 5.221,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 2,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "820 sessions."
+  }
+ },
+ "seek": {
+  "before": {
+   "t": 1.28,
+   "audio": 1.292,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Compacting 2026."
+  },
+  "afterSixSeeks": {
+   "t": 4,
+   "audio": 4.003,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 7,
+   "loopsPerFrame": 7,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Your agents did this 260 times."
+  },
+  "afterRestart": {
+   "t": 0.72,
+   "audio": 0.723,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 9,
+   "loopsPerFrame": 9,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Compacting 2026."
+  },
+  "driftMs": [
+   -8,
+   -7,
+   -9,
+   -4,
+   -2
+  ],
+  "afterTwentyMore": {
+   "t": 7.5,
+   "audio": 7.501,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 29,
+   "loopsPerFrame": 29,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "One summary."
+  },
+  "sources": 29
+ },
+ "end": {
+  "t": 26,
+  "audio": null,
+  "state": "running",
+  "liveSources": 0,
+  "totalSources": 1,
+  "loopsPerFrame": 1,
+  "gain": 1,
+  "vis": "visible",
+  "focus": "BODY.",
+  "live": "We need to talk about 03:58.",
+  "sources": [
+   {
+    "started": 0.16999999999999998,
+    "offset": 24.5,
+    "stopped": 1.72,
+    "ended": 1.7306666666666666,
+    "dur": 28
+   }
+  ]
+ },
+ "replayFromEnd": {
+  "t": 0.61,
+  "audio": 0.622,
+  "state": "running",
+  "liveSources": 1,
+  "totalSources": 2,
+  "loopsPerFrame": 1,
+  "gain": 1,
+  "vis": "visible",
+  "focus": "BODY.",
+  "live": "Compacting 2026."
+ },
+ "keys": {
+  "arrowBeforeStart": {
+   "t": 0.33,
+   "audio": null,
+   "liveSources": 0,
+   "totalSources": 0,
+   "loopsPerFrame": 0,
+   "vis": "visible",
+   "focus": "BUTTON.start",
+   "live": "Compacting 2026.",
+   "startStillShown": true
+  },
+  "prevented": {
+   "Alt+ArrowLeft": true,
+   "Meta+ArrowLeft": true,
+   "Ctrl+m": false,
+   "Ctrl+h": false
+  },
+  "tabbables": [
+   "BUTTON.start"
+  ],
+  "duringLoad": {
+   "t": 0,
+   "audio": null,
+   "state": "running",
+   "liveSources": 0,
+   "totalSources": 0,
+   "loopsPerFrame": 0,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Compacting 2026."
+  },
+  "spaceTwiceDuringLoad": {
+   "t": 0.74,
+   "audio": 0.738,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 2,
+   "loopsPerFrame": 2,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Compacting 2026."
+  },
+  "spaceTwiceSources": [
+   {
+    "started": 1.682,
+    "offset": 0,
+    "stopped": 1.9706666666666666,
+    "ended": 1.9813333333333334,
+    "dur": 28
+   },
+   {
+    "started": 2.0313333333333334,
+    "offset": 0,
+    "stopped": null,
+    "ended": null,
+    "dur": 28
+   }
+  ]
+ },
+ "touch": {
+  "t0": "shortcut-parade · 1.31 s · space · ←/→ beat · M mute · R restart",
+  "t1": "shortcut-parade · 2.13 s · space · ←/→ beat · M mute · R restart",
+  "buttonsAfterStart": 0,
+  "hud": {
+   "w": 378,
+   "h": 31.1875,
+   "right": 390,
+   "fontSize": "12px"
+  }
+ },
+ "ax": {
+  "beforeStart": [
+   "RootWebArea: Coauthored 2026 · proof",
+   "main: Coauthored 2026, your year with your agents",
+   "button: Your 2026 is ready Press start · sound on · space to pause",
+   "StaticText: shortcut-parade · 0.00 s · space · ←/→ beat · M mute · R restart",
+   "StaticText: Your 2026 is ready",
+   "StaticText: Compacting 2026.",
+   "StaticText: Press start · sound on · space to pause",
+   "StaticText: COAUTHORED",
+   "StaticText: 2026",
+   "StaticText: 2026",
+   "StaticText: 2026",
+   "StaticText: 01",
+   "StaticText: 圧",
+   "StaticText: 縮",
+   "StaticText: 中"
+  ],
+  "startAria": "- main \"Coauthored 2026, your year with your agents\":\n  - img: COAUTHORED 2026 2026 2026 01 圧 縮 中\n  - paragraph: Compacting 2026.\n- text: shortcut-parade · 0.00 s · space · ←/→ beat · M mute · R restart\n- button \"Your 2026 is ready Press start · sound on · space to pause\"",
+  "at9s": [
+   "RootWebArea: Coauthored 2026 · proof",
+   "main: Coauthored 2026, your year with your agents",
+   "StaticText: shortcut-parade · 8.79 s · space · ←/→ beat · M mute · R restart",
+   "StaticText: How many hours with your agents?",
+   "StaticText: COAUTHORED",
+   "StaticText: 2026",
+   "StaticText: How many",
+   "StaticText: How many",
+   "StaticText: hours?",
+   "StaticText: hours?",
+   "StaticText: How many hours with your agents?",
+   "StaticText: 06",
+   "StaticText: 何",
+   "StaticText: 時",
+   "StaticText: 間"
+  ],
+  "announcements": [
+   [
+    "2.00",
+    "Your agents did this 260 times."
+   ],
+   [
+    "4.00",
+    "Our turn."
+   ],
+   [
+    "5.00",
+    "820 sessions."
+   ],
+   [
+    "5.51",
+    "295 days."
+   ],
+   [
+    "6.01",
+    "One summary."
+   ],
+   [
+    "8.01",
+    "How many hours with your agents?"
+   ],
+   [
+    "10.00",
+    "Go on. Guess."
+   ],
+   [
+    "11.00",
+    "Higher."
+   ],
+   [
+    "11.52",
+    "Higher."
+   ],
+   [
+    "12.01",
+    "About 994 hours."
+   ],
+   [
+    "14.00",
+    "That’s about 41 days."
+   ],
+   [
+    "16.00",
+    "Six short of a thousand."
+   ],
+   [
+    "17.00",
+    "So close."
+   ],
+   [
+    "18.01",
+    "One more night would have done it."
+   ],
+   [
+    "20.00",
+    "A night like this: 21:49 to 03:58."
+   ],
+   [
+    "23.01",
+    "We need to talk about 03:58."
+   ]
+  ]
+ }
+}

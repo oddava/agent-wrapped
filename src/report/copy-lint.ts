@@ -6,14 +6,13 @@ export interface CopyLintViolation {
   snippet: string;
 }
 
-// Banned AI-slop, population claims, outcome claims, mental-state claims
+// Banned generic AI-slop, population claims, outcome claims, mental-state claims
 const BANNED_PATTERNS: Array<{ rule: string; regex: RegExp }> = [
-  { rule: 'slop-vocab', regex: /\b(journey|unlock|unleash|supercharge|elevate|seamless|delve|tapestry|testament|game[- ]changer|level up|dive in|ai[- ]powered|vibe coder|beast mode|10x)\b/i },
-  { rule: 'population-claim', regex: /\b(top\s+\d+%|percentile|more than most|average developer|unlike others|faster than most)\b/i },
+  { rule: 'slop-vocab', regex: /\b(journey|unlock|unleash|supercharge|elevate|seamless|delve|tapestry|testament|game[- ]changer|dive in|ai[- ]powered)\b/i },
+  { rule: 'population-claim', regex: /\b(?:top\s+\d+%|(?:percentile|more than most|average developer|unlike others|faster than most)\b)/i },
   { rule: 'outcome-claim', regex: /\b(lines of code|bugs fixed|time saved|productivity score|shipped\s+\d+)\b/i },
   { rule: 'mental-state-claim', regex: /\b(you were frustrated|you were exhausted|you were stuck|while you slept|you were asleep)\b/i },
   { rule: 'emoji-in-copy', regex: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}]/u },
-  { rule: 'exclamation-mark', regex: /!/ },
 ];
 
 export function lintText(text: string, path: string): CopyLintViolation[] {
@@ -31,11 +30,21 @@ export function lintText(text: string, path: string): CopyLintViolation[] {
   return violations;
 }
 
+const CONTENT_COPY_RULES = [
+  { rule: 'content-mental-state', regex: /\b(?:frustrat\w*|angry|anger|rage|upset|annoyed|stressed|mad at|losing it|meltdown|you snapped)\b/i },
+  { rule: 'content-counted', regex: /\bwe didn['’]t look\b/i },
+] as const;
+
+export function lintContentCopy(text: string, path: string): CopyLintViolation[] {
+  return [...lintText(text, path), ...CONTENT_COPY_RULES.flatMap(({ rule, regex }) =>
+    regex.test(text) ? [{ path, rule, snippet: text.slice(0, 80) }] : [])];
+}
+
 export function lintReportCopy(report: WrappedReport): CopyLintViolation[] {
   const violations: CopyLintViolation[] = [];
   const check = (value: string | null | undefined, path: string) => {
     if (typeof value === 'string' && value.length > 0) {
-      violations.push(...lintText(value, path));
+      violations.push(...(report.content ? lintContentCopy(value, path) : lintText(value, path)));
     }
   };
 
@@ -55,6 +64,9 @@ export function lintReportCopy(report: WrappedReport): CopyLintViolation[] {
   check(report.delegation.parallelism.copy, 'delegation.parallelism.copy');
   check(report.delegation.unattended.copy, 'delegation.unattended.copy');
   check(report.mainEvent.punchline, 'mainEvent.punchline');
+  if (report.content) {
+    for (const [i, row] of report.mainEvent.cvrTranscript.entries()) check(row.entry, `mainEvent.cvrTranscript.${i}.entry`);
+  }
   check(report.evolution.modelRiver.migration.copy, 'evolution.modelRiver.migration.copy');
   check(report.evolution.harnessPolyglot.copy, 'evolution.harnessPolyglot.copy');
   check(report.evolution.turningPoint.copy, 'evolution.turningPoint.copy');

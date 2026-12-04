@@ -1,0 +1,161 @@
+/* Coauthored · the film (ported from prototypes/round2-stories/stories.css, v2.1). Every rule is scoped under .film so the
+   check-in screens and the film never style each other. No inline styles anywhere (CSP style-src-attr 'none'); runtime
+   styles go through CSSOM. */
+@font-face { font-family: 'Archivo'; src: url('./fonts/Archivo-VF.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+@font-face { font-family: 'Martian'; src: url('./fonts/MartianMono-VF.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: block; }
+@font-face { font-family: 'Dela'; src: url('./fonts/DelaGothicOne-subset.woff2') format('woff2'); font-display: block; }
+
+.film { --fg: #16161A; --bg: #F4F1EA; --chrome-h: 76px; }
+.film { position: fixed; inset: 0; }
+
+/* ---- chrome: progress segments, brand, pause, sound (the app's model, src/web/App.tsx) */
+.film .chrome { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); color: var(--fg); pointer-events: none; }
+.film .bars { display: flex; gap: 5px; height: 4px; }
+.film .bar { position: relative; flex: 1; height: 100%; border-radius: 2px; overflow: hidden; background: currentColor; opacity: 1; }
+.film .bar::before { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: 0.72; }
+.film .bar__fill { position: absolute; inset: 0; background: currentColor; transform-origin: left center; transform: scaleX(0); }
+.film .bar[data-state='done'] .bar__fill { transform: scaleX(1); }
+.film .bar[data-state='wait'] .bar__fill { animation: film-wait 1s steps(2, jump-none) infinite; }
+@keyframes film-wait { from { opacity: 1; } to { opacity: 0.45; } }
+.film .chrome__row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.film .f-brand { font-family: Archivo; font-weight: 900; font-stretch: 125%; letter-spacing: 0.02em; font-size: 22px; line-height: 1; }
+.film .f-brand b { font-weight: 800; font-stretch: 100%; margin-left: 0.4em; }
+.film .chrome__ctl { display: flex; gap: 8px; pointer-events: auto; }
+.film .f-icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; padding: 0; }
+.film .ic { display: block; width: 16px; height: 16px; position: relative; }
+.film .ic--pause::before, .film .ic--pause::after { content: ''; position: absolute; top: 1px; bottom: 1px; width: 5px; background: currentColor; }
+.film .ic--pause::before { left: 2px; } .film .ic--pause::after { right: 2px; }
+.film .ic--play::before { content: ''; position: absolute; left: 3px; top: 1px; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
+.film .ic--sound::before { content: ''; position: absolute; left: 0; top: 5px; width: 5px; height: 6px; background: currentColor; }
+.film .ic--sound::after { content: ''; position: absolute; left: 3px; top: 1px; border-style: solid; border-width: 7px 8px 7px 0; border-color: transparent currentColor transparent transparent; }
+.film .ic--mute::before { content: ''; position: absolute; left: 0; top: 5px; width: 5px; height: 6px; background: currentColor; }
+.film .ic--mute::after { content: ''; position: absolute; left: 3px; top: 1px; border-style: solid; border-width: 7px 8px 7px 0; border-color: transparent currentColor transparent transparent; opacity: 0.35; }
+.film .f-icon-btn[aria-pressed='false'] .ic--sound { opacity: 0.4; }
+.film .ic--left::before, .film .ic--right::before { content: ''; position: absolute; inset: 3px; border: solid currentColor; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.film .ic--right::before { transform: rotate(-135deg); }
+
+/* ---- stage: the picture sits below the chrome; its ground continues under it (body background) */
+.film .stage { position: absolute; left: 0; right: 0; top: var(--chrome-h); bottom: 0; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.film #frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+.film #frame svg { position: absolute; left: 0; top: 0; display: block; }
+.film .f-grain { position: absolute; inset: 0; pointer-events: none; background-size: 256px 256px; mix-blend-mode: overlay; opacity: 0.6; }
+
+/* the quiz: real buttons over the drawn signs */
+.film .guesses[hidden], .film .paused-badge[hidden], .film .start[hidden], .film .f-error[hidden] { display: none; }
+.film .guess { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; color: transparent; font-size: 1px; }
+.film .guess:hover { background: rgba(244, 241, 234, 0.06); }
+.film .guess:disabled { display: none; }
+.film .actions { position: absolute; left: 0; top: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.film .act { min-height: 48px; padding: 10px 24px; border: 2px solid #F4F1EA; border-radius: 999px; background: transparent; color: #F4F1EA; font-family: Archivo; font-weight: 800; font-size: 18px; cursor: pointer; }
+.film .act--primary { background: #FF48B0; border-color: #FF48B0; color: #16161A; }
+.film .act:hover { background: #F4F1EA; color: #0B0C1C; }
+.film .act[hidden] { display: none; }
+.film .tapfx { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid #F4F1EA; box-shadow: 0 0 0 3px rgba(22, 22, 26, 0.6); opacity: 0; pointer-events: none; }
+.film .paused-badge { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgba(22, 22, 26, 0.82); color: #F4F1EA; font-family: Martian; font-weight: 700; font-size: 14px; pointer-events: none; }
+
+/* edges: discoverable on hover-capable pointers only; the tap zones do the work on phones */
+.film .edge { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; display: none; place-items: center; border: 0; border-radius: 999px; background: rgba(22, 22, 26, 0.55); color: #F4F1EA; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
+.film .edge--prev { left: 10px; } .film .edge--next { right: 10px; }
+@media (hover: hover) and (pointer: fine) { .film .edge { display: grid; } .film #app:hover .edge { opacity: 0.55; } .film .edge:hover { opacity: 1; } }
+.film .edge:focus-visible { opacity: 1; }
+.film .edge:disabled { visibility: hidden; }
+
+.film button:focus-visible { outline: 3px solid #FFE800; outline-offset: 3px; box-shadow: 0 0 0 6px #16161A; }
+.film .guess:focus-visible { outline-offset: 6px; }
+.film #slide-title:focus { outline: none; }
+
+/* start screen (audio needs a gesture) */
+.film .start { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; background: #16161A; color: #F4F1EA; text-align: center; }
+.film .start h1 { margin: 0; font-family: Archivo; font-weight: 900; font-stretch: 125%; font-size: clamp(32px, 7vw, 84px); letter-spacing: -0.02em; line-height: 1; }
+.film .start .cur { display: inline-block; width: 0.42em; height: 0.82em; margin-left: 0.12em; background: #FF48B0; vertical-align: -0.08em; }
+.film .start-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.film .start button { min-width: 44px; min-height: 44px; padding: 10px 20px; border: 2px solid #F4F1EA; border-radius: 999px; background: transparent; color: #F4F1EA; font-family: Archivo; font-weight: 800; font-size: 18px; cursor: pointer; }
+.film .start button.primary { background: #FF48B0; border-color: #FF48B0; color: #16161A; }
+.film .start button[aria-busy='true'] { opacity: 0.6; }
+.film .start .hint { margin: 0; font-family: Martian; font-size: 15px; opacity: 0.75; max-width: 36em; }
+.film .f-error { position: fixed; inset: auto 0 40% 0; z-index: 6; text-align: center; font-family: Archivo; font-weight: 800; font-size: 20px; color: #16161A; }
+.film .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.measure { position: absolute; left: -9999px; top: 0; visibility: hidden; }
+
+/* SVG text classes (presentation attributes carry size and fill) */
+.film .ax, svg.measure .ax { font-family: Archivo; font-weight: 900; font-stretch: 125%; }
+.film .ax112, svg.measure .ax112 { font-family: Archivo; font-weight: 900; font-stretch: 112.5%; }
+.film .ab, svg.measure .ab { font-family: Archivo; font-weight: 800; font-stretch: 100%; }
+.film .am, svg.measure .am { font-family: Archivo; font-weight: 700; font-stretch: 100%; }
+.film .mono, svg.measure .mono { font-family: Martian; font-weight: 500; }
+.film .monob, svg.measure .monob { font-family: Martian; font-weight: 700; }
+.film .dela, svg.measure .dela { font-family: Dela; }
+
+@media (max-width: 600px) {
+  .film .f-brand { font-size: 14px; }
+  .film .bars { gap: 3px; height: 3px; }
+  .film .chrome__row { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .film .edge { transition: none; } .film .bar[data-state='wait'] .bar__fill { animation: none; } }
+.film.capture .start { display: none; }
+
+/* ---- v2.1: the second seal (start screen) */
+.film .start { overflow-y: auto; justify-content: flex-start; padding-top: max(40px, 8vh); }
+.film .seal { max-width: 40em; width: 100%; box-sizing: border-box; text-align: left; border: 2px solid rgba(244, 241, 234, 0.35); border-radius: 18px; padding: 16px 20px; font-family: Archivo; }
+.film .seal[hidden] { display: none; }
+.film .seal__row { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+.film .seal__row input { width: 24px; height: 24px; accent-color: #FF48B0; flex: none; }
+.film .seal__title { font-weight: 800; font-size: 20px; }
+.film .seal__detail { margin: 8px 0 0; font-size: 16px; opacity: 0.85; }
+.film .seal__detail--small { font-size: 14px; opacity: 0.7; }
+.film .seal__list { margin: 8px 0 0; padding-left: 1.1em; font-size: 15px; line-height: 1.45; opacity: 0.9; }
+.film .seal__actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+.film .seal__row--small { font-size: 15px; font-weight: 700; }
+.film .seal__btn { min-height: 44px !important; padding: 8px 16px !important; font-size: 16px !important; }
+.film .seal__status { margin: 10px 0 0; font-family: Martian; font-weight: 700; font-size: 14px; }
+.film .seal__sample { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.film .seal__sample[hidden] { display: none; }
+.film .seal__chip { font-family: Martian; font-weight: 700; font-size: 14px; background: #FFE800; color: #16161A; border-radius: 999px; padding: 6px 12px; }
+.film input:focus-visible { outline: 3px solid #FFE800; outline-offset: 3px; }
+
+/* ---- v2.1: the "Your phrases" drawer (over the drawer slide's backdrop) */
+.film .drawer { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); width: min(880px, calc(100% - 32px)); max-height: 78%; overflow-y: auto; box-sizing: border-box; padding: 24px 28px; border-radius: 22px; background: #F4F1EA; color: #16161A; font-family: Archivo; box-shadow: 10px 10px 0 #FF48B0; }
+.film .drawer[hidden] { display: none; }
+.film .drawer__title { margin: 0; font-weight: 900; font-stretch: 125%; font-size: 40px; letter-spacing: -0.02em; }
+.film .drawer__intro { margin: 8px 0 0; font-size: 22px; font-weight: 700; line-height: 1.3; }
+.film .drawer__chips { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.film .chip { border-radius: 16px; background: #16161A; color: #F4F1EA; min-height: 92px; display: flex; flex-direction: column; justify-content: center; }
+.film .chip__reveal { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; width: 100%; min-height: 92px; padding: 14px 16px; cursor: pointer; border-radius: 16px; }
+.film .chip__reveal:focus-visible { outline: 3px solid #FFE800; outline-offset: 3px; }
+.film .chip__blur { display: block; height: 26px; width: 80%; border-radius: 8px; background: repeating-linear-gradient(90deg, rgba(244,241,234,0.55) 0 22px, rgba(244,241,234,0.25) 22px 30px); filter: blur(5px); }
+.film .chip__meta { font-family: Martian; font-weight: 700; font-size: 15px; opacity: 0.85; }
+.film .chip--open { padding: 14px 16px; gap: 6px; }
+.film .chip--kept { background: #FF48B0; color: #16161A; }
+.film .chip__term { font-weight: 900; font-stretch: 112.5%; font-size: 24px; overflow-wrap: anywhere; }
+.film .chip__state { font-weight: 800; font-size: 16px; }
+.film .chip__btns { display: flex; gap: 8px; margin-top: 4px; }
+.film .chip__btns button, .film .drawer__actions button, .film .ws__close { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; font-family: Archivo; font-weight: 800; font-size: 17px; cursor: pointer; }
+.film .chip__hide { /* Hide is the default: it carries the emphasis */  background: #FFE800 !important; color: #16161A !important; border-color: #FFE800 !important; }
+.film .drawer__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.film .drawer__done { background: #16161A !important; color: #F4F1EA !important; border-color: #16161A !important; }
+.film .drawer__footer { margin: 14px 0 0; font-family: Martian; font-weight: 500; font-size: 14px; opacity: 0.75; }
+@media (max-width: 600px) { .film .drawer { top: 2%; max-height: 84%; padding: 16px; } .film .drawer__title { font-size: 28px; } .film .drawer__intro { font-size: 16px; } .film .drawer__chips { grid-template-columns: 1fr 1fr; gap: 8px; } .film .chip, .film .chip__reveal { min-height: 76px; } .film .chip__reveal { padding: 10px 12px; } .film .chip__blur { height: 20px; } .film .chip__meta { font-size: 14px; } .film .chip__term { font-size: 18px; } .film .chip__btns button { padding: 6px 12px; font-size: 15px; } }
+
+/* ---- v2.1: word stats on the share card (opt-in) */
+.film .act[hidden] { display: none; }
+.film .wordstats { position: absolute; right: 16px; bottom: 84px; width: min(420px, calc(100% - 32px)); box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: #F4F1EA; color: #16161A; font-family: Archivo; box-shadow: 8px 8px 0 #FFE800; }
+.film .wordstats[hidden] { display: none; }
+.film .ws__title { margin: 0 0 8px; font-weight: 900; font-size: 20px; }
+.film .ws__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.film .ws__list label, .film .ws__swear { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; min-height: 36px; cursor: pointer; }
+.film .ws__list b { margin-left: auto; font-family: Martian; font-size: 15px; }
+.film .ws__list input, .film .ws__swear input { width: 22px; height: 22px; accent-color: #FF48B0; }
+.film .ws__swear { margin-top: 10px; padding-top: 10px; border-top: 2px solid rgba(22,22,26,0.15); }
+.film .ws__close { margin-top: 12px; }
+.film .ws__caption { margin: 10px 0 0; font-size: 15px; line-height: 1.35; font-weight: 600; }
+
+/* ---- integration (src/web): the film owns the whole viewport and resets what the app's base styles set */
+.film { z-index: 1; background: var(--bg); color: var(--fg); overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+.film, .film *, .film *::before, .film *::after { box-sizing: content-box; }
+.film .seal, .film .drawer, .film .wordstats, .film .chip__reveal { box-sizing: border-box; }
+.film .seal__list { list-style: disc; }
+.film .drawer__chips, .film .ws__list { list-style: none; }
+.film h1, .film h2, .film p { font-family: inherit; }
+.film .f-pill { height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font-family: Archivo; font-weight: 800; font-size: 15px; cursor: pointer; }
+.film .f-pill[hidden] { display: none; }
+@media (max-width: 600px) { .film .f-pill { padding: 0 12px; font-size: 13px; } }

@@ -1,0 +1,64 @@
+{
+ "layout": "390x844",
+ "query": "keep=1",
+ "frames": 1725,
+ "heldFrames": 1118,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "crew: never called",
+   14
+  ],
+  [
+   "crew: BASH ran commands",
+   15.3
+  ],
+  [
+   "crew: GREP searched and read",
+   15.3
+  ],
+  [
+   "crew: PATCH edited files",
+   15.3
+  ],
+  [
+   "crew: CURL went online",
+   15.3
+  ],
+  [
+   "harnesses: of prompts · 7 sessions · 4 days",
+   15.9
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "crew: never called",
+   14
+  ],
+  [
+   "crew: BASH ran commands",
+   15.3
+  ],
+  [
+   "crew: GREP searched and read",
+   15.3
+  ],
+  [
+   "crew: PATCH edited files",
+   15.3
+  ],
+  [
+   "crew: CURL went online",
+   15.3
+  ],
+  [
+   "harnesses: of prompts · 7 sessions · 4 days",
+   15.9
+  ]
+ ]
+}

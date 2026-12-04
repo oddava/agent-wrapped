@@ -1,0 +1,1444 @@
+{
+  "chromium": "159.0.8154.6",
+  "csp": "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'",
+  "sizes": {
+    "favicon.svg": {
+      "raw": 296,
+      "gzip": 217
+    },
+    "prototypes/engineering/index.html": {
+      "raw": 429,
+      "gzip": 293
+    },
+    "assets/app-C2Hcm8Hf.js": {
+      "raw": 10887,
+      "gzip": 4780
+    },
+    "assets/bricolage-grotesque-latin-standard-normal-C5Lc8Qmc.woff2": {
+      "raw": 131548,
+      "gzip": 131601
+    },
+    "assets/chunk-4kcqnR4v.js": {
+      "raw": 853,
+      "gzip": 494
+    },
+    "assets/chunk-B5q-9JPt.js": {
+      "raw": 218161,
+      "gzip": 67388
+    },
+    "assets/chunk-BezMVAg6.js": {
+      "raw": 587,
+      "gzip": 398
+    },
+    "assets/chunk-BUhMNv-X.js": {
+      "raw": 216,
+      "gzip": 185
+    },
+    "assets/chunk-CBqwXC4h.js": {
+      "raw": 65159,
+      "gzip": 23628
+    },
+    "assets/chunk-CKdykhcJ.js": {
+      "raw": 70130,
+      "gzip": 27273
+    },
+    "assets/chunk-CL87DQ85.js": {
+      "raw": 120032,
+      "gzip": 39118
+    },
+    "assets/chunk-Dl_DZoUm.js": {
+      "raw": 590,
+      "gzip": 356
+    },
+    "assets/chunk-DmDCm6x0.js": {
+      "raw": 2016,
+      "gzip": 963
+    },
+    "assets/chunk-Dux2ubj1.js": {
+      "raw": 44322,
+      "gzip": 12835
+    },
+    "assets/chunk-D_jomb4W.js": {
+      "raw": 6546,
+      "gzip": 2549
+    },
+    "assets/index-3RSMEMw6.css": {
+      "raw": 901,
+      "gzip": 526
+    },
+    ".vite/manifest.json": {
+      "raw": 3132,
+      "gzip": 645
+    }
+  },
+  "manifest": {
+    "_chunk-B5q-9JPt.js": {
+      "file": "assets/chunk-B5q-9JPt.js",
+      "name": "jsx-runtime",
+      "imports": [
+        "_chunk-Dl_DZoUm.js"
+      ]
+    },
+    "_chunk-D_jomb4W.js": {
+      "file": "assets/chunk-D_jomb4W.js",
+      "name": "resolve-elements"
+    },
+    "_chunk-Dl_DZoUm.js": {
+      "file": "assets/chunk-Dl_DZoUm.js",
+      "name": "rolldown-runtime"
+    },
+    "_chunk-DmDCm6x0.js": {
+      "file": "assets/chunk-DmDCm6x0.js",
+      "name": "animate-style",
+      "imports": [
+        "_chunk-D_jomb4W.js"
+      ]
+    },
+    "prototypes/engineering/gsap.js": {
+      "file": "assets/chunk-CKdykhcJ.js",
+      "name": "gsap",
+      "src": "prototypes/engineering/gsap.js",
+      "isDynamicEntry": true
+    },
+    "prototypes/engineering/index.html": {
+      "file": "assets/app-C2Hcm8Hf.js",
+      "name": "index",
+      "src": "prototypes/engineering/index.html",
+      "isEntry": true,
+      "dynamicImports": [
+        "prototypes/engineering/motion-mini.js",
+        "prototypes/engineering/motion-hybrid.js",
+        "prototypes/engineering/react-probe.jsx",
+        "prototypes/engineering/react-waapi.jsx",
+        "prototypes/engineering/gsap.js",
+        "prototypes/engineering/ogl.js",
+        "prototypes/engineering/regl.js"
+      ],
+      "css": [
+        "assets/index-3RSMEMw6.css"
+      ],
+      "assets": [
+        "assets/bricolage-grotesque-latin-standard-normal-C5Lc8Qmc.woff2"
+      ]
+    },
+    "prototypes/engineering/motion-hybrid.js": {
+      "file": "assets/chunk-CBqwXC4h.js",
+      "name": "motion-hybrid",
+      "src": "prototypes/engineering/motion-hybrid.js",
+      "isDynamicEntry": true,
+      "imports": [
+        "_chunk-D_jomb4W.js"
+      ]
+    },
+    "prototypes/engineering/motion-mini.js": {
+      "file": "assets/chunk-BUhMNv-X.js",
+      "name": "motion-mini",
+      "src": "prototypes/engineering/motion-mini.js",
+      "isDynamicEntry": true,
+      "imports": [
+        "_chunk-DmDCm6x0.js"
+      ]
+    },
+    "prototypes/engineering/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2": {
+      "file": "assets/bricolage-grotesque-latin-standard-normal-C5Lc8Qmc.woff2",
+      "src": "prototypes/engineering/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2"
+    },
+    "prototypes/engineering/ogl.js": {
+      "file": "assets/chunk-Dux2ubj1.js",
+      "name": "ogl",
+      "src": "prototypes/engineering/ogl.js",
+      "isDynamicEntry": true
+    },
+    "prototypes/engineering/react-probe.jsx": {
+      "file": "assets/chunk-4kcqnR4v.js",
+      "name": "react-probe",
+      "src": "prototypes/engineering/react-probe.jsx",
+      "isDynamicEntry": true,
+      "imports": [
+        "_chunk-B5q-9JPt.js",
+        "_chunk-DmDCm6x0.js"
+      ]
+    },
+    "prototypes/engineering/react-waapi.jsx": {
+      "file": "assets/chunk-BezMVAg6.js",
+      "name": "react-waapi",
+      "src": "prototypes/engineering/react-waapi.jsx",
+      "isDynamicEntry": true,
+      "imports": [
+        "_chunk-B5q-9JPt.js"
+      ]
+    },
+    "prototypes/engineering/regl.js": {
+      "file": "assets/chunk-CL87DQ85.js",
+      "name": "regl",
+      "src": "prototypes/engineering/regl.js",
+      "isDynamicEntry": true,
+      "imports": [
+        "_chunk-Dl_DZoUm.js"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "id": "idle",
+      "count": 512,
+      "rate": 0,
+      "start": 333.69999998807907,
+      "ms": 607.1000000238419,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.302,
+        "ScriptDuration": 0.016,
+        "LayoutDuration": 0.083,
+        "RecalcStyleDuration": 0
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css"
+      ],
+      "errors": []
+    },
+    {
+      "id": "waapi",
+      "count": 512,
+      "rate": 0,
+      "start": 242.79999995231628,
+      "ms": 608,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "missedTargets": 0,
+      "initialTransform": "matrix(1, 0, 0, 1, 65.6442, 0)",
+      "finalTransform": "matrix(1, 0, 0, 1, 89.6203, 0)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.899,
+        "ScriptDuration": 0.016,
+        "LayoutDuration": 0.079,
+        "RecalcStyleDuration": 0.348
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css"
+      ],
+      "errors": []
+    },
+    {
+      "id": "react-waapi",
+      "count": 512,
+      "rate": 0,
+      "start": 296.10000002384186,
+      "ms": 607.6999999880791,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "missedTargets": 0,
+      "initialTransform": "matrix(1, 0, 0, 1, 69.7739, 0)",
+      "finalTransform": "matrix(1, 0, 0, 1, 88.7505, 0)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.863,
+        "ScriptDuration": 0.016,
+        "LayoutDuration": 0.101,
+        "RecalcStyleDuration": 0.337
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/chunk-BezMVAg6.js",
+        "/assets/chunk-B5q-9JPt.js",
+        "/assets/chunk-Dl_DZoUm.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "motion-mini",
+      "count": 512,
+      "rate": 0,
+      "start": 277.2000000476837,
+      "ms": 606.6999999880791,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.1,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "missedTargets": 0,
+      "initialTransform": "matrix(1, 0, 0, 1, 68.2287, 0)",
+      "finalTransform": "matrix(1, 0, 0, 1, 89.1401, 0)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.963,
+        "ScriptDuration": 0.017,
+        "LayoutDuration": 0.101,
+        "RecalcStyleDuration": 0.388
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/chunk-BUhMNv-X.js",
+        "/assets/chunk-DmDCm6x0.js",
+        "/assets/chunk-D_jomb4W.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "motion-hybrid",
+      "count": 512,
+      "rate": 0,
+      "start": 288.89999997615814,
+      "ms": 607.4000000357628,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.1,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "missedTargets": 0,
+      "initialTransform": "matrix(1, 0, 0, 1, 69.2, 0)",
+      "finalTransform": "matrix(1, 0, 0, 1, 88.9035, 0)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 1.071,
+        "ScriptDuration": 0.02,
+        "LayoutDuration": 0.083,
+        "RecalcStyleDuration": 0.428
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/chunk-CBqwXC4h.js",
+        "/assets/chunk-D_jomb4W.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "motion-react",
+      "count": 512,
+      "rate": 0,
+      "start": 302.30000001192093,
+      "ms": 608.6000000238419,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.1,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "missedTargets": 0,
+      "initialTransform": "matrix(1, 0, 0, 1, 69.849, 0)",
+      "finalTransform": "matrix(1, 0, 0, 1, 88.5943, 0)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.905,
+        "ScriptDuration": 0.016,
+        "LayoutDuration": 0.078,
+        "RecalcStyleDuration": 0.363
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/chunk-4kcqnR4v.js",
+        "/assets/chunk-B5q-9JPt.js",
+        "/assets/chunk-Dl_DZoUm.js",
+        "/assets/chunk-DmDCm6x0.js",
+        "/assets/chunk-D_jomb4W.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "gsap",
+      "count": 512,
+      "rate": 0,
+      "start": 263.30000001192093,
+      "ms": 608.1999999880791,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "missedTargets": 0,
+      "initialTransform": "matrix(1, 0, 0, 1, 67.2815, 0)",
+      "finalTransform": "matrix(1, 0, 0, 1, 89.3421, 0)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.994,
+        "ScriptDuration": 0.053,
+        "LayoutDuration": 0.079,
+        "RecalcStyleDuration": 0.187
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/chunk-CKdykhcJ.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "view-single",
+      "count": 512,
+      "rate": 0,
+      "start": 130,
+      "ms": 1961.8999999761581,
+      "frames": {
+        "n": 322,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "max": 12.1
+      },
+      "ready": {
+        "n": 12,
+        "p50": 8.7,
+        "p95": 9.6,
+        "p99": 9.6,
+        "max": 9.6
+      },
+      "finished": {
+        "n": 12,
+        "p50": 163.6,
+        "p95": 163.9,
+        "p99": 163.9,
+        "max": 163.9
+      },
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.984,
+        "ScriptDuration": 0.035,
+        "LayoutDuration": 0.043,
+        "RecalcStyleDuration": 0.43
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css"
+      ],
+      "errors": []
+    },
+    {
+      "id": "view-transition",
+      "count": 512,
+      "rate": 0,
+      "start": 125.30000001192093,
+      "ms": 3145,
+      "frames": {
+        "n": 130,
+        "p50": 24.2,
+        "p95": 54.5,
+        "p99": 72.8,
+        "max": 84.9
+      },
+      "ready": {
+        "n": 12,
+        "p50": 48.2,
+        "p95": 78.7,
+        "p99": 78.7,
+        "max": 78.7
+      },
+      "finished": {
+        "n": 12,
+        "p50": 257.9,
+        "p95": 296.1,
+        "p99": 296.1,
+        "max": 296.1
+      },
+      "violations": [],
+      "tasks": [
+        {
+          "start": 1989.5,
+          "duration": 50
+        }
+      ],
+      "durationPerFrameMs": {
+        "TaskDuration": 19.056,
+        "ScriptDuration": 0.047,
+        "LayoutDuration": 0.304,
+        "RecalcStyleDuration": 14.754
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css"
+      ],
+      "errors": []
+    },
+    {
+      "id": "canvas",
+      "count": 512,
+      "rate": 0,
+      "start": 267.0999999642372,
+      "ms": 608.1000000238419,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.2,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.682,
+        "ScriptDuration": 0.022,
+        "LayoutDuration": 0.08,
+        "RecalcStyleDuration": 0
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "canvas",
+      "count": 4096,
+      "rate": 60,
+      "start": 291.30000001192093,
+      "ms": 1670.8999999761581,
+      "frames": {
+        "n": 100,
+        "p50": 18.1,
+        "p95": 18.3,
+        "p99": 18.3,
+        "max": 18.4
+      },
+      "js": {
+        "n": 100,
+        "p50": 1.1,
+        "p95": 1.6,
+        "p99": 1.9,
+        "max": 2
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 2.672,
+        "ScriptDuration": 0.072,
+        "LayoutDuration": 0.081,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "canvas",
+      "count": 4096,
+      "rate": 120,
+      "start": 261.39999997615814,
+      "ms": 839.8000000119209,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 12.2,
+        "p99": 12.3,
+        "max": 12.3
+      },
+      "js": {
+        "n": 100,
+        "p50": 1,
+        "p95": 1.6,
+        "p99": 1.7,
+        "max": 1.8
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 2.117,
+        "ScriptDuration": 0.043,
+        "LayoutDuration": 0.089,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "offscreen",
+      "count": 512,
+      "rate": 0,
+      "start": 261.19999998807907,
+      "ms": 608.6999999880791,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.3,
+        "max": 6.5
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.4,
+        "p95": 0.7,
+        "p99": 0.9,
+        "max": 0.9
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 1.113,
+        "ScriptDuration": 0.037,
+        "LayoutDuration": 0.081,
+        "RecalcStyleDuration": 0
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "offscreen",
+      "count": 4096,
+      "rate": 60,
+      "start": 264.7000000476837,
+      "ms": 1674.0999999642372,
+      "frames": {
+        "n": 100,
+        "p50": 18.1,
+        "p95": 18.3,
+        "p99": 18.4,
+        "max": 18.4
+      },
+      "js": {
+        "n": 100,
+        "p50": 1.6,
+        "p95": 2.2,
+        "p99": 2.4,
+        "max": 2.4
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 2.784,
+        "ScriptDuration": 0.065,
+        "LayoutDuration": 0.095,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "offscreen",
+      "count": 4096,
+      "rate": 120,
+      "start": 251.89999997615814,
+      "ms": 839.1000000238419,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 12.2,
+        "p99": 12.3,
+        "max": 12.3
+      },
+      "js": {
+        "n": 100,
+        "p50": 1.6,
+        "p95": 2.8,
+        "p99": 3.1,
+        "max": 3.1
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 2.434,
+        "ScriptDuration": 0.035,
+        "LayoutDuration": 0.087,
+        "RecalcStyleDuration": 0
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "svg",
+      "count": 512,
+      "rate": 0,
+      "start": 280.69999998807907,
+      "ms": 612.7000000476837,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.3,
+        "max": 6.3
+      },
+      "js": {
+        "n": 100,
+        "p50": 1.5,
+        "p95": 2.6,
+        "p99": 2.8,
+        "max": 3.8
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 4.619,
+        "ScriptDuration": 0.03,
+        "LayoutDuration": 0.242,
+        "RecalcStyleDuration": 1.054
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "svg",
+      "count": 4096,
+      "rate": 60,
+      "start": 821.1000000238419,
+      "ms": 2629.899999976158,
+      "frames": {
+        "n": 100,
+        "p50": 24.3,
+        "p95": 36.3,
+        "p99": 48.4,
+        "max": 48.5
+      },
+      "js": {
+        "n": 100,
+        "p50": 8.8,
+        "p95": 14.7,
+        "p99": 15.6,
+        "max": 16.3
+      },
+      "missedTargets": 57,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [
+        {
+          "start": 3077.300000011921,
+          "duration": 51
+        }
+      ],
+      "durationPerFrameMs": {
+        "TaskDuration": 26.378,
+        "ScriptDuration": 0.151,
+        "LayoutDuration": 0.752,
+        "RecalcStyleDuration": 6.566
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "svg",
+      "count": 4096,
+      "rate": 120,
+      "start": 692.3000000119209,
+      "ms": 2470.600000023842,
+      "frames": {
+        "n": 100,
+        "p50": 24.2,
+        "p95": 30.4,
+        "p99": 36.4,
+        "max": 36.4
+      },
+      "js": {
+        "n": 100,
+        "p50": 8.4,
+        "p95": 12.8,
+        "p99": 14,
+        "max": 21
+      },
+      "missedTargets": 195,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 24.965,
+        "ScriptDuration": 0.086,
+        "LayoutDuration": 0.755,
+        "RecalcStyleDuration": 6.155
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "webgl",
+      "count": 512,
+      "rate": 0,
+      "start": 279.4000000357628,
+      "ms": 608.1999999880791,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "missedTargets": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.505,
+        "ScriptDuration": 0.019,
+        "LayoutDuration": 0.091,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "webgl",
+      "count": 4096,
+      "rate": 60,
+      "start": 257.39999997615814,
+      "ms": 1668.6000000238419,
+      "frames": {
+        "n": 100,
+        "p50": 18.1,
+        "p95": 18.3,
+        "p99": 18.4,
+        "max": 18.5
+      },
+      "js": {
+        "n": 100,
+        "p50": 0,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.3
+      },
+      "missedTargets": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 1.46,
+        "ScriptDuration": 0.093,
+        "LayoutDuration": 0.102,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "webgl",
+      "count": 4096,
+      "rate": 120,
+      "start": 271.5999999642372,
+      "ms": 838.3000000119209,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 12.2,
+        "p99": 12.2,
+        "max": 12.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0,
+        "p95": 0.1,
+        "p99": 0.1,
+        "max": 0.1
+      },
+      "missedTargets": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.54,
+        "ScriptDuration": 0.029,
+        "LayoutDuration": 0.094,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json"
+      ],
+      "errors": []
+    },
+    {
+      "id": "ogl",
+      "count": 512,
+      "rate": 0,
+      "start": 298.7999999523163,
+      "ms": 611.9000000357628,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "max": 6.2
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.1,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "missedTargets": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 0.604,
+        "ScriptDuration": 0.021,
+        "LayoutDuration": 0.087,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json",
+        "/assets/chunk-Dux2ubj1.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "ogl",
+      "count": 4096,
+      "rate": 60,
+      "start": 298.19999998807907,
+      "ms": 1669,
+      "frames": {
+        "n": 100,
+        "p50": 18.1,
+        "p95": 18.3,
+        "p99": 18.3,
+        "max": 18.5
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.1,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.5
+      },
+      "missedTargets": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 1.341,
+        "ScriptDuration": 0.082,
+        "LayoutDuration": 0.141,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json",
+        "/assets/chunk-Dux2ubj1.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "ogl",
+      "count": 4096,
+      "rate": 120,
+      "start": 349.60000002384186,
+      "ms": 839.5,
+      "frames": {
+        "n": 100,
+        "p50": 6.1,
+        "p95": 12.2,
+        "p99": 12.3,
+        "max": 12.3
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.2,
+        "p95": 0.3,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "missedTargets": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 1.493,
+        "ScriptDuration": 0.083,
+        "LayoutDuration": 0.139,
+        "RecalcStyleDuration": 0.001
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json",
+        "/assets/chunk-Dux2ubj1.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "regl",
+      "count": 512,
+      "rate": 0,
+      "error": "Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'\".\n",
+      "violations": [
+        {
+          "directive": "script-src",
+          "url": "eval"
+        }
+      ],
+      "tasks": [],
+      "durationPerFrameMs": {},
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/production/fixtures/night-owl.json",
+        "/assets/chunk-CL87DQ85.js",
+        "/assets/chunk-Dl_DZoUm.js"
+      ],
+      "errors": []
+    },
+    {
+      "id": "font-transform",
+      "count": 512,
+      "rate": 0,
+      "start": 1366.3999999761581,
+      "ms": 1088.199999988079,
+      "frames": {
+        "n": 100,
+        "p50": 6.2,
+        "p95": 24.3,
+        "p99": 72.6,
+        "max": 127.5
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.2,
+        "p95": 0.7,
+        "p99": 2.5,
+        "max": 2.7
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 2.784,
+        "ScriptDuration": 0.086,
+        "LayoutDuration": 0.184,
+        "RecalcStyleDuration": 0.305
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/bricolage-grotesque-latin-standard-normal-C5Lc8Qmc.woff2"
+      ],
+      "errors": []
+    },
+    {
+      "id": "font-axis",
+      "count": 512,
+      "rate": 0,
+      "start": 827.9000000357628,
+      "ms": 970.5,
+      "frames": {
+        "n": 100,
+        "p50": 11.9,
+        "p95": 18,
+        "p99": 18.3,
+        "max": 18.3
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.1,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 1.8
+      },
+      "missedTargets": 0,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 9.611,
+        "ScriptDuration": 0.072,
+        "LayoutDuration": 7.099,
+        "RecalcStyleDuration": 0.3
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/bricolage-grotesque-latin-standard-normal-C5Lc8Qmc.woff2"
+      ],
+      "errors": []
+    },
+    {
+      "id": "font-axis",
+      "count": 512,
+      "rate": 120,
+      "start": 866.6000000238419,
+      "ms": 1144.5,
+      "frames": {
+        "n": 100,
+        "p50": 12,
+        "p95": 18.2,
+        "p99": 48.6,
+        "max": 102.8
+      },
+      "js": {
+        "n": 100,
+        "p50": 0.1,
+        "p95": 0.3,
+        "p99": 1.8,
+        "max": 3.4
+      },
+      "missedTargets": 37,
+      "surface": [
+        960,
+        540
+      ],
+      "violations": [],
+      "tasks": [],
+      "durationPerFrameMs": {
+        "TaskDuration": 9.284,
+        "ScriptDuration": 0.096,
+        "LayoutDuration": 6.852,
+        "RecalcStyleDuration": 0.346
+      },
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css",
+        "/assets/bricolage-grotesque-latin-standard-normal-C5Lc8Qmc.woff2"
+      ],
+      "errors": []
+    },
+    {
+      "id": "audio",
+      "count": 512,
+      "rate": 0,
+      "ended": true,
+      "callbackClockDelta": -1.3877787807814457e-17,
+      "pausedAdvance": 0,
+      "resumedAdvance": 0.06133333333333335,
+      "baseLatency": 0.01,
+      "outputLatency": 0.04,
+      "violations": [],
+      "tasks": [
+        {
+          "start": 612.3000000119209,
+          "duration": 272
+        }
+      ],
+      "durationPerFrameMs": {},
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css"
+      ],
+      "errors": []
+    },
+    {
+      "id": "controls",
+      "count": 512,
+      "rate": 0,
+      "attr": "1",
+      "property": "0.4",
+      "evalBlocked": true,
+      "workerBlocked": true,
+      "mediaBlocked": true,
+      "violations": [
+        {
+          "directive": "style-src-attr",
+          "url": "inline"
+        },
+        {
+          "directive": "script-src",
+          "url": "eval"
+        },
+        {
+          "directive": "worker-src",
+          "url": "http://127.0.0.1:55144/prototypes/engineering/worker.js"
+        },
+        {
+          "directive": "media-src",
+          "url": "data"
+        }
+      ],
+      "tasks": [],
+      "durationPerFrameMs": {},
+      "external": [],
+      "requests": [
+        "/prototypes/engineering/index.html",
+        "/assets/app-C2Hcm8Hf.js",
+        "/assets/index-3RSMEMw6.css"
+      ],
+      "errors": []
+    }
+  ]
+}

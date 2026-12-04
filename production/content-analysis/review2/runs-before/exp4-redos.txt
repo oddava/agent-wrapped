@@ -1,0 +1,6 @@
+splitProse WRAPPER bomb (<a-b + 600 spaces, no >)                    4 ms
+splitProse same size, letters instead of spaces                      1 ms
+redact one 8 KiB line of "+111…1a" runs                              7 ms
+analyzer.add one 256 KiB message of such lines                      20 ms
+analyzer.add 256 KiB of ordinary prose (baseline)                    7 ms
+analyzer.add 256 KiB WRAPPER bomb (agent role)                      11 ms

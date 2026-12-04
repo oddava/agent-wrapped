@@ -1,0 +1,5 @@
+bare file name     once: "please open zephyr_billing.py now"                  -> "zephyr" vetoed
+hostname           once: "deploy to zephyr.acme.io now"                       -> "zephyr" vetoed
+email local part   once: "cc priya.raman@acme.io on this"                     -> "priya" vetoed
+git remote         once: "push to git@github.com:acme/zephyr-api.git now"     -> "zephyr" vetoed
+agent inline code over-veto: user candidates before 10 -> after one agent line with inline code 1 | lost: please rerun | the flaky | flaky suite | rerun the flaky | the flaky suite | please rerun the flaky

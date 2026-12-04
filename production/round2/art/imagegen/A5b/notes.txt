@@ -1,0 +1,23 @@
+A5b | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v2.
+
+Exactly nine rims are visible per variant. The mugs read as a closely packed, staggered arrangement from overhead. Vertical stacking is visually ambiguous. Second retries increased the margins but introduced tonal detail in ceramic and handles. The selected first retries preserve the mug contours after thresholding.
+
+v1.png | 1254 × 1254 px | 2 retries | selected attempt 2
+Nine mugs. The bottom clearance is short.
+Applied a strict luma-128 cutoff after checking the appearance. v1-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 8.1% / 6.1% / 8.6% / 2.6%.
+Below the 8% margin target: top 6.1%, bottom 2.6%.
+
+v2.png | 1254 × 1254 px | 2 retries | selected attempt 2
+Nine easily counted mugs. The bottom clearance remains short.
+Applied a strict luma-128 cutoff after checking the appearance. v2-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 7.3% / 6.7% / 7.6% / 3.3%.
+Below the 8% margin target: left 7.3%, top 6.7%, right 7.6%, bottom 3.3%.
+
+v3.png | 1254 × 1254 px | 2 retries | selected attempt 2
+Nine mugs with stronger contrasts beneath the rims. The crop stays off the subjects, with tight margins.
+Applied a strict luma-128 cutoff after checking the appearance. v3-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 6.9% / 3.8% / 7.3% / 0.7%.
+Below the 8% margin target: left 6.9%, top 3.8%, right 7.3%, bottom 0.7%.

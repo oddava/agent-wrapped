@@ -1,0 +1,11 @@
+window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + (e.sample || '')));
+import { VIEWS } from './views.js';
+const p = new URLSearchParams(location.search);
+const name = p.get('v') || 'lineup';
+const v = VIEWS[name];
+await document.fonts.load('100px Dela'); await document.fonts.load('900 100px Archivo'); await document.fonts.load('100px Martian'); await document.fonts.load('100px DotGothic');
+await document.fonts.ready;
+const stage = document.getElementById('stage');
+stage.style.width = v.w + 'px'; stage.style.height = v.h + 'px';
+stage.innerHTML = v.render();
+window.__ready = true;

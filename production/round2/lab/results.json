@@ -1,0 +1,670 @@
+{
+  "csp": "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'",
+  "experiments": {
+    "01-kinetic-type": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 120,
+      "n": 1184,
+      "rafP50": 6.1,
+      "rafP95": 12.1,
+      "rafP99": 12.3,
+      "jsP50": 0.3,
+      "jsP95": 0.5,
+      "jsMax": 0.9,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 8,
+      "measuredAt": "2026-12-03T17:35:17.388Z"
+    },
+    "02-number-staging": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 139,
+      "n": 1108,
+      "rafP50": 6.1,
+      "rafP95": 12.2,
+      "rafP99": 18.3,
+      "jsP50": 1.5,
+      "jsP95": 5.2,
+      "jsMax": 16.4,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 6,
+      "measuredAt": "2026-12-03T17:35:28.381Z"
+    },
+    "03-hit-grammar": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 88,
+      "n": 784,
+      "rafP50": 6.2,
+      "rafP95": 18.3,
+      "rafP99": 36.3,
+      "jsP50": 0.3,
+      "jsP95": 0.6,
+      "jsMax": 2.1,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 7,
+      "measuredAt": "2026-12-03T17:38:27.376Z"
+    },
+    "04-mask-wipes": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 164,
+      "n": 1283,
+      "rafP50": 6.1,
+      "rafP95": 6.2,
+      "rafP99": 12.2,
+      "jsP50": 0.2,
+      "jsP95": 0.5,
+      "jsMax": 1.7,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 7,
+      "measuredAt": "2026-12-03T17:35:49.609Z"
+    },
+    "05-match-cut": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 167,
+      "n": 1112,
+      "rafP50": 6.1,
+      "rafP95": 12.2,
+      "rafP99": 12.2,
+      "jsP50": 0.3,
+      "jsP95": 0.6,
+      "jsMax": 1.1,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 9,
+      "measuredAt": "2026-12-03T17:36:00.082Z"
+    },
+    "06-lettering-morph": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 169,
+      "n": 1322,
+      "rafP50": 6.1,
+      "rafP95": 6.2,
+      "rafP99": 6.2,
+      "jsP50": 0.3,
+      "jsP95": 0.5,
+      "jsMax": 1.4,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 7,
+      "measuredAt": "2026-12-03T17:36:11.082Z"
+    },
+    "07-print-fx": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 167,
+      "n": 1321,
+      "rafP50": 6.1,
+      "rafP95": 6.2,
+      "rafP99": 6.2,
+      "jsP50": 0.3,
+      "jsP95": 0.4,
+      "jsMax": 1.2,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [
+        "warning: WARNING: 0:18: '[]' : Performance: dynamic indexing of vectors and matrices is emulated and can be slow.\nWARNING: 0:18: '[]' : Performance: dynamic indexing of vectors and matrices is emulated and can be slow.\nWARNING: 0:29: '[]' : Performance: dynamic indexing of vectors and matrices is em"
+      ],
+      "requests": 7,
+      "measuredAt": "2026-12-03T17:36:21.676Z"
+    },
+    "08-cut-paper": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 152,
+      "n": 1038,
+      "rafP50": 6.1,
+      "rafP95": 12.2,
+      "rafP99": 12.3,
+      "jsP50": 0.5,
+      "jsP95": 1,
+      "jsMax": 2.4,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 14,
+      "measuredAt": "2026-12-03T17:36:38.210Z"
+    },
+    "09-sticker-pile": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 164,
+      "n": 1295,
+      "rafP50": 6.1,
+      "rafP95": 6.2,
+      "rafP99": 12.1,
+      "jsP50": 1.1,
+      "jsP95": 3,
+      "jsMax": 14,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 8,
+      "measuredAt": "2026-12-03T17:36:48.646Z"
+    },
+    "10-agent-assembly": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 167,
+      "n": 1320,
+      "rafP50": 6.1,
+      "rafP95": 6.2,
+      "rafP99": 6.3,
+      "jsP50": 1.7,
+      "jsP95": 3.2,
+      "jsMax": 6.9,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 8,
+      "measuredAt": "2026-12-03T17:36:59.221Z"
+    },
+    "11-type-flythrough": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 164,
+      "n": 1324,
+      "rafP50": 6.1,
+      "rafP95": 6.2,
+      "rafP99": 6.2,
+      "jsP50": 0.8,
+      "jsP95": 1,
+      "jsMax": 2,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 7,
+      "measuredAt": "2026-12-03T17:37:09.887Z"
+    },
+    "12-lottie-rig": {
+      "cspHeaderExact": true,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "displayHz": 167,
+      "n": 1322,
+      "rafP50": 6.1,
+      "rafP95": 6.2,
+      "rafP99": 6.2,
+      "jsP50": 0.6,
+      "jsP95": 0.9,
+      "jsMax": 1.9,
+      "violations": [],
+      "external": [],
+      "errors": [],
+      "console": [],
+      "requests": 10,
+      "measuredAt": "2026-12-03T17:37:20.335Z"
+    }
+  },
+  "probes": {
+    "anime-split-wrap": {
+      "ok": true,
+      "note": "wrapper overflow computed = visible (expected clip if style attr applied)",
+      "violationCount": 10,
+      "violations": [
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        },
+        {
+          "directive": "style-src-attr",
+          "blocked": "inline",
+          "sample": ""
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "console": [
+        "error: Applying inline style violates the following Content Security Policy directive 'style-src-attr 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-3Bhb8c8aYuw3UlZ3k1K7b9prDSEgW62rDHaq+g+tn1g='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not ",
+        "error: Applying inline style violates the following Content Security Policy directive 'style-src-attr 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-3Bhb8c8aYuw3UlZ3k1K7b9prDSEgW62rDHaq+g+tn1g='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not ",
+        "error: Applying inline style violates the following Content Security Policy directive 'style-src-attr 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-3Bhb8c8aYuw3UlZ3k1K7b9prDSEgW62rDHaq+g+tn1g='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not ",
+        "error: Applying inline style violates the following Content Security Policy directive 'style-src-attr 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-3Bhb8c8aYuw3UlZ3k1K7b9prDSEgW62rDHaq+g+tn1g='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not ",
+        "error: Applying inline style violates the following Content Security Policy directive 'style-src-attr 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-3Bhb8c8aYuw3UlZ3k1K7b9prDSEgW62rDHaq+g+tn1g='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not ",
+        "error: Applying inline style violates the following Content Security Policy directive 'style-src-attr 'none''. Either the 'unsafe-inline' keyword, a hash ('sha256-3Bhb8c8aYuw3UlZ3k1K7b9prDSEgW62rDHaq+g+tn1g='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not "
+      ]
+    },
+    "lottie-expression": {
+      "ok": true,
+      "note": "expression data loaded; check violations for eval",
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "sample": ""
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "console": []
+    },
+    "lottie-full": {
+      "ok": true,
+      "note": "full build plays expression-free data: 24 paths",
+      "violationCount": 0,
+      "violations": [],
+      "errors": [],
+      "external": [],
+      "console": []
+    },
+    "pixi-no-shim": {
+      "ok": false,
+      "note": "Current environment does not allow unsafe-eval, please use pixi.js/unsafe-eval module to enable support.",
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "sample": ""
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "console": []
+    },
+    "rive": {
+      "ok": false,
+      "note": "Could not load Rive WASM file from the configured WASM URL or its fallback (https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.57.1/rive_fallback.wasm).\nPossible reasons:\n- Network connection is down\n- WebAssembly is not supported in this environment\n- The WASM file is corrupted or incompatible\n\nError ",
+      "violationCount": 5,
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "wasm-eval",
+          "sample": ""
+        },
+        {
+          "directive": "script-src",
+          "blocked": "wasm-eval",
+          "sample": ""
+        },
+        {
+          "directive": "connect-src",
+          "blocked": "https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.57.1/rive_fallback.wasm",
+          "sample": ""
+        },
+        {
+          "directive": "script-src",
+          "blocked": "wasm-eval",
+          "sample": ""
+        },
+        {
+          "directive": "connect-src",
+          "blocked": "https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.57.1/rive_fallback.wasm",
+          "sample": ""
+        }
+      ],
+      "errors": [
+        "Failed to fetch"
+      ],
+      "external": [],
+      "console": [
+        "error: wasm streaming compile failed: CompileError: WebAssembly.instantiateStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: ",
+        "error: falling back to ArrayBuffer instantiation",
+        "error: failed to asynchronously prepare wasm: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"",
+        "error: Aborted(CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".)",
+        "warning: Failed to load WASM from /assets/rive-BD-1N_Hx.wasm (Aborted(CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Secu",
+        "error: Connecting to 'https://cdn.jsdelivr.net/npm/@rive-app/canvas@2.57.1/rive_fallback.wasm' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "theatre": {
+      "ok": true,
+      "note": "ready=true; sequence.position=1.25; x=5",
+      "violationCount": 0,
+      "violations": [],
+      "errors": [],
+      "external": [],
+      "console": []
+    },
+    "tone": {
+      "ok": true,
+      "note": "transport fired 0 kicks, ctx running",
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "worker-src",
+          "blocked": "blob",
+          "sample": ""
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "console": [
+        "error: Creating a worker from 'blob:http://127.0.0.1:49324/495fa231-e0dc-4785-acad-64be323fe8c2' violates the following Content Security Policy directive: \"worker-src 'none'\". The action has been blocked."
+      ]
+    },
+    "tone-worklet": {
+      "ok": true,
+      "note": "BitCrusher (AudioWorklet) constructed; see violations for blob: worklet module",
+      "violationCount": 2,
+      "violations": [
+        {
+          "directive": "worker-src",
+          "blocked": "blob",
+          "sample": ""
+        },
+        {
+          "directive": "connect-src",
+          "blocked": "blob",
+          "sample": ""
+        }
+      ],
+      "errors": [
+        "AbortError",
+        "AbortError"
+      ],
+      "external": [],
+      "console": [
+        "error: Creating a worker from 'blob:http://127.0.0.1:49324/4c95e5cc-7d4f-4873-9ccc-8a49387d1254' violates the following Content Security Policy directive: \"worker-src 'none'\". The action has been blocked.",
+        "error: Connecting to 'blob:http://127.0.0.1:49324/0b2cef32-354c-440a-b3e4-b8e5424d059a' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "error: Fetch API cannot load blob:http://127.0.0.1:49324/0b2cef32-354c-440a-b3e4-b8e5424d059a. Refused to connect because it violates the document's Content Security Policy."
+      ]
+    },
+    "tone-timeout": {
+      "ok": true,
+      "note": "timeout clock: transport fired 3 kicks in 1.3 s",
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "worker-src",
+          "blocked": "blob",
+          "sample": ""
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "console": [
+        "error: Creating a worker from 'blob:http://127.0.0.1:49324/e0c30aad-3b0b-41a0-b324-f3762ac2ac3d' violates the following Content Security Policy directive: \"worker-src 'none'\". The action has been blocked."
+      ]
+    }
+  },
+  "sizes": {
+    "01-kinetic-type": {
+      "jsGz": 28732,
+      "libGz": 21086,
+      "sharedGz": 5718,
+      "cssGz": 1619,
+      "libs": [
+        "animejs 21.1kB"
+      ],
+      "assets": []
+    },
+    "02-number-staging": {
+      "jsGz": 8878,
+      "libGz": 0,
+      "sharedGz": 5718,
+      "cssGz": 971,
+      "libs": [],
+      "assets": []
+    },
+    "03-hit-grammar": {
+      "jsGz": 9077,
+      "libGz": 0,
+      "sharedGz": 5718,
+      "cssGz": 1296,
+      "libs": [],
+      "assets": []
+    },
+    "04-mask-wipes": {
+      "jsGz": 8050,
+      "libGz": 0,
+      "sharedGz": 5718,
+      "cssGz": 1486,
+      "libs": [],
+      "assets": []
+    },
+    "05-match-cut": {
+      "jsGz": 34748,
+      "libGz": 25755,
+      "sharedGz": 5718,
+      "cssGz": 1135,
+      "libs": [
+        "framer-motion 25.3kB",
+        "motion-dom 0.4kB"
+      ],
+      "assets": []
+    },
+    "06-lettering-morph": {
+      "jsGz": 22319,
+      "libGz": 13897,
+      "sharedGz": 5718,
+      "cssGz": 971,
+      "libs": [
+        "ogl 13.9kB"
+      ],
+      "assets": []
+    },
+    "07-print-fx": {
+      "jsGz": 23435,
+      "libGz": 13897,
+      "sharedGz": 5718,
+      "cssGz": 971,
+      "libs": [
+        "ogl 13.9kB"
+      ],
+      "assets": []
+    },
+    "08-cut-paper": {
+      "jsGz": 162698,
+      "libGz": 153032,
+      "sharedGz": 5718,
+      "cssGz": 971,
+      "libs": [
+        "pixi-unsafe-eval-shim 33.4kB",
+        "eventemitter3 1.1kB",
+        "colord 3.6kB",
+        "earcut 3.1kB",
+        "pixi.js 110.7kB",
+        "ismobilejs 0.8kB",
+        "parse-svg-path 0.4kB"
+      ],
+      "assets": []
+    },
+    "09-sticker-pile": {
+      "jsGz": 35115,
+      "libGz": 26009,
+      "sharedGz": 5718,
+      "cssGz": 971,
+      "libs": [
+        "matter-js 26.0kB"
+      ],
+      "assets": []
+    },
+    "10-agent-assembly": {
+      "jsGz": 150874,
+      "libGz": 141744,
+      "sharedGz": 5718,
+      "cssGz": 1166,
+      "libs": [
+        "three 141.7kB"
+      ],
+      "assets": []
+    },
+    "11-type-flythrough": {
+      "jsGz": 155032,
+      "libGz": 141744,
+      "sharedGz": 5718,
+      "cssGz": 971,
+      "libs": [
+        "three 141.7kB"
+      ],
+      "assets": []
+    },
+    "12-lottie-rig": {
+      "jsGz": 132812,
+      "libGz": 123580,
+      "sharedGz": 5718,
+      "cssGz": 1260,
+      "libs": [
+        "lottie-web 123.6kB"
+      ],
+      "assets": []
+    },
+    "probes/anime-split-wrap": {
+      "jsGz": 22251,
+      "libGz": 21086,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "animejs 21.1kB"
+      ],
+      "assets": []
+    },
+    "probes/lottie-expression": {
+      "jsGz": 127219,
+      "libGz": 123580,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "lottie-web 123.6kB"
+      ],
+      "assets": []
+    },
+    "probes/lottie-full": {
+      "jsGz": 127180,
+      "libGz": 123580,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "lottie-web 123.6kB"
+      ],
+      "assets": []
+    },
+    "probes/pixi-no-shim": {
+      "jsGz": 154756,
+      "libGz": 153032,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "pixi.js 110.7kB",
+        "pixi-unsafe-eval-shim 33.4kB",
+        "eventemitter3 1.1kB",
+        "colord 3.6kB",
+        "earcut 3.1kB",
+        "ismobilejs 0.8kB",
+        "parse-svg-path 0.4kB"
+      ],
+      "assets": []
+    },
+    "probes/rive": {
+      "jsGz": 91984,
+      "libGz": 90461,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "rive-app-canvas 90.5kB"
+      ],
+      "assets": []
+    },
+    "probes/theatre": {
+      "jsGz": 34926,
+      "libGz": 33234,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "theatre-core 33.2kB"
+      ],
+      "assets": []
+    },
+    "probes/tone-timeout": {
+      "jsGz": 60580,
+      "libGz": 58931,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "tone 30.2kB",
+        "standardized-audio-context 26.0kB",
+        "automation-events 2.7kB"
+      ],
+      "assets": []
+    },
+    "probes/tone-worklet": {
+      "jsGz": 60523,
+      "libGz": 58931,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "tone 30.2kB",
+        "standardized-audio-context 26.0kB",
+        "automation-events 2.7kB"
+      ],
+      "assets": []
+    },
+    "probes/tone": {
+      "jsGz": 60545,
+      "libGz": 58931,
+      "sharedGz": 0,
+      "cssGz": 0,
+      "libs": [
+        "tone 30.2kB",
+        "standardized-audio-context 26.0kB",
+        "automation-events 2.7kB"
+      ],
+      "assets": []
+    }
+  }
+}

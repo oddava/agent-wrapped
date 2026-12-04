@@ -1,0 +1,48 @@
+{
+  "machine": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "cores": 16,
+    "cpuLoadPercentBefore": 100,
+    "cpuLoadPercentAfter": 69,
+    "contention": "Shared machine: other production agents were running in parallel. Expect higher MB/s on an idle machine."
+  },
+  "corpus": {
+    "bytes": 211747849,
+    "rows": 644448,
+    "textChars": 119683858,
+    "generationMs": 14677,
+    "rowShape": "claude-code-like JSONL, user string content + assistant text blocks"
+  },
+  "parseOnly": {
+    "mode": "parse-only",
+    "rows": 644448,
+    "textChars": 119683858,
+    "bytes": 211747849,
+    "ms": 6087,
+    "mbPerSec": 33.2,
+    "peakHeapMB": 127,
+    "maxRssMB": 276
+  },
+  "full": {
+    "mode": "parse+content-pass",
+    "rows": 644448,
+    "textChars": 119683858,
+    "bytes": 211747849,
+    "ms": 40625,
+    "mbPerSec": 5,
+    "peakHeapMB": 114,
+    "maxRssMB": 283,
+    "sketchEvictions": {
+      "userWords": 0,
+      "userPhrases": 131072
+    }
+  },
+  "contentPassOnly": {
+    "ms": 34538,
+    "mbPerSecOfFile": 5.8,
+    "mbPerSecOfText": 3.3
+  },
+  "note": "Each mode runs in a fresh child process. maxRssMB is the process high-water mark including the Node runtime (~40-50 MB baseline)."
+}

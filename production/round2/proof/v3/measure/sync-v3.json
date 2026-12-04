@@ -1,0 +1,405 @@
+{
+ "video": "production/round2/proof/v3/capture-1440x900.mp4",
+ "frames": 840,
+ "correlation": {
+  "perSecondPearson": 0.53,
+  "logPicture": 0.55
+ },
+ "sections": {
+  "celebration_12_5_to_16_95": 5.85,
+  "second12": 12.31,
+  "second19": 1.18,
+  "night_roll_19_0_to_20_4": 1.23,
+  "opening_0_to_2": 1.23,
+  "tease_8_25_to_9_95": 1.26,
+  "windup_before_12": 5.16,
+  "windup_before_8": 24.25
+ },
+ "hits": {
+  "h8": 64.8,
+  "h12": 401.3,
+  "h23": 107,
+  "ratio12to8": 6.19
+ },
+ "stabs": {
+  "total": 36,
+  "responded": 34,
+  "pct": 94,
+  "weak": 2,
+  "rows": [
+   {
+    "t": 0.666666667,
+    "name": "B character hit",
+    "kind": "stab",
+    "peak": 6.5,
+    "salience": 46,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 1.5,
+    "name": "C character hit",
+    "kind": "stab",
+    "peak": 7.7,
+    "salience": 63,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 2,
+    "name": "A character hit",
+    "kind": "stab",
+    "peak": 34.8,
+    "salience": 106.7,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 4,
+    "name": "A character hit",
+    "kind": "stab",
+    "peak": 114.1,
+    "salience": 185.1,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 5,
+    "name": "B character hit",
+    "kind": "stab",
+    "peak": 112.3,
+    "salience": 179.7,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 5.5,
+    "name": "C character hit",
+    "kind": "stab",
+    "peak": 15.8,
+    "salience": 8.1,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 6,
+    "name": "A character hit",
+    "kind": "stab",
+    "peak": 15.4,
+    "salience": 7.9,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 7.24,
+    "name": "pre-impact rise",
+    "kind": "stab",
+    "peak": 2.4,
+    "salience": 1,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 7.5,
+    "name": "B character hit",
+    "kind": "stab",
+    "peak": 42.1,
+    "salience": 4.8,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 7.79,
+    "name": "pre-impact stop",
+    "kind": "stop",
+    "frozenFrames": 5,
+    "motionBefore": 26.01,
+    "ok": true
+   },
+   {
+    "t": 8,
+    "name": "bar-5 hit",
+    "kind": "stab",
+    "peak": 34,
+    "salience": 4.9,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 8,
+    "name": "Ensemble character hit",
+    "kind": "stab",
+    "peak": 34,
+    "salience": 4.9,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 9.5,
+    "name": "B character hit",
+    "kind": "stab",
+    "peak": 13.6,
+    "salience": 35.7,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 10,
+    "name": "guess card",
+    "kind": "stab",
+    "peak": 16.2,
+    "salience": 14.4,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 10.87,
+    "name": "higher-card rise",
+    "kind": "stab",
+    "peak": 0.4,
+    "salience": 0.6,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 11,
+    "name": "higher 1",
+    "kind": "stab",
+    "peak": 14.7,
+    "salience": 22.4,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 11.5,
+    "name": "higher 2",
+    "kind": "stab",
+    "peak": 28,
+    "salience": 15.4,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 11.92,
+    "name": "pre-reveal stop",
+    "kind": "stop",
+    "frozenFrames": 2,
+    "motionBefore": 6.34,
+    "ok": true
+   },
+   {
+    "t": 12,
+    "name": "number reveal accent",
+    "kind": "stab",
+    "peak": 124.3,
+    "salience": 27.7,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 12,
+    "name": "Ensemble character hit",
+    "kind": "stab",
+    "peak": 124.3,
+    "salience": 27.7,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 14,
+    "name": "A character hit",
+    "kind": "stab",
+    "peak": 32.6,
+    "salience": 7.9,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 16,
+    "name": "B character hit",
+    "kind": "stab",
+    "peak": 15.8,
+    "salience": 3,
+    "ok": false,
+    "weak": true
+   },
+   {
+    "t": 16.965,
+    "name": "punchline breath",
+    "kind": "stop",
+    "frozenFrames": 4,
+    "motionBefore": 2.4,
+    "ok": true
+   },
+   {
+    "t": 17,
+    "name": "punchline accent",
+    "kind": "stab",
+    "peak": 3.6,
+    "salience": 6.9,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 17.61,
+    "name": "night pickup",
+    "kind": "stab",
+    "peak": 0.5,
+    "salience": 1,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 17.975,
+    "name": "switch breath",
+    "kind": "stop",
+    "frozenFrames": 2,
+    "motionBefore": 0.57,
+    "ok": true
+   },
+   {
+    "t": 18,
+    "name": "transition switch-up",
+    "kind": "stab",
+    "peak": 51,
+    "salience": 129.6,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 18,
+    "name": "C character hit",
+    "kind": "stab",
+    "peak": 51,
+    "salience": 129.6,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 21,
+    "name": "B character hit",
+    "kind": "stab",
+    "peak": 9.3,
+    "salience": 17.7,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 22,
+    "name": "clock tick",
+    "kind": "stab",
+    "peak": 8.3,
+    "salience": 9.7,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 22.5,
+    "name": "clock tick",
+    "kind": "stab",
+    "peak": 5.5,
+    "salience": 5,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 22.833333333,
+    "name": "clock tick",
+    "kind": "stab",
+    "peak": 7.5,
+    "salience": 3.5,
+    "ok": false,
+    "weak": true
+   },
+   {
+    "t": 22.942,
+    "name": "clock catch",
+    "kind": "stop",
+    "frozenFrames": 2,
+    "motionBefore": 2.33,
+    "ok": true
+   },
+   {
+    "t": 23,
+    "name": "cliffhanger accent",
+    "kind": "stab",
+    "peak": 49.7,
+    "salience": 44.8,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 23,
+    "name": "B character hit",
+    "kind": "stab",
+    "peak": 49.7,
+    "salience": 44.8,
+    "ok": true,
+    "weak": false
+   },
+   {
+    "t": 24,
+    "name": "next chapter / optional tail",
+    "kind": "stab",
+    "peak": 29.6,
+    "salience": 95.2,
+    "ok": true,
+    "weak": false
+   }
+  ]
+ },
+ "perSecond": {
+  "picture": [
+   0.58,
+   1.88,
+   2.74,
+   5.24,
+   4.41,
+   5.24,
+   5.75,
+   14.18,
+   2.72,
+   1.74,
+   1.18,
+   7.52,
+   12.31,
+   7.96,
+   5.18,
+   6.27,
+   4.94,
+   2.23,
+   4.67,
+   1.18,
+   1.46,
+   1.72,
+   3.28,
+   3.52
+  ],
+  "audio": [
+   0.174,
+   0.164,
+   0.15,
+   0.119,
+   0.198,
+   0.22,
+   0.2,
+   0.179,
+   0.114,
+   0.054,
+   0.037,
+   0.104,
+   0.308,
+   0.304,
+   0.299,
+   0.3,
+   0.298,
+   0.076,
+   0.174,
+   0.095,
+   0.149,
+   0.143,
+   0.071,
+   0.067
+  ]
+ }
+}

@@ -6,3 +6,22 @@ Thumbs.db
 .playwright-artifacts/
 test-results/
 coverage/
+
+# Studio renders, captures and scratch media: kept on disk, not in git.
+# The film's shipped score (production/round2/music/adaptive/**/*.ogg) stays tracked.
+production/**/*.mp4
+production/**/*.webm
+production/**/*.wav
+production/**/*.flac
+production/**/*.png
+production/**/*.jpg
+production/**/*.zip
+production/**/*.gz
+prototypes/**/*.mp4
+prototypes/**/*.webm
+prototypes/**/*.wav
+prototypes/**/*.flac
+prototypes/**/*.png
+prototypes/**/*.jpg
+prototypes/**/*.zip
+prototypes/**/*.gz

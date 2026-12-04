@@ -1,0 +1,3 @@
+desktop {"general":{"maxFlashesIn1s":23,"at":19},"red":{"maxFlashesIn1s":0,"at":0},"eventsPerSecond":{"2":1,"4":1,"8":1,"10":2,"11":2,"12":3,"17":1,"18":1,"19":52,"20":2,"21":5,"22":7,"23":2}}
+portrait {"general":{"maxFlashesIn1s":1,"at":2.017},"red":{"maxFlashesIn1s":0,"at":0},"eventsPerSecond":{"2":4,"8":1,"12":4,"16":1,"18":1,"23":2}}
+reduced {"general":{"maxFlashesIn1s":1,"at":2.6},"red":{"maxFlashesIn1s":0,"at":0},"eventsPerSecond":{"2":1,"3":1,"4":1,"6":1,"8":1,"10":1,"11":2,"12":1,"17":1,"18":1,"19":1,"22":3}}

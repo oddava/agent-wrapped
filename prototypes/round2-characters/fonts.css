@@ -1,0 +1,10 @@
+@font-face { font-family: 'Dela'; src: url('./fonts/DelaGothicOne-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Archivo'; src: url('./fonts/Archivo-VF.ttf') format('truetype'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+@font-face { font-family: 'Martian'; src: url('./fonts/MartianMono-VF.ttf') format('truetype'); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: block; }
+@font-face { font-family: 'DotGothic'; src: url('./fonts/DotGothic16-Regular.ttf') format('truetype'); font-display: block; }
+html, body { margin: 0; padding: 0; background: #222; }
+#stage { position: relative; overflow: hidden; }
+#stage svg { display: block; }
+.mb-multiply { mix-blend-mode: multiply; }
+.mb-screen { mix-blend-mode: screen; }
+.mb-overlay { mix-blend-mode: overlay; }

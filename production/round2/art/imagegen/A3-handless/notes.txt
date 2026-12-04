@@ -1,0 +1,19 @@
+Coauthored 2026 OVERPRINT — A3 handless animation plates
+Built-in OpenAI image_gen, 2026-12-03. Model identifier unavailable.
+Each final is a 2048 × 2048 PNG with only pure #000 and #FFF. Pillow resized and repositioned the art on white, then used a luminance threshold of 128. Exact tool outputs are saved as corresponding *-orig.png files.
+All clocks were checked for the original pose, vibration strokes, lifted right foot, twelve ticks, and a clean center. All hands were checked for a single upright silhouette, an open pivot, and matching dry-brush texture.
+Hand plate pivots are at x=1024, y=1024 in canvas coordinates (50%, 50%). Align that point to the dial pivot below. Hour and minute hands are sized to reach approximately 205 px and 295 px from the pivot, respectively, so they can use the same placement scale. Composite black ink via multiply or a luminance mask.
+
+clock-v1.png — source 1254 × 1254, final 2048 × 2048, minimum margin 8.3%, dial pivot (1035.9, 1082.5), twelve o’clock axis -3.8° from image-up (clockwise positive).
+clock-v2.png — source 1254 × 1254, final 2048 × 2048, minimum margin 8.3%, dial pivot (1036.3, 1082.2), twelve o’clock axis -3.7° from image-up (clockwise positive).
+clock-v3.png — source 1254 × 1254, final 2048 × 2048, minimum margin 8.3%, dial pivot (1036.5, 1082.0), twelve o’clock axis -3.7° from image-up (clockwise positive).
+hand-hour-v1.png — source 1254 × 1254, final 2048 × 2048, minimum margin 40.0%, pivot (1024, 1024), pivot-hole bounds (1008, 1008, 1040, 1040), pivot-to-tip 205 px.
+hand-hour-v2.png — source 1254 × 1254, final 2048 × 2048, minimum margin 40.0%, pivot (1024, 1024), pivot-hole bounds (1007, 1006, 1041, 1042), pivot-to-tip 205 px.
+hand-hour-v3.png — source 1254 × 1254, final 2048 × 2048, minimum margin 40.0%, pivot (1024, 1024), pivot-hole bounds (1006, 1006, 1042, 1042), pivot-to-tip 205 px.
+hand-minute-v1.png — source 1254 × 1254, final 2048 × 2048, minimum margin 35.7%, pivot (1024, 1024), pivot-hole bounds (1012, 1012, 1036, 1036), pivot-to-tip 293 px.
+hand-minute-v2.png — source 1254 × 1254, final 2048 × 2048, minimum margin 35.7%, pivot (1024, 1024), pivot-hole bounds (1010, 1010, 1038, 1038), pivot-to-tip 292 px.
+hand-minute-v3.png — source 1254 × 1254, final 2048 × 2048, minimum margin 35.7%, pivot (1024, 1024), pivot-hole bounds (1011, 1011, 1037, 1037), pivot-to-tip 293 px.
+
+Best clock: clock-v2.png, closest silhouette to A3/v3 outside the removed hands, measured on the raw edits. The three clock edits are visually near-identical because they closely follow the same reference.
+Best hand pairing: hand-hour-v1.png and hand-minute-v1.png. The compact arrow and narrow needle read separately at dial scale, and their ink texture matches the clock.
+Retries: 0. The tool returned smaller source rasters and faint off-white backgrounds. Final plates were scaled to the requested canvas, normalized for placement, and thresholded. The clock art was inset to meet the 8% requirement.

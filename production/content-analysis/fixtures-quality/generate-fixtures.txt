@@ -1,0 +1,20 @@
+night-owl
+  insights 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 18, 20, 21, 22, 25, 26, 27, 28
+  lexicon please 66, thanks 17, sorry-user 19, swear-mild 30, swear-strong 22, why 63, again-still 74, not-working 39, exasperation 10, praise 6, instruction 91, go-on 198, undo 20, agent-agree 262, agent-sorry 72, agent-confident 133, agent-narration 166, agent-praise 85
+  phrases amber build | replay hangs | amber build logs | parser failing | amber image | replay hangs at midnight | amber build loads | the test suite | rerun the replay | interrupted build | the old log | the second pass | rerun the amber build | amber build with logs | amber build is reproducible | amber build crashed | amber build is red | replay hang at midnight
+partial
+  insights 1, 3, 16, 18, 21, 25, 26
+  lexicon please 13, thanks 8, why 4, again-still 5, not-working 6, go-on 10, undo 3, agent-agree 66, agent-narration 26, agent-praise 7
+  phrases quiet branch
+polyglot
+  insights 1, 3, 4, 8, 9, 10, 11, 16, 17, 18, 21, 24, 25, 26, 27
+  lexicon please 27, thanks 9, why 8, instruction 30, go-on 37, agent-agree 110, agent-confident 106, agent-narration 74, agent-praise 143
+  phrases rainbow parser | rainbow parser output | rainbow parser keeps spaces | проверь этот пример | rainbow parser drop accents
+specialist
+  insights 1, 4, 7, 8, 10, 12, 16, 18, 21, 25, 26, 27
+  lexicon please 1, why 8, again-still 12, not-working 10, instruction 38, go-on 70, undo 17, agent-agree 126, agent-confident 157, agent-narration 33
+  phrases dependency boundary | dependency boundary holds | previous rewrite | dependency boundary is explicit
+starter
+  insights 25, 26
+  lexicon please 2, thanks 1
+  phrases tiny preview

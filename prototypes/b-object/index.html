@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coauthored 2026 · The Loom</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <main id="wrap">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <section id="cap" aria-live="polite">
+      <p class="kicker"></p>
+      <h1 class="line"></h1>
+      <p class="sub"></p>
+      <div class="extra"></div>
+    </section>
+    <nav id="hud" aria-label="Playback">
+      <ol id="ticks"></ol>
+      <p id="hint"><span>→ / space</span> next <span>←</span> back <span>m</span> <b id="snd">sound off</b></p>
+    </nav>
+    <nav id="profiles" aria-label="Demo profiles"></nav>
+    <p id="alt" class="visually-hidden"></p>
+  </main>
+</body>
+</html>

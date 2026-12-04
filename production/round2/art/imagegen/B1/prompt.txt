@@ -1,0 +1,114 @@
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B1
+A hooded conductor seen directly from behind at hip height, both arms raised, with the baton in the right hand. Figure occupies the lower-left third and is intentionally cropped at the hip. Exactly nine rectangular floating panels arranged in a loose 3 × 3 arc suggest the orchestra sections. Each is a single flat palette-color block and has no UI or text. Panels occupy the upper two-thirds. Dramatic upward perspective with ink speed lines behind the raised arms. White ground. 3072 × 1728 landscape (16:9).
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+--- v1, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B1
+A hooded conductor seen directly from behind at hip height, both arms raised, with the baton in the right hand. Figure occupies the lower-left third and is intentionally cropped at the hip. Exactly nine rectangular floating panels arranged in a loose 3 × 3 arc suggest the orchestra sections. Each is a single flat palette-color block and has no UI or text. Panels occupy the upper two-thirds. Dramatic upward perspective with ink speed lines behind the raised arms. White ground. 3072 × 1728 landscape (16:9).
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Apply these as exact, opaque sRGB flat fills: (255,43,28), (255,210,31), (14,14,16), (255,255,255), (91,33,255). No interstitial values, tint, fine grain, gradients, transparency, edge feathering, or JPEG-style blending. Draw as a five-ink spot-colour separation. Use ink black for each shadow. Keep the nine panels and all of the baton in the central 84% of the canvas. Only the figure's hip may crop, at the bottom. Keep the speed lines behind the arms, inside the margins.
+
+--- v1, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B1
+A hooded conductor seen directly from behind at hip height, both arms raised, with the baton in the right hand. Figure occupies the lower-left third and is intentionally cropped at the hip. Exactly nine rectangular floating panels arranged in a loose 3 × 3 arc suggest the orchestra sections. Each is a single flat palette-color block and has no UI or text. Panels occupy the upper two-thirds. Dramatic upward perspective with ink speed lines behind the raised arms. White ground. 3072 × 1728 landscape (16:9).
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Render in the visual language of a five-color indexed raster with very crisp hard ink edges and utterly uniform fills. The five sRGB triples are 255 43 28 / 255 210 31 / 14 14 16 / 255 255 255 / 91 33 255. All four corners are exactly white. Limit shadow and lines to the permitted ink black. Keep the nine floating panel blocks and the whole baton fully visible. Keep at least 9% clearance at the top and side edges, except the lower-left hip crop may extend to the bottom. Confine speed lines to the immediate space behind the arms and within those margins.
+
+--- v2, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B1
+A hooded conductor seen directly from behind at hip height, both arms raised, with the baton in the right hand. Figure occupies the lower-left third and is intentionally cropped at the hip. Exactly nine rectangular floating panels arranged in a loose 3 × 3 arc suggest the orchestra sections. Each is a single flat palette-color block and has no UI or text. Panels occupy the upper two-thirds. Dramatic upward perspective with ink speed lines behind the raised arms. White ground. 3072 × 1728 landscape (16:9).
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Apply these as exact, opaque sRGB flat fills: (255,43,28), (255,210,31), (14,14,16), (255,255,255), (91,33,255). No interstitial values, tint, fine grain, gradients, transparency, edge feathering, or JPEG-style blending. Draw as a five-ink spot-colour separation. Use ink black for each shadow. Keep the nine panels and all of the baton in the central 84% of the canvas. Only the figure's hip may crop, at the bottom. Keep the speed lines behind the arms, inside the margins.
+
+--- v2, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B1
+A hooded conductor seen directly from behind at hip height, both arms raised, with the baton in the right hand. Figure occupies the lower-left third and is intentionally cropped at the hip. Exactly nine rectangular floating panels arranged in a loose 3 × 3 arc suggest the orchestra sections. Each is a single flat palette-color block and has no UI or text. Panels occupy the upper two-thirds. Dramatic upward perspective with ink speed lines behind the raised arms. White ground. 3072 × 1728 landscape (16:9).
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Render in the visual language of a five-color indexed raster with very crisp hard ink edges and utterly uniform fills. The five sRGB triples are 255 43 28 / 255 210 31 / 14 14 16 / 255 255 255 / 91 33 255. All four corners are exactly white. Limit shadow and lines to the permitted ink black. Keep the nine floating panel blocks and the whole baton fully visible. Keep at least 9% clearance at the top and side edges, except the lower-left hip crop may extend to the bottom. Confine speed lines to the immediate space behind the arms and within those margins.
+
+--- v3, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B1
+A hooded conductor seen directly from behind at hip height, both arms raised, with the baton in the right hand. Figure occupies the lower-left third and is intentionally cropped at the hip. Exactly nine rectangular floating panels arranged in a loose 3 × 3 arc suggest the orchestra sections. Each is a single flat palette-color block and has no UI or text. Panels occupy the upper two-thirds. Dramatic upward perspective with ink speed lines behind the raised arms. White ground. 3072 × 1728 landscape (16:9).
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Apply these as exact, opaque sRGB flat fills: (255,43,28), (255,210,31), (14,14,16), (255,255,255), (91,33,255). No interstitial values, tint, fine grain, gradients, transparency, edge feathering, or JPEG-style blending. Draw as a five-ink spot-colour separation. Use ink black for each shadow. Keep the nine panels and all of the baton in the central 84% of the canvas. Only the figure's hip may crop, at the bottom. Keep the speed lines behind the arms, inside the margins.
+
+--- v3, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B1
+A hooded conductor seen directly from behind at hip height, both arms raised, with the baton in the right hand. Figure occupies the lower-left third and is intentionally cropped at the hip. Exactly nine rectangular floating panels arranged in a loose 3 × 3 arc suggest the orchestra sections. Each is a single flat palette-color block and has no UI or text. Panels occupy the upper two-thirds. Dramatic upward perspective with ink speed lines behind the raised arms. White ground. 3072 × 1728 landscape (16:9).
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Render in the visual language of a five-color indexed raster with very crisp hard ink edges and utterly uniform fills. The five sRGB triples are 255 43 28 / 255 210 31 / 14 14 16 / 255 255 255 / 91 33 255. All four corners are exactly white. Limit shadow and lines to the permitted ink black. Keep the nine floating panel blocks and the whole baton fully visible. Keep at least 9% clearance at the top and side edges, except the lower-left hip crop may extend to the bottom. Confine speed lines to the immediate space behind the arms and within those margins.

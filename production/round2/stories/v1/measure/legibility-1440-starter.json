@@ -1,0 +1,64 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=starter",
+ "frames": 1104,
+ "heldFrames": 677,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "quiz: key0",
+   24
+  ],
+  [
+   "quiz: key1",
+   24
+  ],
+  [
+   "quiz: key2",
+   24
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   27
+  ],
+  [
+   "summary: Nov 18 – Nov 29",
+   42
+  ],
+  [
+   "quiz: 1 h?",
+   53.6
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "quiz: key0",
+   24
+  ],
+  [
+   "quiz: key1",
+   24
+  ],
+  [
+   "quiz: key2",
+   24
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   27
+  ],
+  [
+   "summary: Nov 18 – Nov 29",
+   42
+  ],
+  [
+   "quiz: 1 h?",
+   53.6
+  ]
+ ]
+}

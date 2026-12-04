@@ -1,0 +1,125 @@
+{
+ "layout": "390x844",
+ "query": "fixture=polyglot",
+ "frames": 2122,
+ "heldFrames": 1386,
+ "overlapFrames": 109,
+ "heldOverlapFrames": 84,
+ "clippedFrames": 459,
+ "heldClippedFrames": 394,
+ "overlaps": [
+  {
+   "pair": "identity/: Twilight × Nomad",
+   "from": 1.52,
+   "to": 8.72,
+   "frames": 109,
+   "held": false
+  }
+ ],
+ "clipped": [
+  {
+   "text": "harnesses/: of prompts",
+   "from": 0.45,
+   "to": 9.92,
+   "frames": 143,
+   "held": false,
+   "box": [
+    283,
+    215,
+    396,
+    227
+   ]
+  },
+  {
+   "text": "crew/: 36%",
+   "from": 1.05,
+   "to": 9.25,
+   "frames": 124,
+   "held": false,
+   "box": [
+    361,
+    280,
+    426,
+    296
+   ]
+  },
+  {
+   "text": "pilot/: calls before you",
+   "from": 1.38,
+   "to": 7.72,
+   "frames": 96,
+   "held": false,
+   "box": [
+    17,
+    842,
+    258,
+    860
+   ]
+  },
+  {
+   "text": "pilot/: stepped back in.",
+   "from": 1.38,
+   "to": 7.72,
+   "frames": 96,
+   "held": false,
+   "box": [
+    17,
+    872,
+    267,
+    889
+   ]
+  }
+ ],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: TODO planned",
+   15.3
+  ],
+  [
+   "crew: CURL researched",
+   15.3
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   14.4
+  ],
+  [
+   "crew: BASH executed",
+   15.3
+  ],
+  [
+   "crew: GREP investigated",
+   15.3
+  ],
+  [
+   "crew: PATCH modified",
+   15.3
+  ],
+  [
+   "crew: TODO planned",
+   15.3
+  ],
+  [
+   "crew: CURL researched",
+   15.3
+  ]
+ ]
+}

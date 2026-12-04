@@ -1,0 +1,114 @@
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B2
+A single chunky keyboard keycap, with a bold uppercase “Y” legend, mid-press and submerged 20% into its switch, with a comic impact star behind it. Front three-quarter view, keycap occupies 60% of the frame. Isolated on pure paper white. “Y” is the sole allowed glyph. Square 2048 × 2048.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+--- v1, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B2
+A single chunky keyboard keycap, with a bold uppercase “Y” legend, mid-press and submerged 20% into its switch, with a comic impact star behind it. Front three-quarter view, keycap occupies 60% of the frame. Isolated on pure paper white. “Y” is the sole allowed glyph. Square 2048 × 2048.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Apply these as exact, opaque sRGB flat fills: (255,43,28), (255,210,31), (14,14,16), (255,255,255), (91,33,255). No interstitial values, tint, fine grain, gradients, transparency, edge feathering, or JPEG-style blending. Draw as a five-ink spot-colour separation. Use ink black for each shadow. Keep the entire key, switch and star inside a 10% paper-white keep-out around every edge. Mark the key only with one uppercase Y.
+
+--- v1, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B2
+A single chunky keyboard keycap, with a bold uppercase “Y” legend, mid-press and submerged 20% into its switch, with a comic impact star behind it. Front three-quarter view, keycap occupies 60% of the frame. Isolated on pure paper white. “Y” is the sole allowed glyph. Square 2048 × 2048.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Exact five-color indexed-raster appearance, with perfectly uniform unblended fields. All untouched areas must be RGB 255 255 255. The only other pixel values are RGB 255 43 28, 255 210 31, 14 14 16 and 91 33 255. Use a single solid black shadow step on each form. No intermediate shades anywhere. Press the keycap twenty percent into the switch so the base of the cap overlaps the switch instead of floating. Put the key, base and star inside the central 74%. Only uppercase Y.
+
+--- v2, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B2
+A single chunky keyboard keycap, with a bold uppercase “Y” legend, mid-press and submerged 20% into its switch, with a comic impact star behind it. Front three-quarter view, keycap occupies 60% of the frame. Isolated on pure paper white. “Y” is the sole allowed glyph. Square 2048 × 2048.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Apply these as exact, opaque sRGB flat fills: (255,43,28), (255,210,31), (14,14,16), (255,255,255), (91,33,255). No interstitial values, tint, fine grain, gradients, transparency, edge feathering, or JPEG-style blending. Draw as a five-ink spot-colour separation. Use ink black for each shadow. Keep the entire key, switch and star inside a 10% paper-white keep-out around every edge. Mark the key only with one uppercase Y.
+
+--- v2, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B2
+A single chunky keyboard keycap, with a bold uppercase “Y” legend, mid-press and submerged 20% into its switch, with a comic impact star behind it. Front three-quarter view, keycap occupies 60% of the frame. Isolated on pure paper white. “Y” is the sole allowed glyph. Square 2048 × 2048.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Exact five-color indexed-raster appearance, with perfectly uniform unblended fields. All untouched areas must be RGB 255 255 255. The only other pixel values are RGB 255 43 28, 255 210 31, 14 14 16 and 91 33 255. Use a single solid black shadow step on each form. No intermediate shades anywhere. Press the keycap twenty percent into the switch so the base of the cap overlaps the switch instead of floating. Put the key, base and star inside the central 74%. Only uppercase Y.
+
+--- v3, retry 1 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B2
+A single chunky keyboard keycap, with a bold uppercase “Y” legend, mid-press and submerged 20% into its switch, with a comic impact star behind it. Front three-quarter view, keycap occupies 60% of the frame. Isolated on pure paper white. “Y” is the sole allowed glyph. Square 2048 × 2048.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Apply these as exact, opaque sRGB flat fills: (255,43,28), (255,210,31), (14,14,16), (255,255,255), (91,33,255). No interstitial values, tint, fine grain, gradients, transparency, edge feathering, or JPEG-style blending. Draw as a five-ink spot-colour separation. Use ink black for each shadow. Keep the entire key, switch and star inside a 10% paper-white keep-out around every edge. Mark the key only with one uppercase Y.
+
+--- v3, retry 2 exact prompt ---
+
+Generate exactly one finished image, one variant of the Coauthored 2026 CO-OP key art. Use the same drawing hand throughout the batch. Do not depict any instructions or surrounding layout.
+
+Rules for batch 2 differ: **cel-shaded flat colour allowed**, but ONLY from this palette: signal red #FF2B1C, sun yellow #FFD21F, ink black #0E0E10, paper white #FFFFFF, ultraviolet #5B21FF. Hard 2-step cel shading (base + one shadow tone, shadow = base darkened, no gradients), 6–10 px black ink outline at 2048 px, no glow, no lens flare, no 3D render sheen, no text.
+3. **Isolated subject**, generous white margin (≥ 8 % each side), so it can be die-cut as a sticker or dropped onto a flood colour.
+5. **Size:** 2048 × 2048 PNG unless stated. Deliver 3 variants per request; we pick one.
+6. **Legal:** must be generated fresh (no style-of named living artists), usable commercially, redistributable as part of an MIT npm package. Record the model, date and prompt in `production/round2/art/PROVENANCE.md`.
+Use only the five exact RGB colors listed above for every pixel. Use an existing darker palette swatch, including the designated ink black when necessary, for the single hard-edged shadow. Use a consistent, confident cel-animation drawing hand with exaggerated proportions. No mascot, robot, eyes, signatures, logos, frame or watermark.
+
+Request B2
+A single chunky keyboard keycap, with a bold uppercase “Y” legend, mid-press and submerged 20% into its switch, with a comic impact star behind it. Front three-quarter view, keycap occupies 60% of the frame. Isolated on pure paper white. “Y” is the sole allowed glyph. Square 2048 × 2048.
+
+Produce artwork only. The request’s specified crop, glyph, medium, and size take precedence where applicable. The output is one image, not a triptych or a set of options.
+
+Exact five-color indexed-raster appearance, with perfectly uniform unblended fields. All untouched areas must be RGB 255 255 255. The only other pixel values are RGB 255 43 28, 255 210 31, 14 14 16 and 91 33 255. Use a single solid black shadow step on each form. No intermediate shades anywhere. Press the keycap twenty percent into the switch so the base of the cap overlaps the switch instead of floating. Put the key, base and star inside the central 74%. Only uppercase Y.

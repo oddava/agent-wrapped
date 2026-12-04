@@ -1,0 +1,393 @@
+{
+  "bpm": 180,
+  "sampleRate": 48000,
+  "barSamples": 64000,
+  "sections": {
+    "intro": {
+      "bars": 16,
+      "stems": {
+        "drums": "intro-drums.ogg",
+        "bass": "intro-bass.ogg",
+        "harmony": "intro-harmony.ogg",
+        "lead": "intro-lead.ogg"
+      },
+      "loopStartSample": 2048,
+      "loopEndSample": 1026048
+    },
+    "groove": {
+      "bars": 16,
+      "stems": {
+        "drums": "groove-drums.ogg",
+        "bass": "groove-bass.ogg",
+        "harmony": "groove-harmony.ogg",
+        "lead": "groove-lead.ogg"
+      },
+      "loopStartSample": 2048,
+      "loopEndSample": 1026048
+    },
+    "tension": {
+      "bars": 16,
+      "stems": {
+        "drums": "tension-drums.ogg",
+        "bass": "tension-bass.ogg",
+        "harmony": "tension-harmony.ogg",
+        "lead": "tension-lead.ogg"
+      },
+      "loopStartSample": 2048,
+      "loopEndSample": 1026048
+    },
+    "chorus": {
+      "bars": 16,
+      "stems": {
+        "drums": "chorus-drums.ogg",
+        "bass": "chorus-bass.ogg",
+        "harmony": "chorus-harmony.ogg",
+        "lead": "chorus-lead.ogg"
+      },
+      "loopStartSample": 2048,
+      "loopEndSample": 1026048
+    },
+    "night": {
+      "bars": 16,
+      "stems": {
+        "drums": "night-drums.ogg",
+        "bass": "night-bass.ogg",
+        "harmony": "night-harmony.ogg",
+        "lead": "night-lead.ogg"
+      },
+      "loopStartSample": 2048,
+      "loopEndSample": 1026048
+    }
+  },
+  "slides": {
+    "compact": {
+      "section": "intro",
+      "layers": {
+        "drums": 0.74,
+        "bass": 0.95,
+        "harmony": 1,
+        "lead": 0.85
+      },
+      "accent": null
+    },
+    "ourturn": {
+      "section": "intro",
+      "layers": {
+        "drums": 0.91,
+        "bass": 0.98,
+        "harmony": 1,
+        "lead": 0.94
+      },
+      "accent": "ourturn"
+    },
+    "summary": {
+      "section": "intro",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.98,
+        "lead": 0.92
+      },
+      "accent": "stomp"
+    },
+    "harnesses": {
+      "section": "groove",
+      "layers": {
+        "drums": 0.86,
+        "bass": 0.94,
+        "harmony": 1,
+        "lead": 0.79
+      },
+      "accent": null
+    },
+    "quiz": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.87,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.44
+      },
+      "accent": null
+    },
+    "reveal": {
+      "section": "chorus",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      },
+      "accent": "reveal"
+    },
+    "soclose": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.69,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.16
+      },
+      "accent": null
+    },
+    "crew": {
+      "section": "groove",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.95,
+        "lead": 0.92
+      },
+      "accent": null
+    },
+    "orchestra": {
+      "section": "groove",
+      "layers": {
+        "drums": 1,
+        "bass": 0.98,
+        "harmony": 0.97,
+        "lead": 1
+      },
+      "accent": null
+    },
+    "pilot": {
+      "section": "groove",
+      "layers": {
+        "drums": 0.86,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.78
+      },
+      "accent": null
+    },
+    "bounce": {
+      "section": "groove",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 0.96,
+        "lead": 0.78
+      },
+      "accent": null
+    },
+    "mainevent": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.88,
+        "bass": 0.97,
+        "harmony": 1,
+        "lead": 0.66
+      },
+      "accent": null
+    },
+    "nightshift": {
+      "section": "night",
+      "layers": {
+        "drums": 0.9,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.82
+      },
+      "accent": null
+    },
+    "night": {
+      "section": "night",
+      "layers": {
+        "drums": 0.93,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.86
+      },
+      "accent": null
+    },
+    "talk": {
+      "section": "night",
+      "layers": {
+        "drums": 0.85,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.54
+      },
+      "accent": null
+    },
+    "identity": {
+      "section": "chorus",
+      "layers": {
+        "drums": 1,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 1
+      },
+      "accent": null
+    },
+    "share": {
+      "section": "chorus",
+      "layers": {
+        "drums": 0.87,
+        "bass": 0.96,
+        "harmony": 1,
+        "lead": 0.87
+      },
+      "accent": null
+    },
+    "phrases": {
+      "section": "groove",
+      "layers": {
+        "drums": 0.59,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.29
+      },
+      "accent": null
+    },
+    "c0": {
+      "section": "groove",
+      "layers": {
+        "drums": 0.7,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.42
+      },
+      "accent": null
+    },
+    "c1": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.63,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.19
+      },
+      "accent": null
+    },
+    "c1b": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.63,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.19
+      },
+      "accent": null
+    },
+    "c2": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.47,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.08
+      },
+      "accent": null
+    },
+    "c3": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.62,
+        "bass": 0.99,
+        "harmony": 1,
+        "lead": 0.33
+      },
+      "accent": null
+    },
+    "c4": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.6,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.13
+      },
+      "accent": null
+    },
+    "c5": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.68,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.14
+      },
+      "accent": null
+    },
+    "c6": {
+      "section": "tension",
+      "layers": {
+        "drums": 0.49,
+        "bass": 1,
+        "harmony": 1,
+        "lead": 0.1
+      },
+      "accent": null
+    }
+  },
+  "fills": {
+    "intro": "fills/intro.ogg",
+    "groove": "fills/groove.ogg",
+    "tension": "fills/tension.ogg",
+    "chorus": "fills/chorus.ogg",
+    "night": "fills/night.ogg"
+  },
+  "oneshots": {
+    "ourturn": {
+      "file": "oneshots/ourturn.ogg",
+      "hitSample": 0
+    },
+    "stomp": {
+      "file": "oneshots/stomp.ogg",
+      "hitSample": 0
+    },
+    "guess-low": {
+      "file": "oneshots/guess-low.ogg",
+      "hitSample": 0
+    },
+    "guess-high": {
+      "file": "oneshots/guess-high.ogg",
+      "hitSample": 0
+    },
+    "higher": {
+      "file": "oneshots/higher.ogg",
+      "hitSample": 0
+    },
+    "reveal": {
+      "file": "oneshots/reveal.ogg",
+      "hitSample": 0
+    },
+    "soclose": {
+      "file": "oneshots/soclose.ogg",
+      "hitSample": 0
+    },
+    "shutter": {
+      "file": "oneshots/shutter.ogg",
+      "hitSample": 0
+    },
+    "stinger": {
+      "file": "oneshots/stinger.ogg",
+      "hitSample": 0
+    },
+    "identity": {
+      "file": "oneshots/identity.ogg",
+      "hitSample": 0
+    },
+    "dialogue-card": {
+      "file": "oneshots/dialogue-card.ogg",
+      "hitSample": 0
+    },
+    "ledger-tick": {
+      "file": "oneshots/ledger-tick.ogg",
+      "hitSample": 0
+    },
+    "jar-coin": {
+      "file": "oneshots/jar-coin.ogg",
+      "hitSample": 0
+    },
+    "review-split": {
+      "file": "oneshots/review-split.ogg",
+      "hitSample": 0
+    },
+    "why-clock": {
+      "file": "oneshots/why-clock.ogg",
+      "hitSample": 0
+    }
+  }
+}

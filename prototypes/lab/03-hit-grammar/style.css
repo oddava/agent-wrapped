@@ -1,0 +1,10 @@
+.hg-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hg-svg text { font-family: 'Anybody', sans-serif; font-weight: 900; }
+.hg-svg .is-impact .hg-fill { fill: #F3EEE3; }
+.hg-svg .is-impact .hg-ink { fill: #141217; }
+.hg-svg .is-impact .hg-text { fill: #141217; }
+.hg-svg .is-impact .hg-shadow { fill: #F3EEE3; }
+.hg-cap { position: absolute; left: 24px; top: 20px; display: flex; gap: 6px; flex-wrap: wrap; font: 800 13px/1 'Anybody', sans-serif; letter-spacing: .04em; z-index: 3; }
+.hg-cap span { padding: 6px 9px 5px; border: 2px solid currentColor; opacity: .25; }
+.hg-cap { color: var(--fg); }
+.hg-cap span.is-on { opacity: 1; background: var(--fg); color: var(--bg); }

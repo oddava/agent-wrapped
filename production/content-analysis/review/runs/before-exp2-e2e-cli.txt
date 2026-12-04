@@ -1,0 +1,15 @@
+confirm only: status 0 content key: false
+confirm + confirm-content (no --content): content key: false
+--content without --confirm-content (non-TTY): status 1 "Word counting requires --content --confirm-content in a non-interactive run."
+default export (--content)                   leaks: none
+export --include-private-phrases             leaks: windowsPathProject
+stderr notice: "Counting words…\nJSON includes word counts and local phrase candidates."
+exported private terms: this key | use this key | for staging | bnmrtyui for staging | as deploy | with password | login as deploy | deploy with password | as deploy with password | the failing | fix the failing | quokka billing | billing src | quokka billing src
+receipt.content.rawBytesPersisted in that same export: 0
+
+non-content fields that differ between content off and on: 3
+   report.generatedAtIso: "2026-12-04T10:34:13.811Z" -> "2026-12-04T10:34:16.877Z"
+   report.mainEvent.cvrTranscript.3.entry: "What happened? We genuinely don't know. We didn't look." -> "What happened? We genuinely don't know. We only counted."
+   report.mainEvent.punchline: "What happened? We genuinely don't know. We didn't look." -> "What happened? We genuinely don't know. We only counted."
+
+temp dir after runs (should be empty): []

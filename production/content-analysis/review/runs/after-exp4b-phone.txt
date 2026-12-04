@@ -1,0 +1,4 @@
+digits30+a           per 8KB line     4 ms | per 256KB message    104 ms | messages to hit 180 s ≈ 1723
+digits58+a           per 8KB line     1 ms | per 256KB message     86 ms | messages to hit 180 s ≈ 2097
+spaced (1) groups    per 8KB line     2 ms | per 256KB message     20 ms | messages to hit 180 s ≈ 9098
+dotted groups        per 8KB line     3 ms | per 256KB message    105 ms | messages to hit 180 s ≈ 1720

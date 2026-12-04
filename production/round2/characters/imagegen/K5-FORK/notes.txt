@@ -1,0 +1,17 @@
+K5-FORK
+Date: 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable)
+Operator pick: v3.png
+All retained source PNGs are unmodified. Colour values were sampled from the source. Unresolved constraints are listed below.
+
+v1.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #FDD803, #FED903, #FED803, #FDD903, #FDD804.
+Retries submitted: 0. Retained attempt: 1.
+Photographic light and shadow vary the vinyl and sweep RGB; the materials visually read black and yellow. The two eyes use the off-white FORK cast exception to the generic K5 eye wording. One matte figure with no text, props or seam. One prong is very slightly wider in this angle.
+
+v2.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #FDD802, #FDD902, #FDDA02, #FED902, #FDDC02.
+Retries submitted: 0. Retained attempt: 1.
+Photographic light and shadow vary the vinyl and sweep RGB; the materials visually read black and yellow. The two eyes use the off-white FORK cast exception to the generic K5 eye wording. One matte figure with no text, props or seam. The standing figure has a broader torso and more visible highlight on the right prong.
+
+v3.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #FDD602, #FDD802, #FDD702, #FDD902, #FCD502.
+Retries submitted: 0. Retained attempt: 1.
+Photographic light and shadow vary the vinyl and sweep RGB; the materials visually read black and yellow. The two eyes use the off-white FORK cast exception to the generic K5 eye wording. One matte figure with no text, props or seam. Calm front view with the most even matte appearance and cleanest stub legs.

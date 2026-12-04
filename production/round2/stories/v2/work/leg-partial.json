@@ -1,0 +1,72 @@
+{
+ "layout": "1440x900",
+ "query": "fixture=partial",
+ "frames": 1778,
+ "heldFrames": 1176,
+ "overlapFrames": 128,
+ "heldOverlapFrames": 103,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [
+  {
+   "pair": "identity/: Daylight × Sprinter",
+   "from": 1.52,
+   "to": 9.98,
+   "frames": 128,
+   "held": false
+  }
+ ],
+ "clipped": [],
+ "smallestText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "identity: Peak daily activity was ≈ 10× the median",
+   20.6
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "share: coauthored · npx coauthored",
+   19.2
+  ],
+  [
+   "identity: Peak daily activity was ≈ 10× the median",
+   20.6
+  ],
+  [
+   "share: COAUTHORED · 2026",
+   23.2
+  ],
+  [
+   "share: sessions",
+   23.2
+  ],
+  [
+   "share: hours",
+   23.2
+  ],
+  [
+   "share: with agents",
+   23.2
+  ]
+ ]
+}

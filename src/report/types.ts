@@ -186,8 +186,108 @@ export interface ReceiptSourceRow {
   failureCodes: string[];
 }
 
+export type ScriptId = 'Latin' | 'Cyrillic' | 'Han' | 'Kana' | 'Hangul' | 'Greek' |
+  'Arabic' | 'Hebrew' | 'Devanagari' | 'Thai';
+export type ContentRole = 'user' | 'agent';
+export type ContentLineKind = 'fence' | 'indent' | 'stack' | 'diff' | 'log' | 'shell' | 'symbol' | 'markup';
+export interface ContentRedactions { secret: number; pii: number; identifier: number }
+export interface ContentTerm { term: string; count: number }
+export interface OpenTerm extends ContentTerm { sessions: number; days: number }
+export interface EmojiCount { emoji: string; count: number; name?: string }
+export interface LexiconCount extends ContentTerm { sessions: number; display?: string }
+
+export interface ContentReceipt {
+  mode: 'content-opt-in';
+  fieldsRead: readonly string[];
+  fieldsNeverRead: readonly string[];
+  categoriesDerived: CategoryId[];
+  lexiconHash: string;
+  rawBytesPersisted: 0;
+  recordsSeen: Record<ContentRole, number>;
+  charsSeen: number;
+  oversizedMessagesSkipped: number;
+  timeBudgetMessagesSkipped?: number;
+  tokenLimitMessagesSkipped?: number;
+  injectedMessagesSkipped?: number;
+  /** Present when a skipped message or a full veto set stopped phrase candidates for the run. Fails closed. */
+  phraseCandidatesSuppressed?: true;
+  /** Read only to feed the phrase veto as keyed HMACs; never counted. */
+  vetoOnlyFields?: readonly string[];
+  duplicateMessagesSkipped: number;
+  proseShare: number;
+  droppedLinesByKind: Partial<Record<ContentLineKind, number>>;
+  harnessWrapperBlocksDropped: number;
+  redactions: Record<ContentRole, ContentRedactions>;
+  sketches: Record<'userWords' | 'agentWords' | 'phrases' | 'openers' | 'userEmoji' | 'agentEmoji',
+    { capacity: number; evictions: number; errorFloor: number }>;
+  gates: { minCount: 8; minSessions: 3; minDays: 2; maxChars: 32; maxCapitalizedShare: 0.5 };
+}
+
+export interface ContentChapter {
+  lexiconVersion: 'lex-2026.1-en' | 'lex-2026.1-preview';
+  lexicon: Array<{
+    id: CategoryId;
+    role: ContentRole;
+    total: number;
+    messages: number;
+    sessions: number;
+    byHour: number[];
+    byMonth: number[];
+    topTerms: LexiconCount[];
+    headline?: Record<string, number>;
+    shareEligible: boolean;
+  }>;
+  style: {
+    prompts: number;
+    words: number;
+    promptsWithLetters: number;
+    oneWord: number;
+    oneWordTop: (ContentTerm & { display?: string }) | null;
+    lengthBuckets: number[];
+    longestWords: number;
+    longestMonth: number | null;
+    lowercaseShare: number;
+    questionShare: number;
+    capsPrompts: number;
+    userExclaimPrompts: number;
+    agentExclaimReplies: number;
+    codeShareEstimate: number;
+    stackLines: number;
+    scripts: Partial<Record<ScriptId, number>>;
+  };
+  emoji: { user: EmojiCount[]; agent: EmojiCount[]; total: number };
+  combos: {
+    swearPeakHour: number | null;
+    swearSessions: number;
+    whyPeakHour: number | null;
+    pleasePer100ByMonth: Array<number | null>;
+    thanksLastPromptLong: number | null;
+    thanksLastPromptShort: number | null;
+    apologies: Record<ContentRole, number>;
+    agentOpener: LexiconCount | null;
+    goOnStreak: number;
+    goOnStreakTerm?: string | null;
+    thanksByLanguage: Partial<Record<'en' | 'de' | 'fr' | 'es' | 'it' | 'pt' | 'ru' | 'zh' | 'ja' | 'ko' | 'tr' | 'pl' | 'nl', number>>;
+    swearAtRhythmPeak: number | null;
+    whyDuringLongestNight: number | null;
+    apologiesAfterError: { errorsWithReply: number; apologies: number } | null;
+    mainEventLastPromptThanks: boolean | null;
+    oneWordLeashMaxToolCalls: number | null;
+    catchphrasesByHarness: Partial<Record<HarnessId, number>>;
+  };
+  safety: ContentRedactions;
+  private?: {
+    localOnly: true;
+    reviewRequired: true;
+    phrases: OpenTerm[];
+    words: Array<OpenTerm & { agentCountAtMost: number; g2: number }>;
+    openers: OpenTerm[];
+  };
+  receipt: ContentReceipt;
+}
+
 export interface WrappedReport {
-  schemaVersion: '1.0.0';
+  schemaVersion: '1.1.0';
   generatorVersion: string;
   isDemo: boolean;
   demoProfileId?: DemoProfileId;
@@ -510,7 +610,11 @@ export interface WrappedReport {
 
   shareableStats: ShareableStat[];
 
+  content?: ContentChapter;
+
   receipt: {
+    content?: ContentReceipt;
+    contentNote?: 'CONTENT_ANALYSIS_UNAVAILABLE';
     algorithmVersion: string;
     pricingCatalogDate: string;
     activeTimeGapMinutes: number;
@@ -536,6 +640,8 @@ export interface ShareCardOptions {
   includeHandle: boolean;
   handleText: string;
   includeToolAttribution: boolean;
+  selectedContentStatIds?: string[];
+  includeCensoredSwears?: boolean;
 }
 
 export interface ShareCardData {
@@ -575,13 +681,37 @@ export interface ApiSessionResponse {
   demoProfileId?: DemoProfileId;
   plan: DiscoveryPlan;
   demoReportReady: boolean;
+  /** Whether the browser content routes (the second seal, phrase review) are enabled. When false the web client makes
+   *  no /api/content/* request at all. */
+  contentUi: boolean;
 }
 
 export interface ApiScanRequest {
   planId: string;
   candidateIds: string[];
   investigatorInitials?: string;
+  /** Required. The one-click word-count choice: `true` only from the browser's "Start with word stats" button,
+   *  `false` from "Start without" / "Start". Only `=== true` counts; with the browser content UI disabled, `true` is
+   *  answered 404 and nothing is scanned. Never remembered between scans. */
+  countWords: boolean;
 }
+
+export type PrivatePhraseKind = 'phrases' | 'words' | 'openers';
+export interface PrivatePhraseChip {
+  id: string;
+  kind: PrivatePhraseKind;
+  count: number;
+  sessions: number;
+  days: number;
+  state: 'hidden' | 'revealed' | 'kept';
+}
+export type ApiPrivatePhraseRequest =
+  | { action: 'list' | 'hide-all' }
+  | { action: 'reveal' | 'keep' | 'hide'; id: string };
+export type ApiPrivatePhraseResponse =
+  | { candidates: PrivatePhraseChip[] }
+  | { candidate: PrivatePhraseChip & { term: string } }
+  | { ok: true };
 
 export type ScanLifecycleState =
   | 'awaiting-consent'
@@ -598,6 +728,8 @@ export interface ApiStatusResponse {
     filesDone: number;
     filesTotal: number;
     eventsProcessed: number;
+    label?: 'Counting words…';
   };
   errorCode?: string;
 }
+import type { CategoryId } from './content/lexicons.js';

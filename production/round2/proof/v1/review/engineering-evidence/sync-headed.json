@@ -1,0 +1,80 @@
+{
+ "hidden": {
+  "before": {
+   "t": 1.75,
+   "audio": 1.77,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Compacting 2026."
+  },
+  "hidden1": {
+   "t": 2.83,
+   "audio": 3.314,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Your agents did this 260 times."
+  },
+  "hidden2": {
+   "t": 5.84,
+   "audio": 6.334,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "295 days."
+  },
+  "visibleAgain": {
+   "t": 7.03,
+   "audio": 7.054,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "One summary."
+  },
+  "otherTab": {
+   "t": 8.44,
+   "audio": 9.223,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "How many hours with your agents?"
+  },
+  "suspended": {
+   "state": "suspended",
+   "visualAdvancedSec": 2.04
+  },
+  "afterResume": {
+   "t": 10.26,
+   "audio": 10.299,
+   "state": "running",
+   "liveSources": 1,
+   "totalSources": 1,
+   "loopsPerFrame": 1,
+   "gain": 1,
+   "vis": "visible",
+   "focus": "BODY.",
+   "live": "Go on. Guess."
+  }
+ }
+}

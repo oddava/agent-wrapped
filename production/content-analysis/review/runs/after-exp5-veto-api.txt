@@ -1,0 +1,9 @@
+deferForContentConsent -> 404 {"errorCode":"NOT_FOUND"} | /api/content/consent -> 404 | /api/content/phrases -> 404
+  /api/report Host: localhost (DNS rebinding)      -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+  /api/report Origin: null (sandboxed iframe)      -> 403 {"errorCode":"FORBIDDEN_ORIGIN"}
+  /api/report no Authorization                     -> 401 {"errorCode":"INVALID_TOKEN"}
+  /api/report X-Forwarded-Host present             -> 403 {"errorCode":"FORBIDDEN_AUTHORITY"}
+in-process candidates: 38 | any term in list: false | private left on report: false
+vetoed phrase "still failing": still kept=false; replay keep -> false ; replay reveal -> null
+component words of the vetoed phrase still kept: none
+default export has private/safety/redactions: [ false, false, false ]

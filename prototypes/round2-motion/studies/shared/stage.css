@@ -1,0 +1,27 @@
+@font-face { font-family: 'Bricolage'; src: url('/production/round2/art/fonts/BricolageGrotesque-VF.ttf'); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: 'Dela'; src: url('/production/round2/art/fonts/DelaGothicOne-Regular.ttf'); }
+@font-face { font-family: 'Bungee'; src: url('/production/round2/art/fonts/Bungee-Regular.ttf'); }
+@font-face { font-family: 'Martian'; src: url('/production/round2/art/fonts/MartianMono-VF.ttf'); font-weight: 100 800; font-stretch: 75% 112.5%; }
+@font-face { font-family: 'Rubik'; src: url('/production/round2/art/fonts/Rubik-Italic-VF.ttf'); font-style: italic; font-weight: 300 900; }
+@font-face { font-family: 'Sixtyfour'; src: url('/production/round2/art/fonts/Sixtyfour-VF.ttf'); }
+@font-face { font-family: 'SpaceMono'; src: url('/production/round2/art/fonts/SpaceMono-Bold.ttf'); font-weight: 700; }
+
+html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+.study-root { position: fixed; inset: 0; }
+.stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: #000; }
+.stage * { box-sizing: border-box; }
+.layer { position: absolute; left: 0; top: 0; will-change: transform; transform-origin: 50% 50%; }
+.guide { position: absolute; outline: 3px dashed rgba(255, 255, 255, 0.0); pointer-events: none; z-index: 999; }
+body.grid .guide { outline-color: rgba(0, 255, 200, 0.9); box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35); }
+
+.hud { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #0b0b0b; color: #ddd; font: 13px/1 ui-monospace, Consolas, monospace; z-index: 10; }
+body.nohud .hud { display: none; }
+.hud .pp { width: 36px; height: 36px; border: 0; border-radius: 4px; background: #333; color: #fff; font-size: 14px; cursor: pointer; }
+.hud .clock { width: 110px; }
+.hud .pulse { width: 14px; height: 14px; border-radius: 50%; background: #ff3d2e; opacity: 0; }
+.hud .scrub { position: relative; flex: 1; height: 32px; background: #1c1c1c; cursor: pointer; }
+.hud .scrub .bar { position: absolute; top: 0; bottom: 0; width: 1px; background: #444; }
+.hud .scrub .bar::after { content: attr(data-n); position: absolute; left: 4px; top: 4px; color: #777; font-size: 11px; }
+.hud .scrub .mk { position: absolute; bottom: 0; width: 3px; height: 10px; margin-left: -1px; background: #ffb300; }
+.hud .scrub .head { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #ff3d2e; z-index: 2; }
+.hud .keys { color: #666; font-size: 11px; }

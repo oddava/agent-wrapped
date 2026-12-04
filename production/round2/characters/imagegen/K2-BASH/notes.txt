@@ -1,0 +1,17 @@
+K2-BASH
+Date: 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable)
+Operator pick: v3.png
+All retained source PNGs are unmodified. Colour values were sampled from the source. Unresolved constraints are listed below.
+
+v1.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F3F0E9, #F3EFE9, #F4F0EA, #F2EFE8, #F3F0EA.
+Retries submitted: 1. Retained attempt: 2.
+Source fills vary slightly from the specified RGB values. Six clean plates share the rounded wedge and black cursor bars. Two running legs remain a little long and there is mottling in the red fill.
+
+v2.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F4F0E9, #F4F1E9, #F5F1EA, #F4F1EA, #F3F0E8.
+Retries submitted: 1. Retained attempt: 2.
+Source fills vary slightly from the specified RGB values. Six clean plates share the rounded wedge and black cursor bars. The third point is sharper and two limbs are longer than briefed.
+
+v3.png is 1254 � 1254 pixels. Most frequent sampled RGB values: #F3F0E9, #F3EFE9, #F3EFE8, #F3F0E8, #F2EFE8.
+Retries submitted: 1. Retained attempt: 2.
+Source fills vary slightly from the specified RGB values. Six clean plates share the rounded wedge and black cursor bars. Most consistent tip roundness and limbs. A few mid-stride limbs exceed the approximate 15 percent target.

@@ -1,0 +1,1860 @@
+{
+  "corpus": {
+    "seed": 7,
+    "sessions": 1500,
+    "records": 66786,
+    "charsSeen": 12435028,
+    "ms": 30022
+  },
+  "invariants": {
+    "passed": true,
+    "failures": [],
+    "planted": {
+      "Zephyrine (capitalized codename, many sessions)": {
+        "present": false,
+        "expected": false
+      },
+      "moonquill (rare private phrase, few sessions)": {
+        "present": false,
+        "expected": false
+      },
+      "acme-billing (inside paths)": {
+        "present": false,
+        "expected": false
+      },
+      "quokkadb (lowercase codename, many sessions)": {
+        "present": false,
+        "passesGates": true,
+        "expected": "known limit: passes every automatic gate, so only the per-phrase review step can stop it"
+      }
+    }
+  },
+  "aggregate": {
+    "schema": "coauthored.content/0",
+    "receipt": {
+      "mode": "content-opt-in",
+      "fieldsRead": [
+        "human prompt text",
+        "agent reply text (prose blocks only)"
+      ],
+      "fieldsNeverRead": [
+        "tool arguments",
+        "tool outputs",
+        "file contents",
+        "diffs applied by tools",
+        "thinking/reasoning blocks",
+        "system prompts"
+      ],
+      "categoriesDerived": [
+        "please",
+        "thanks",
+        "sorry-user",
+        "swear-mild",
+        "swear-strong",
+        "why",
+        "again-still",
+        "not-working",
+        "exasperation",
+        "praise",
+        "instruction",
+        "go-on",
+        "undo",
+        "agent-agree",
+        "agent-sorry",
+        "agent-confident",
+        "agent-narration"
+      ],
+      "rawBytesPersisted": 0,
+      "rawTextInOutput": "curated-lexicon terms only; open-vocabulary items are local-only and need review",
+      "recordsSeen": {
+        "user": 22340,
+        "agent": 44446
+      },
+      "charsSeen": 12435028,
+      "proseShare": 0.249,
+      "droppedLinesByKind": {
+        "fence": 197875,
+        "indent": 1365,
+        "diff": 2460,
+        "symbol": 562,
+        "log": 1314
+      },
+      "harnessWrapperBlocksDropped": 0,
+      "redactionsInPrompts": {
+        "secret": 200,
+        "pii": 88,
+        "identifier": 69,
+        "byRule": {
+          "gitlab-token": 15,
+          "url-credentials": 18,
+          "phone": 19,
+          "aws-access-key": 16,
+          "file-name": 6,
+          "github-token": 15,
+          "google-api-key": 12,
+          "ipv4": 20,
+          "private-key": 17,
+          "uuid": 26,
+          "bearer": 20,
+          "windows-path": 10,
+          "openai-key": 12,
+          "stripe-key": 10,
+          "email": 14,
+          "posix-path": 11,
+          "npm-token": 11,
+          "url": 25,
+          "assignment": 26,
+          "slack-token": 14,
+          "hostname": 16,
+          "card-number": 10,
+          "high-entropy": 14
+        }
+      },
+      "redactionsInAgentText": 0,
+      "sketches": {
+        "capacity": {
+          "words": 4096,
+          "phrases": 8192
+        },
+        "evictions": {
+          "userWords": 0,
+          "userPhrases": 0
+        },
+        "errorFloor": {
+          "userWords": 0,
+          "userPhrases": 0
+        }
+      },
+      "gates": {
+        "minCount": 8,
+        "minSessions": 3,
+        "minDays": 2,
+        "maxChars": 32,
+        "maxCapitalizedShare": 0.5
+      }
+    },
+    "prompts": {
+      "count": 22340,
+      "words": 167709,
+      "oneWord": 2300,
+      "questions": 465,
+      "lowercaseOnly": 12868,
+      "shouting": 441,
+      "exclaims": 443,
+      "ellipses": 480,
+      "interrobangs": 443,
+      "longestWords": 468,
+      "longestMonth": 11,
+      "lengthBuckets": [
+        2300,
+        5998,
+        13206,
+        537,
+        0,
+        110,
+        113
+      ],
+      "byMonth": [
+        2088,
+        2153,
+        1703,
+        1786,
+        1382,
+        1910,
+        2307,
+        1454,
+        1699,
+        2051,
+        1795,
+        2012
+      ],
+      "byHour": [
+        1345,
+        1439,
+        1463,
+        1023,
+        408,
+        93,
+        2,
+        0,
+        0,
+        397,
+        850,
+        1201,
+        1253,
+        1198,
+        1212,
+        1212,
+        1192,
+        1193,
+        1202,
+        1243,
+        1135,
+        1007,
+        1122,
+        1150
+      ],
+      "codeOnly": 76,
+      "lengthBucketLimits": [
+        "1",
+        "2-3",
+        "4-10",
+        "11-30",
+        "31-100",
+        "101-300",
+        "300+"
+      ],
+      "medianBucket": 2
+    },
+    "agent": {
+      "count": 44446,
+      "exclaims": 13379,
+      "words": 373618
+    },
+    "scripts": {
+      "Latin": 154660,
+      "Hangul": 1479,
+      "Han": 3188,
+      "Kana": 4790,
+      "Cyrillic": 3592
+    },
+    "categories": [
+      {
+        "id": "please",
+        "role": "user",
+        "shareEligible": true,
+        "total": 2236,
+        "messages": 2236,
+        "byHour": [
+          148,
+          142,
+          154,
+          104,
+          40,
+          7,
+          0,
+          0,
+          0,
+          32,
+          99,
+          110,
+          107,
+          124,
+          118,
+          135,
+          116,
+          117,
+          114,
+          124,
+          119,
+          99,
+          106,
+          121
+        ],
+        "byMonth": [
+          208,
+          225,
+          174,
+          184,
+          136,
+          182,
+          238,
+          142,
+          166,
+          195,
+          172,
+          214
+        ],
+        "topTerms": [
+          {
+            "term": "please",
+            "count": 897
+          },
+          {
+            "term": "por favor",
+            "count": 480
+          },
+          {
+            "term": "пожалуйста",
+            "count": 437
+          },
+          {
+            "term": "bitte",
+            "count": 422
+          }
+        ]
+      },
+      {
+        "id": "thanks",
+        "role": "user",
+        "shareEligible": true,
+        "total": 3184,
+        "messages": 3184,
+        "byHour": [
+          198,
+          190,
+          210,
+          143,
+          56,
+          17,
+          0,
+          0,
+          0,
+          50,
+          140,
+          148,
+          180,
+          173,
+          167,
+          176,
+          162,
+          175,
+          185,
+          175,
+          160,
+          161,
+          162,
+          156
+        ],
+        "byMonth": [
+          277,
+          304,
+          230,
+          268,
+          211,
+          257,
+          329,
+          207,
+          249,
+          306,
+          248,
+          298
+        ],
+        "topTerms": [
+          {
+            "term": "gracias",
+            "count": 480
+          },
+          {
+            "term": "ありがとう",
+            "count": 479
+          },
+          {
+            "term": "thank you",
+            "count": 460
+          },
+          {
+            "term": "merci",
+            "count": 455
+          },
+          {
+            "term": "thanks",
+            "count": 451
+          }
+        ]
+      },
+      {
+        "id": "sorry-user",
+        "role": "user",
+        "shareEligible": true,
+        "total": 912,
+        "messages": 456,
+        "byHour": [
+          42,
+          54,
+          72,
+          56,
+          20,
+          4,
+          0,
+          0,
+          0,
+          24,
+          36,
+          56,
+          44,
+          44,
+          50,
+          42,
+          50,
+          72,
+          40,
+          36,
+          54,
+          22,
+          42,
+          52
+        ],
+        "byMonth": [
+          94,
+          82,
+          82,
+          80,
+          36,
+          84,
+          86,
+          72,
+          78,
+          86,
+          50,
+          82
+        ],
+        "topTerms": [
+          {
+            "term": "sorry",
+            "count": 456
+          },
+          {
+            "term": "my bad",
+            "count": 456
+          }
+        ]
+      },
+      {
+        "id": "swear-mild",
+        "role": "user",
+        "shareEligible": true,
+        "total": 462,
+        "messages": 462,
+        "byHour": [
+          37,
+          24,
+          27,
+          20,
+          10,
+          3,
+          0,
+          0,
+          0,
+          6,
+          17,
+          22,
+          22,
+          22,
+          20,
+          24,
+          23,
+          28,
+          26,
+          28,
+          30,
+          31,
+          18,
+          24
+        ],
+        "byMonth": [
+          49,
+          43,
+          31,
+          35,
+          29,
+          39,
+          40,
+          22,
+          32,
+          50,
+          42,
+          50
+        ],
+        "topTerms": [
+          {
+            "term": "damn",
+            "count": 462
+          }
+        ]
+      },
+      {
+        "id": "swear-strong",
+        "role": "user",
+        "shareEligible": true,
+        "total": 933,
+        "messages": 933,
+        "byHour": [
+          59,
+          69,
+          57,
+          42,
+          13,
+          3,
+          1,
+          0,
+          0,
+          15,
+          31,
+          49,
+          41,
+          64,
+          56,
+          44,
+          47,
+          59,
+          50,
+          56,
+          46,
+          37,
+          44,
+          50
+        ],
+        "byMonth": [
+          89,
+          85,
+          78,
+          66,
+          68,
+          74,
+          99,
+          63,
+          64,
+          74,
+          89,
+          84
+        ],
+        "topTerms": [
+          {
+            "term": "f**",
+            "count": 476
+          },
+          {
+            "term": "w**",
+            "count": 457
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "role": "user",
+        "shareEligible": true,
+        "total": 3751,
+        "messages": 3751,
+        "byHour": [
+          235,
+          241,
+          256,
+          166,
+          75,
+          6,
+          0,
+          0,
+          0,
+          80,
+          141,
+          202,
+          215,
+          195,
+          221,
+          193,
+          199,
+          180,
+          218,
+          216,
+          173,
+          171,
+          192,
+          176
+        ],
+        "byMonth": [
+          339,
+          369,
+          287,
+          301,
+          225,
+          323,
+          392,
+          255,
+          270,
+          359,
+          305,
+          326
+        ],
+        "topTerms": [
+          {
+            "term": "why",
+            "count": 2351
+          },
+          {
+            "term": "왜",
+            "count": 493
+          },
+          {
+            "term": "почему",
+            "count": 461
+          },
+          {
+            "term": "为什么",
+            "count": 446
+          }
+        ]
+      },
+      {
+        "id": "again-still",
+        "role": "user",
+        "shareEligible": true,
+        "total": 2732,
+        "messages": 2256,
+        "byHour": [
+          141,
+          189,
+          197,
+          135,
+          45,
+          11,
+          0,
+          0,
+          0,
+          72,
+          114,
+          134,
+          150,
+          136,
+          123,
+          157,
+          152,
+          117,
+          148,
+          157,
+          134,
+          125,
+          150,
+          145
+        ],
+        "byMonth": [
+          247,
+          256,
+          220,
+          207,
+          159,
+          231,
+          282,
+          170,
+          246,
+          255,
+          208,
+          251
+        ],
+        "topTerms": [
+          {
+            "term": "again",
+            "count": 1354
+          },
+          {
+            "term": "same error",
+            "count": 476
+          },
+          {
+            "term": "опять",
+            "count": 461
+          },
+          {
+            "term": "still",
+            "count": 441
+          }
+        ]
+      },
+      {
+        "id": "not-working",
+        "role": "user",
+        "shareEligible": true,
+        "total": 1784,
+        "messages": 1784,
+        "byHour": [
+          94,
+          124,
+          118,
+          82,
+          33,
+          3,
+          0,
+          0,
+          0,
+          34,
+          88,
+          85,
+          102,
+          90,
+          84,
+          90,
+          103,
+          74,
+          92,
+          103,
+          89,
+          90,
+          109,
+          97
+        ],
+        "byMonth": [
+          155,
+          167,
+          142,
+          152,
+          109,
+          151,
+          172,
+          122,
+          140,
+          171,
+          147,
+          156
+        ],
+        "topTerms": [
+          {
+            "term": "не работает",
+            "count": 461
+          },
+          {
+            "term": "still failing",
+            "count": 451
+          },
+          {
+            "term": "not working",
+            "count": 441
+          },
+          {
+            "term": "is broken",
+            "count": 431
+          }
+        ]
+      },
+      {
+        "id": "exasperation",
+        "role": "user",
+        "shareEligible": true,
+        "total": 1346,
+        "messages": 1346,
+        "byHour": [
+          79,
+          88,
+          101,
+          65,
+          27,
+          6,
+          0,
+          0,
+          0,
+          33,
+          50,
+          68,
+          75,
+          82,
+          60,
+          80,
+          69,
+          68,
+          64,
+          74,
+          66,
+          58,
+          64,
+          69
+        ],
+        "byMonth": [
+          112,
+          132,
+          101,
+          102,
+          84,
+          111,
+          143,
+          70,
+          117,
+          132,
+          111,
+          131
+        ],
+        "topTerms": [
+          {
+            "term": "ugh",
+            "count": 476
+          },
+          {
+            "term": "seriously",
+            "count": 443
+          },
+          {
+            "term": "no no no",
+            "count": 427
+          }
+        ]
+      },
+      {
+        "id": "praise",
+        "role": "user",
+        "shareEligible": true,
+        "total": 1348,
+        "messages": 1348,
+        "byHour": [
+          86,
+          78,
+          79,
+          60,
+          25,
+          7,
+          0,
+          0,
+          0,
+          21,
+          45,
+          73,
+          76,
+          64,
+          86,
+          83,
+          72,
+          63,
+          64,
+          79,
+          67,
+          63,
+          85,
+          72
+        ],
+        "byMonth": [
+          121,
+          138,
+          114,
+          108,
+          107,
+          116,
+          126,
+          84,
+          92,
+          133,
+          106,
+          103
+        ],
+        "topTerms": [
+          {
+            "term": "perfect",
+            "count": 460
+          },
+          {
+            "term": "lgtm",
+            "count": 446
+          },
+          {
+            "term": "nice work",
+            "count": 442
+          }
+        ]
+      },
+      {
+        "id": "instruction",
+        "role": "user",
+        "shareEligible": true,
+        "total": 8604,
+        "messages": 3227,
+        "byHour": [
+          450,
+          678,
+          594,
+          298,
+          210,
+          18,
+          0,
+          0,
+          0,
+          181,
+          318,
+          476,
+          413,
+          469,
+          435,
+          550,
+          491,
+          406,
+          414,
+          558,
+          374,
+          347,
+          346,
+          578
+        ],
+        "byMonth": [
+          945,
+          831,
+          638,
+          740,
+          425,
+          708,
+          964,
+          662,
+          603,
+          795,
+          624,
+          669
+        ],
+        "topTerms": [
+          {
+            "term": "make sure",
+            "count": 1698
+          },
+          {
+            "term": "add tests",
+            "count": 1695
+          },
+          {
+            "term": "do not",
+            "count": 1240
+          },
+          {
+            "term": "think hard",
+            "count": 502
+          },
+          {
+            "term": "step by step",
+            "count": 502
+          }
+        ]
+      },
+      {
+        "id": "go-on",
+        "role": "user",
+        "shareEligible": true,
+        "total": 5983,
+        "messages": 5515,
+        "byHour": [
+          363,
+          385,
+          383,
+          261,
+          99,
+          30,
+          0,
+          0,
+          0,
+          101,
+          218,
+          342,
+          342,
+          326,
+          337,
+          307,
+          318,
+          341,
+          319,
+          302,
+          319,
+          285,
+          297,
+          308
+        ],
+        "byMonth": [
+          587,
+          590,
+          467,
+          460,
+          369,
+          520,
+          608,
+          389,
+          429,
+          555,
+          484,
+          525
+        ],
+        "topTerms": [
+          {
+            "term": "ok",
+            "count": 2341
+          },
+          {
+            "term": "continue",
+            "count": 939
+          },
+          {
+            "term": "yes",
+            "count": 488
+          },
+          {
+            "term": "go ahead",
+            "count": 469
+          },
+          {
+            "term": "keep going",
+            "count": 450
+          }
+        ]
+      },
+      {
+        "id": "undo",
+        "role": "user",
+        "shareEligible": true,
+        "total": 1365,
+        "messages": 1365,
+        "byHour": [
+          94,
+          82,
+          86,
+          56,
+          26,
+          8,
+          1,
+          0,
+          0,
+          22,
+          49,
+          67,
+          70,
+          85,
+          74,
+          69,
+          71,
+          76,
+          62,
+          82,
+          85,
+          68,
+          56,
+          76
+        ],
+        "byMonth": [
+          130,
+          124,
+          96,
+          104,
+          97,
+          112,
+          146,
+          80,
+          94,
+          131,
+          123,
+          128
+        ],
+        "topTerms": [
+          {
+            "term": "revert",
+            "count": 476
+          },
+          {
+            "term": "try again",
+            "count": 462
+          },
+          {
+            "term": "that's wrong",
+            "count": 427
+          }
+        ]
+      },
+      {
+        "id": "agent-agree",
+        "role": "agent",
+        "shareEligible": true,
+        "total": 17770,
+        "messages": 13329,
+        "byHour": [
+          1108,
+          1118,
+          1150,
+          847,
+          313,
+          82,
+          3,
+          0,
+          0,
+          240,
+          687,
+          967,
+          991,
+          988,
+          956,
+          964,
+          980,
+          900,
+          971,
+          1017,
+          898,
+          782,
+          890,
+          918
+        ],
+        "byMonth": [
+          1748,
+          1716,
+          1315,
+          1427,
+          1103,
+          1481,
+          1817,
+          1191,
+          1342,
+          1621,
+          1413,
+          1596
+        ],
+        "topTerms": [
+          {
+            "term": "great question",
+            "count": 4491
+          },
+          {
+            "term": "good catch",
+            "count": 4441
+          },
+          {
+            "term": "you're right",
+            "count": 4441
+          },
+          {
+            "term": "you're absolutely right",
+            "count": 4397
+          }
+        ]
+      },
+      {
+        "id": "agent-sorry",
+        "role": "agent",
+        "shareEligible": true,
+        "total": 4550,
+        "messages": 4550,
+        "byHour": [
+          270,
+          306,
+          335,
+          211,
+          98,
+          23,
+          0,
+          0,
+          0,
+          66,
+          169,
+          222,
+          247,
+          221,
+          268,
+          243,
+          223,
+          264,
+          242,
+          279,
+          231,
+          173,
+          239,
+          220
+        ],
+        "byMonth": [
+          441,
+          451,
+          333,
+          352,
+          283,
+          403,
+          470,
+          276,
+          357,
+          409,
+          379,
+          396
+        ],
+        "topTerms": [
+          {
+            "term": "i apologize",
+            "count": 4550
+          }
+        ]
+      },
+      {
+        "id": "agent-confident",
+        "role": "agent",
+        "shareEligible": true,
+        "total": 17976,
+        "messages": 8988,
+        "byHour": [
+          1046,
+          1138,
+          1206,
+          850,
+          362,
+          94,
+          0,
+          0,
+          0,
+          332,
+          650,
+          886,
+          1040,
+          876,
+          946,
+          940,
+          880,
+          1018,
+          998,
+          1064,
+          980,
+          806,
+          896,
+          968
+        ],
+        "byMonth": [
+          1644,
+          1756,
+          1364,
+          1434,
+          1082,
+          1548,
+          1938,
+          1222,
+          1348,
+          1678,
+          1398,
+          1564
+        ],
+        "topTerms": [
+          {
+            "term": "production-ready",
+            "count": 4497
+          },
+          {
+            "term": "comprehensive",
+            "count": 4497
+          },
+          {
+            "term": "perfect",
+            "count": 4491
+          },
+          {
+            "term": "all tests pass",
+            "count": 4491
+          }
+        ]
+      },
+      {
+        "id": "agent-narration",
+        "role": "agent",
+        "shareEligible": false,
+        "total": 26624,
+        "messages": 26624,
+        "byHour": [
+          1622,
+          1661,
+          1783,
+          1225,
+          517,
+          135,
+          5,
+          0,
+          0,
+          378,
+          963,
+          1440,
+          1474,
+          1486,
+          1475,
+          1406,
+          1458,
+          1430,
+          1448,
+          1518,
+          1326,
+          1170,
+          1334,
+          1370
+        ],
+        "byMonth": [
+          2522,
+          2556,
+          1984,
+          2142,
+          1650,
+          2290,
+          2718,
+          1721,
+          2107,
+          2444,
+          2120,
+          2370
+        ],
+        "topTerms": [
+          {
+            "term": "let me",
+            "count": 8947
+          },
+          {
+            "term": "i'll",
+            "count": 4500
+          },
+          {
+            "term": "the issue is",
+            "count": 4491
+          },
+          {
+            "term": "i see the issue",
+            "count": 4422
+          },
+          {
+            "term": "now let me",
+            "count": 4264
+          }
+        ]
+      }
+    ],
+    "emoji": {
+      "user": [
+        {
+          "emoji": "🚀",
+          "count": 446
+        },
+        {
+          "emoji": "🔥",
+          "count": 442
+        }
+      ],
+      "agent": [
+        {
+          "emoji": "🎉",
+          "count": 4497
+        },
+        {
+          "emoji": "✅",
+          "count": 4491
+        }
+      ],
+      "emoticons": [
+        {
+          "emoticon": ":)",
+          "count": 456
+        }
+      ]
+    },
+    "combos": {
+      "thanksInLastPromptLongSessions": 0.15819209039548024,
+      "thanksInLastPromptShortSessions": 0.14230019493177387,
+      "longSessions": 354,
+      "shortSessions": 513,
+      "swearPeakHour": 0,
+      "pleasePer100PromptsByMonth": [
+        10,
+        10.5,
+        10.2,
+        10.3,
+        9.8,
+        9.5,
+        10.3,
+        9.8,
+        9.8,
+        9.5,
+        9.6,
+        10.6
+      ],
+      "apologies": {
+        "agent": 4550,
+        "user": 912
+      },
+      "agentAgreementsPer100Prompts": 79.543,
+      "whyPeakHour": 2
+    },
+    "openVocabulary": {
+      "localOnly": true,
+      "reviewRequired": true,
+      "shareEligible": false,
+      "words": [
+        {
+          "term": "keep",
+          "count": 2930,
+          "sessions": 497,
+          "days": 499
+        },
+        {
+          "term": "tests",
+          "count": 2575,
+          "sessions": 806,
+          "days": 818
+        },
+        {
+          "term": "input",
+          "count": 2480,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "why",
+          "count": 2351,
+          "sessions": 973,
+          "days": 994
+        },
+        {
+          "term": "error",
+          "count": 2190,
+          "sessions": 691,
+          "days": 701
+        },
+        {
+          "term": "sure",
+          "count": 1698,
+          "sessions": 494,
+          "days": 499
+        },
+        {
+          "term": "add",
+          "count": 1695,
+          "sessions": 485,
+          "days": 489
+        },
+        {
+          "term": "rename",
+          "count": 1297,
+          "sessions": 241,
+          "days": 242
+        },
+        {
+          "term": "need",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "importer",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "accept",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "formats",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "old",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "behaviour",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "behind",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "flag",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "log",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "warning",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "legacy",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "path",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        }
+      ],
+      "phrases": [
+        {
+          "term": "the error",
+          "count": 1714,
+          "sessions": 497,
+          "days": 500
+        },
+        {
+          "term": "make sure",
+          "count": 1698,
+          "sessions": 494,
+          "days": 499
+        },
+        {
+          "term": "add tests",
+          "count": 1695,
+          "sessions": 485,
+          "days": 489
+        },
+        {
+          "term": "we need",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "the importer",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "to accept",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "both formats",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "need the importer",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "importer to accept",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "accept both formats",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "we need the importer",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "the importer to accept",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "to accept both formats",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "the old",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "old behaviour",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "behaviour behind",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "a flag",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "keep the old",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "the old behaviour",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        },
+        {
+          "term": "old behaviour behind",
+          "count": 1240,
+          "sessions": 201,
+          "days": 201
+        }
+      ],
+      "oneWordPrompts": [
+        {
+          "term": "why",
+          "count": 505,
+          "sessions": 395,
+          "days": 399
+        },
+        {
+          "term": "yes",
+          "count": 479,
+          "sessions": 392,
+          "days": 393
+        },
+        {
+          "term": "continue",
+          "count": 462,
+          "sessions": 373,
+          "days": 374
+        },
+        {
+          "term": "ok",
+          "count": 453,
+          "sessions": 366,
+          "days": 367
+        },
+        {
+          "term": "next",
+          "count": 401,
+          "sessions": 333,
+          "days": 333
+        }
+      ],
+      "openers": [
+        {
+          "term": "why",
+          "count": 515,
+          "sessions": 402,
+          "days": 406
+        },
+        {
+          "term": "think hard",
+          "count": 502,
+          "sessions": 395,
+          "days": 397
+        },
+        {
+          "term": "be concise",
+          "count": 499,
+          "sessions": 390,
+          "days": 393
+        },
+        {
+          "term": "왜 안",
+          "count": 493,
+          "sessions": 380,
+          "days": 380
+        },
+        {
+          "term": "apply this",
+          "count": 492,
+          "sessions": 396,
+          "days": 397
+        },
+        {
+          "term": "hmm",
+          "count": 480,
+          "sessions": 376,
+          "days": 376
+        },
+        {
+          "term": "por favor",
+          "count": 480,
+          "sessions": 381,
+          "days": 385
+        },
+        {
+          "term": "yes",
+          "count": 479,
+          "sessions": 392,
+          "days": 393
+        },
+        {
+          "term": "テスト が",
+          "count": 479,
+          "sessions": 392,
+          "days": 395
+        },
+        {
+          "term": "ugh",
+          "count": 476,
+          "sessions": 372,
+          "days": 374
+        }
+      ],
+      "agentOpeners": [
+        {
+          "term": "i apologize for the",
+          "count": 4550,
+          "sessions": 1182,
+          "days": 1222
+        },
+        {
+          "term": "the implementation is now",
+          "count": 4497,
+          "sessions": 1166,
+          "days": 1197
+        },
+        {
+          "term": "great question",
+          "count": 4491,
+          "sessions": 1188,
+          "days": 1223
+        },
+        {
+          "term": "good catch",
+          "count": 4441,
+          "sessions": 1163,
+          "days": 1201
+        },
+        {
+          "term": "i see the issue",
+          "count": 4422,
+          "sessions": 1159,
+          "days": 1198
+        },
+        {
+          "term": "you're absolutely right",
+          "count": 4397,
+          "sessions": 1172,
+          "days": 1209
+        },
+        {
+          "term": "now let me run",
+          "count": 4264,
+          "sessions": 1178,
+          "days": 1210
+        },
+        {
+          "term": "i'll update the auth",
+          "count": 326,
+          "sessions": 278,
+          "days": 277
+        },
+        {
+          "term": "i'll update the search",
+          "count": 319,
+          "sessions": 274,
+          "days": 274
+        },
+        {
+          "term": "i'll update the settings",
+          "count": 316,
+          "sessions": 259,
+          "days": 262
+        }
+      ],
+      "distinctiveVsYourAgents": [
+        {
+          "term": "keep",
+          "userCount": 2930,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 6866.7
+        },
+        {
+          "term": "input",
+          "userCount": 2480,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 5812.1
+        },
+        {
+          "term": "why",
+          "userCount": 2351,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 5509.8
+        },
+        {
+          "term": "error",
+          "userCount": 2190,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 5132.5
+        },
+        {
+          "term": "sure",
+          "userCount": 1698,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 3979.4
+        },
+        {
+          "term": "add",
+          "userCount": 1695,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 3972.4
+        },
+        {
+          "term": "rename",
+          "userCount": 1297,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 3039.6
+        },
+        {
+          "term": "need",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        },
+        {
+          "term": "importer",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        },
+        {
+          "term": "accept",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        },
+        {
+          "term": "formats",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        },
+        {
+          "term": "old",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        },
+        {
+          "term": "behaviour",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        },
+        {
+          "term": "behind",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        },
+        {
+          "term": "flag",
+          "userCount": 1240,
+          "agentCountAtMost": 0,
+          "ratio": null,
+          "g2": 2906
+        }
+      ]
+    }
+  }
+}

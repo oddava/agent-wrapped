@@ -1,0 +1,18 @@
+A5c | Coauthored 2026 | 2026-12-03
+Tool: OpenAI built-in image_gen (model identifier unavailable).
+Strongest candidate: v2.
+
+v1.png | 1254 × 1254 px | 1 retries | selected attempt 2
+The cuff and entire baton are isolated on white.
+Applied a strict luma-128 cutoff after checking the appearance. v1-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 12.6% / 9.2% / 12.7% / 8.3%.
+
+v2.png | 1254 × 1254 px | 1 retries | selected attempt 2
+The complete gesture and baton are visible, with balanced clearance.
+Applied a strict luma-128 cutoff after checking the appearance. v2-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 11.5% / 11.1% / 10.8% / 10.0%.
+
+v3.png | 1254 × 1254 px | 2 retries | selected attempt 3
+The complete gesture fits well inside the margins. The baton tapers into a very fine tip.
+Applied a strict luma-128 cutoff after checking the appearance. v3-original.png is the untouched tool output.
+Artwork margins (left, top, right, bottom): 28.3% / 18.0% / 23.8% / 14.7%.

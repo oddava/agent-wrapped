@@ -1,0 +1,64 @@
+{
+ "layout": "390x844",
+ "query": "keep=1",
+ "frames": 4115,
+ "heldFrames": 2681,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "harnesses: of prompts",
+   14.4
+  ],
+  [
+   "harnesses: 207 sessions · 179 days",
+   14.4
+  ],
+  [
+   "crew: never called",
+   14.4
+  ],
+  [
+   "harnesses: 613 sessions · 282 days",
+   14.5
+  ],
+  [
+   "crew: BASH ran commands",
+   14.8
+  ],
+  [
+   "crew: PATCH edited files",
+   14.8
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "harnesses: 207 sessions · 179 days",
+   14.4
+  ],
+  [
+   "crew: never called",
+   14.4
+  ],
+  [
+   "harnesses: of prompts",
+   14.5
+  ],
+  [
+   "harnesses: 613 sessions · 282 days",
+   14.5
+  ],
+  [
+   "crew: BASH ran commands",
+   14.8
+  ],
+  [
+   "crew: PATCH edited files",
+   14.8
+  ]
+ ]
+}

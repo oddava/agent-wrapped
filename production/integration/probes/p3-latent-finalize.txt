@@ -1,0 +1,5 @@
+candidates: 34 {"phrases":18,"words":15,"openers":1}
+kept: "amber build"
+finalize() returned kept: {"p":["amber build"],"w":[],"o":[]}
+still in server memory after Done: 1 of 34 ["kept:amber build"]
+review usable after finalize

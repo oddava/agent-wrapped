@@ -1,0 +1,64 @@
+{
+ "layout": "1440x900",
+ "query": "",
+ "frames": 1638,
+ "heldFrames": 960,
+ "overlapFrames": 0,
+ "heldOverlapFrames": 0,
+ "clippedFrames": 0,
+ "heldClippedFrames": 0,
+ "overlaps": [],
+ "clipped": [],
+ "smallestText": [
+  [
+   "quiz: key0",
+   24
+  ],
+  [
+   "quiz: key1",
+   24
+  ],
+  [
+   "quiz: key2",
+   24
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   27
+  ],
+  [
+   "night: Thu 17 → Fri 18 Sep · 24 prompts",
+   30
+  ],
+  [
+   "quiz: 200 h?",
+   38.8
+  ]
+ ],
+ "smallestHeldText": [
+  [
+   "quiz: key0",
+   24
+  ],
+  [
+   "quiz: key1",
+   24
+  ],
+  [
+   "quiz: key2",
+   24
+  ],
+  [
+   "talk: coauthored · npx coauthored",
+   27
+  ],
+  [
+   "quiz: 200 h?",
+   38.8
+  ],
+  [
+   "quiz: 600 h?",
+   38.8
+  ]
+ ]
+}

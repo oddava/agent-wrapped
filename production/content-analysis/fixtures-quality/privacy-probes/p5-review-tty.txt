@@ -1,0 +1,10 @@
+1 Ctrl+C mid-review          -> {"e":"SCAN_CANCELLED"} | raw restored: true | main screen restored: true | revealed so far: cobalt boundary, parser cleanup
+2 pasted "kkkkkkkkkk"        -> kept: [] | revealed: 5
+3 held K (auto-repeat)       -> kept: 0 of 5 {}
+3b reveal, then K held       -> kept: 0 of 5 {}
+3c held Enter                -> {"hang":true} | candidates revealed: 0 | kept: 0 (nothing returned)
+4 abort signal mid-review    -> {"e":"SCAN_CANCELLED"} | raw restored: true | main screen restored: true
+5 input ends mid-review      -> {"e":"SCAN_CANCELLED"} | raw mode still on: false | main screen restored: true
+6 reveal then hide all       -> kept: 0 | terms written only on the alternate screen: true | terms after leaving it: 0 | summary: "Kept 0 of 5 phrase candidates."
+7 arrow-up then K            -> kept: []
+8 control: reveal, read, K   -> kept: ["cobalt boundary"]

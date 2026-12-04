@@ -1,0 +1,80 @@
+{
+  "bpm": 180,
+  "sampleRate": 48000,
+  "slides": {
+    "compact": {
+      "file": "compact.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 114408,
+      "loopEndSample": 370408
+    },
+    "ourturn": {
+      "file": "ourturn.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 59544,
+      "loopEndSample": 315544
+    },
+    "summary": {
+      "file": "summary.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 111648,
+      "loopEndSample": 367648
+    },
+    "quiz": {
+      "file": "quiz.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 59856,
+      "loopEndSample": 187856
+    },
+    "reveal": {
+      "file": "reveal.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 60456,
+      "loopEndSample": 316456
+    },
+    "soclose": {
+      "file": "soclose.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 113280,
+      "loopEndSample": 241280
+    },
+    "night": {
+      "file": "night.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 60552,
+      "loopEndSample": 316552
+    },
+    "talk": {
+      "file": "talk.ogg",
+      "entryHitSample": 0,
+      "loopStartSample": 114480,
+      "loopEndSample": 242480
+    }
+  },
+  "oneshots": {
+    "guess-low": {
+      "file": "oneshots/guess-low.ogg",
+      "hitSample": 0
+    },
+    "guess-high": {
+      "file": "oneshots/guess-high.ogg",
+      "hitSample": 0
+    },
+    "higher": {
+      "file": "oneshots/higher.ogg",
+      "hitSample": 0
+    },
+    "shutter": {
+      "file": "oneshots/shutter.ogg",
+      "hitSample": 0
+    },
+    "stinger": {
+      "file": "oneshots/stinger.ogg",
+      "hitSample": 0
+    },
+    "skip": {
+      "file": "oneshots/skip.ogg",
+      "hitSample": 0
+    }
+  }
+}

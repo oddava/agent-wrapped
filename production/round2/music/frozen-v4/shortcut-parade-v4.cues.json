@@ -1,0 +1,689 @@
+{
+  "title": "Shortcut Parade · V4",
+  "mix": "shortcut-parade-v4.wav",
+  "audition": "shortcut-parade-v4.ogg",
+  "bpm": 180,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "sampleRate": 48000,
+  "samplesPerBeat": 16000,
+  "samplesPerBar": 64000,
+  "sequenceBars": 21,
+  "tailBars": 0,
+  "sequenceEndSeconds": 28,
+  "sequenceEndSample": 1344000,
+  "fileLengthSeconds": 28,
+  "fileLengthSamples": 1344000,
+  "tailMode": "button",
+  "clock": "Seconds and zero-based decoded sample frames. One beat is 1/3 s and one bar is 4/3 s. Sample frames are authoritative, including the off-grid picture hits. Global bar and beat labels keep the original 4/4 grid. The clock accents use local 2/4 for the first three ticks and 1/4 for the final three.",
+  "events": [
+    {
+      "name": "downbeat",
+      "seconds": 0.0,
+      "sample": 0,
+      "bar": 1,
+      "beat": 1.0
+    },
+    {
+      "name": "B character hit",
+      "seconds": 0.666666667,
+      "sample": 32000,
+      "detail": "Quiet right-side tap on the opening compression.",
+      "kind": "character-hit",
+      "character": "B",
+      "voice": "rim",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 1,
+      "beat": 3.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 1.333333333,
+      "sample": 64000,
+      "bar": 2,
+      "beat": 1.0
+    },
+    {
+      "name": "C character hit",
+      "seconds": 1.5,
+      "sample": 72000,
+      "detail": "Short left-side breath after the theme.",
+      "kind": "character-hit",
+      "character": "C",
+      "voice": "vowel",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 2,
+      "beat": 1.5
+    },
+    {
+      "name": "A character hit",
+      "seconds": 2.0,
+      "sample": 96000,
+      "detail": "One clipped chord edge for the 260 card.",
+      "kind": "character-hit",
+      "character": "A",
+      "voice": "stab",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 2,
+      "beat": 3.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 2.666666667,
+      "sample": 128000,
+      "bar": 3,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 4.0,
+      "sample": 192000,
+      "bar": 4,
+      "beat": 1.0
+    },
+    {
+      "name": "A character hit",
+      "seconds": 4.0,
+      "sample": 192000,
+      "detail": "Muted synth fifth for Our turn.",
+      "kind": "character-hit",
+      "character": "A",
+      "voice": "stab",
+      "scale": "full",
+      "stem": "characters",
+      "bar": 4,
+      "beat": 1.0
+    },
+    {
+      "name": "B character hit",
+      "seconds": 5.0,
+      "sample": 240000,
+      "detail": "First compression tap on 820 sessions.",
+      "kind": "character-hit",
+      "character": "B",
+      "voice": "rim",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 4,
+      "beat": 4.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 5.333333333,
+      "sample": 256000,
+      "bar": 5,
+      "beat": 1.0
+    },
+    {
+      "name": "C character hit",
+      "seconds": 5.5,
+      "sample": 264000,
+      "detail": "Second compression tap on 295 days.",
+      "kind": "character-hit",
+      "character": "C",
+      "voice": "vowel",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 5,
+      "beat": 1.5
+    },
+    {
+      "name": "A character hit",
+      "seconds": 6.0,
+      "sample": 288000,
+      "detail": "Short synth answer on One summary.",
+      "kind": "character-hit",
+      "character": "A",
+      "voice": "stab",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 5,
+      "beat": 3.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 6.666666667,
+      "sample": 320000,
+      "bar": 6,
+      "beat": 1.0
+    },
+    {
+      "name": "pre-impact rise",
+      "seconds": 7.24,
+      "sample": 347520,
+      "detail": "Filtered air and pitch rise.",
+      "endSeconds": 7.79,
+      "endSample": 373920,
+      "bar": 6,
+      "beat": 2.72
+    },
+    {
+      "name": "B character hit",
+      "seconds": 7.5,
+      "sample": 360000,
+      "detail": "Clipped pickup into the stop.",
+      "kind": "character-hit",
+      "character": "B",
+      "voice": "rim",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 6,
+      "beat": 3.5
+    },
+    {
+      "name": "pre-impact stop",
+      "seconds": 7.79,
+      "sample": 373920,
+      "detail": "Full arrangement pause. End is the next musical entry.",
+      "endSeconds": 8.0,
+      "endSample": 384000,
+      "bar": 6,
+      "beat": 4.37
+    },
+    {
+      "name": "downbeat",
+      "seconds": 8.0,
+      "sample": 384000,
+      "bar": 7,
+      "beat": 1.0
+    },
+    {
+      "name": "bar-5 hit",
+      "seconds": 8.0,
+      "sample": 384000,
+      "detail": "Dmaj9 chord, tight kick and ensemble accent for the hours question.",
+      "bar": 7,
+      "beat": 1.0
+    },
+    {
+      "name": "Ensemble character hit",
+      "seconds": 8.0,
+      "sample": 384000,
+      "detail": "Short ensemble accent for the hours question.",
+      "kind": "character-hit",
+      "character": "Ensemble",
+      "voice": "ensemble",
+      "scale": "full",
+      "stem": "characters",
+      "bar": 7,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 9.333333333,
+      "sample": 448000,
+      "bar": 8,
+      "beat": 1.0
+    },
+    {
+      "name": "B character hit",
+      "seconds": 9.5,
+      "sample": 456000,
+      "detail": "Small tap while the counter waits.",
+      "kind": "character-hit",
+      "character": "B",
+      "voice": "rim",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 8,
+      "beat": 1.5
+    },
+    {
+      "name": "guess card",
+      "seconds": 10.0,
+      "sample": 480000,
+      "detail": "Filtered vowel for Go on. Guess.",
+      "kind": "character-hit",
+      "character": "C",
+      "voice": "vowel",
+      "scale": "full",
+      "stem": "characters",
+      "bar": 8,
+      "beat": 3.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 10.666666667,
+      "sample": 512000,
+      "bar": 9,
+      "beat": 1.0
+    },
+    {
+      "name": "higher-card rise",
+      "seconds": 10.87,
+      "sample": 521760,
+      "detail": "Filtered air and pitch rise.",
+      "endSeconds": 11.9,
+      "endSample": 571200,
+      "bar": 9,
+      "beat": 1.61
+    },
+    {
+      "name": "higher 1",
+      "seconds": 11.0,
+      "sample": 528000,
+      "detail": "First Higher, short and left.",
+      "kind": "character-hit",
+      "character": "C",
+      "voice": "vowel",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 9,
+      "beat": 2.0
+    },
+    {
+      "name": "higher 2",
+      "seconds": 11.5,
+      "sample": 552000,
+      "detail": "Second Higher, pitched up and thrown right.",
+      "kind": "character-hit",
+      "character": "C",
+      "voice": "vowel",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 9,
+      "beat": 3.5
+    },
+    {
+      "name": "pre-reveal stop",
+      "seconds": 11.92,
+      "sample": 572160,
+      "detail": "Full arrangement pause. End is the next musical entry.",
+      "endSeconds": 12.0,
+      "endSample": 576000,
+      "bar": 9,
+      "beat": 4.76
+    },
+    {
+      "name": "downbeat",
+      "seconds": 12.0,
+      "sample": 576000,
+      "bar": 10,
+      "beat": 1.0
+    },
+    {
+      "name": "number reveal accent",
+      "seconds": 12.0,
+      "sample": 576000,
+      "detail": "Full hook on Amaj9 with wide synth, strings, kick and crash for ≈ 994 hours.",
+      "bar": 10,
+      "beat": 1.0
+    },
+    {
+      "name": "Ensemble character hit",
+      "seconds": 12.0,
+      "sample": 576000,
+      "detail": "Wide-band arrival on ≈ 994, with a centered synthetic vowel attack.",
+      "kind": "character-hit",
+      "character": "Ensemble",
+      "voice": "ensemble",
+      "scale": "full",
+      "stem": "characters",
+      "bar": 10,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 13.333333333,
+      "sample": 640000,
+      "bar": 11,
+      "beat": 1.0
+    },
+    {
+      "name": "A character hit",
+      "seconds": 14.0,
+      "sample": 672000,
+      "detail": "Short upper-register reply on ≈ 41 days.",
+      "kind": "character-hit",
+      "character": "A",
+      "voice": "stab",
+      "scale": "chibi",
+      "stem": "characters",
+      "bar": 11,
+      "beat": 3.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 14.666666667,
+      "sample": 704000,
+      "bar": 12,
+      "beat": 1.0
+    },
+    {
+      "name": "chorus stop accent",
+      "seconds": 15.0,
+      "sample": 720000,
+      "detail": "Full-band Dmaj9 punctuation on the final day cells.",
+      "bar": 12,
+      "beat": 2.0
+    },
+    {
+      "name": "joke silence",
+      "seconds": 15.3,
+      "sample": 734400,
+      "detail": "The band stops for Six short / So close.",
+      "endSeconds": 17.9,
+      "endSample": 859200,
+      "bar": 12,
+      "beat": 2.9
+    },
+    {
+      "name": "downbeat",
+      "seconds": 16.0,
+      "sample": 768000,
+      "bar": 13,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 17.333333333,
+      "sample": 832000,
+      "bar": 14,
+      "beat": 1.0
+    },
+    {
+      "name": "night pickup",
+      "seconds": 17.9,
+      "sample": 859200,
+      "detail": "Filtered air and pitch rise.",
+      "endSeconds": 17.99,
+      "endSample": 863520,
+      "bar": 14,
+      "beat": 2.7
+    },
+    {
+      "name": "transition switch-up",
+      "seconds": 18.0,
+      "sample": 864000,
+      "detail": "Mid-bar turn into F-sharp minor. Wide kit falls away to tight low bass and rim.",
+      "bar": 14,
+      "beat": 3.0
+    },
+    {
+      "name": "C character hit",
+      "seconds": 18.0,
+      "sample": 864000,
+      "detail": "Low filtered breath on the turn to night.",
+      "kind": "character-hit",
+      "character": "C",
+      "voice": "vowel",
+      "scale": "full",
+      "stem": "characters",
+      "bar": 14,
+      "beat": 3.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 18.666666667,
+      "sample": 896000,
+      "bar": 15,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 20.0,
+      "sample": 960000,
+      "bar": 16,
+      "beat": 1.0
+    },
+    {
+      "name": "clock tick",
+      "seconds": 20.0,
+      "sample": 960000,
+      "detail": "Elapsed hour 1 lands. A short, dry mechanical tick.",
+      "kind": "clock-tick",
+      "hour": 1,
+      "stem": "characters",
+      "clockDownbeat": true,
+      "bar": 16,
+      "beat": 1.0
+    },
+    {
+      "name": "clock tick",
+      "seconds": 20.666666667,
+      "sample": 992000,
+      "detail": "Elapsed hour 2 lands. A short, dry mechanical tick.",
+      "kind": "clock-tick",
+      "hour": 2,
+      "stem": "characters",
+      "clockDownbeat": true,
+      "bar": 16,
+      "beat": 3.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 21.333333333,
+      "sample": 1024000,
+      "bar": 17,
+      "beat": 1.0
+    },
+    {
+      "name": "clock tick",
+      "seconds": 21.333333333,
+      "sample": 1024000,
+      "detail": "Elapsed hour 3 lands. A short, dry mechanical tick.",
+      "kind": "clock-tick",
+      "hour": 3,
+      "stem": "characters",
+      "clockDownbeat": true,
+      "bar": 17,
+      "beat": 1.0
+    },
+    {
+      "name": "clock tick",
+      "seconds": 22.0,
+      "sample": 1056000,
+      "detail": "Elapsed hour 4 lands. A short, dry mechanical tick.",
+      "kind": "clock-tick",
+      "hour": 4,
+      "stem": "characters",
+      "clockDownbeat": true,
+      "bar": 17,
+      "beat": 3.0
+    },
+    {
+      "name": "clock tick",
+      "seconds": 22.333333333,
+      "sample": 1072000,
+      "detail": "Elapsed hour 5 lands. A short, dry mechanical tick.",
+      "kind": "clock-tick",
+      "hour": 5,
+      "stem": "characters",
+      "clockDownbeat": true,
+      "bar": 17,
+      "beat": 4.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 22.666666667,
+      "sample": 1088000,
+      "bar": 18,
+      "beat": 1.0
+    },
+    {
+      "name": "clock tick",
+      "seconds": 22.666666667,
+      "sample": 1088000,
+      "detail": "Elapsed hour 6 lands. A short, dry mechanical tick.",
+      "kind": "clock-tick",
+      "hour": 6,
+      "stem": "characters",
+      "clockDownbeat": true,
+      "bar": 18,
+      "beat": 1.0
+    },
+    {
+      "name": "clock catch",
+      "seconds": 22.942,
+      "sample": 1101216,
+      "detail": "Full arrangement pause. End is the next musical entry.",
+      "endSeconds": 23.0,
+      "endSample": 1104000,
+      "bar": 18,
+      "beat": 1.826
+    },
+    {
+      "name": "cliffhanger accent",
+      "seconds": 23.0,
+      "sample": 1104000,
+      "detail": "Dry mechanical shutter on 03:58. The night pulse stops.",
+      "bar": 18,
+      "beat": 2.0
+    },
+    {
+      "name": "B character hit",
+      "seconds": 23.0,
+      "sample": 1104000,
+      "detail": "Mechanical shutter marks the clock stop.",
+      "kind": "character-hit",
+      "character": "B",
+      "voice": "shutter",
+      "scale": "full",
+      "stem": "characters",
+      "bar": 18,
+      "beat": 2.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 24.0,
+      "sample": 1152000,
+      "bar": 19,
+      "beat": 1.0
+    },
+    {
+      "name": "end-card line",
+      "seconds": 24.0,
+      "sample": 1152000,
+      "detail": "A single muted C-sharp catches We need to talk about 03:58.",
+      "bar": 19,
+      "beat": 1.0
+    },
+    {
+      "name": "downbeat",
+      "seconds": 25.333333333,
+      "sample": 1216000,
+      "bar": 20,
+      "beat": 1.0
+    },
+    {
+      "name": "final stinger",
+      "seconds": 25.333333333,
+      "sample": 1216000,
+      "detail": "FORK blink and seal stamp. The six-note theme in double time resolves to A6/9.",
+      "endSeconds": 26.733333333,
+      "endSample": 1283200,
+      "bar": 20,
+      "beat": 1.0
+    },
+    {
+      "name": "stinger note",
+      "seconds": 25.333333333,
+      "sample": 1216000,
+      "detail": "Theme note 1 of 6.",
+      "kind": "stinger-note",
+      "midi": 64,
+      "stem": "lead",
+      "bar": 20,
+      "beat": 1.0
+    },
+    {
+      "name": "stinger note",
+      "seconds": 25.416666667,
+      "sample": 1220000,
+      "detail": "Theme note 2 of 6.",
+      "kind": "stinger-note",
+      "midi": 66,
+      "stem": "lead",
+      "bar": 20,
+      "beat": 1.25
+    },
+    {
+      "name": "stinger note",
+      "seconds": 25.5,
+      "sample": 1224000,
+      "detail": "Theme note 3 of 6.",
+      "kind": "stinger-note",
+      "midi": 73,
+      "stem": "lead",
+      "bar": 20,
+      "beat": 1.5
+    },
+    {
+      "name": "stinger note",
+      "seconds": 25.708333333,
+      "sample": 1234000,
+      "detail": "Theme note 4 of 6.",
+      "kind": "stinger-note",
+      "midi": 71,
+      "stem": "lead",
+      "bar": 20,
+      "beat": 2.125
+    },
+    {
+      "name": "stinger note",
+      "seconds": 25.791666667,
+      "sample": 1238000,
+      "detail": "Theme note 5 of 6.",
+      "kind": "stinger-note",
+      "midi": 68,
+      "stem": "lead",
+      "bar": 20,
+      "beat": 2.375
+    },
+    {
+      "name": "stinger note",
+      "seconds": 25.875,
+      "sample": 1242000,
+      "detail": "Theme note 6 of 6.",
+      "kind": "stinger-note",
+      "midi": 69,
+      "stem": "lead",
+      "bar": 20,
+      "beat": 2.625
+    },
+    {
+      "name": "stinger resolution",
+      "seconds": 25.875,
+      "sample": 1242000,
+      "detail": "The final A lands with the A6/9 voicing.",
+      "bar": 20,
+      "beat": 2.625
+    },
+    {
+      "name": "downbeat",
+      "seconds": 26.666666667,
+      "sample": 1280000,
+      "bar": 21,
+      "beat": 1.0
+    },
+    {
+      "name": "tail end",
+      "seconds": 26.733333333,
+      "sample": 1283200,
+      "detail": "End of the stinger decay. Digital silence through picture end.",
+      "bar": 21,
+      "beat": 1.2
+    }
+  ],
+  "clockDownbeatMeter": [
+    {
+      "startSample": 960000,
+      "timeSignature": [
+        2,
+        4
+      ]
+    },
+    {
+      "startSample": 1056000,
+      "timeSignature": [
+        1,
+        4
+      ]
+    }
+  ]
+}

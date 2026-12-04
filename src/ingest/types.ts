@@ -1,5 +1,6 @@
 import type {
   CapabilityMatrix,
+  ContentRole,
   HarnessId,
   SnapshotMethod,
   ToolFamily,
@@ -110,11 +111,20 @@ export interface CandidateLocation {
   hasCredentialRiskWarning: boolean;
 }
 
+export interface ContentSink {
+  add(role: ContentRole, session: string, tsMs: number, eventKey: string, text: string): void;
+  skip(): void;
+  /** Feeds the open-vocabulary veto only (R2). The text is never counted and never stored. */
+  identifiers(text: string, kind: 'path' | 'text'): void;
+}
+
 export interface AdapterParseContext {
+  content?: ContentSink;
   candidate: CandidateLocation;
-  hmacSecret: Buffer;
+  hmacSecret: Uint8Array;
   stagingDir: string;
-  onProgress?: (filesDone: number, filesTotal: number, eventsProcessed: number) => void;
+  crossCandidateEvents?: boolean;
+  onProgress?: (filesDone: number, filesTotal: number, eventsProcessed: number, bytesProcessed: number) => void;
   signal?: AbortSignal;
 }
 
@@ -134,6 +144,6 @@ export interface HarnessAdapter {
   readonly tier: 1 | 2;
   readonly version: string;
   readonly defaultRetentionDays: number | null;
-  discover(options: { customInputDir?: string; homeDir: string; env: NodeJS.ProcessEnv; platform: NodeJS.Platform }): Promise<CandidateLocation[]>;
+  discover(options: { customInputDir?: string; homeDir: string; env: Record<string, string | undefined>; platform: string }): Promise<CandidateLocation[]>;
   parse(ctx: AdapterParseContext): Promise<AdapterParseResult>;
 }
