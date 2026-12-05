@@ -211,22 +211,17 @@ test('clean-room npm pack installs with --ignore-scripts and runs end-to-end in 
       assert.match(csp, /style-src-attr 'none'/);
 
       // Verify #token was stripped immediately via history.replaceState
-      const withWords = page.locator('button:has-text("Start with word stats")');
-      const without = page.locator('button:has-text("Start without")');
-      await withWords.waitFor({ state: 'visible', timeout: 10_000 });
+      // One button, word stats on by default; "Skip word stats" is the quiet way to a metadata-only film
+      const unwrap = page.locator('button:has-text("Unwrap my")');
+      const skip = page.locator('button:has-text("Skip word stats")');
+      await unwrap.waitFor({ state: 'visible', timeout: 10_000 });
       assert.equal(new URL(page.url()).hash, '', 'Bootstrap #token must be stripped from URL');
 
       await page.screenshot({ path: join(shotsDir, 'e2e-live-00-checkin.png') });
 
-      // One click, two equal choices, neither pre-selected: Enter in the form must never pick "Start with word stats"
-      assert.equal(await without.count(), 1);
-      assert.equal(await withWords.evaluate((b) => b === document.activeElement), false, 'word stats must not be focused by default');
-      await page.fill('input.field', 'e2e');
-      await page.keyboard.press('Enter');
-      await page.waitForTimeout(500);
-      assert.equal(await withWords.isVisible(), true, 'Enter must not start a scan when the choice is pending');
-      // Consent: one click starts the counted scan; the film (src/web/film) starts by itself, no second screen.
-      await withWords.click();
+      assert.equal(await skip.count(), 1);
+      // One click starts the counted scan; the film (src/web/film) starts by itself, no second screen.
+      await unwrap.click();
       await page.locator('.film #slide-title').filter({ hasText: /\S/ }).waitFor({ state: 'attached', timeout: 30_000 });
       await page.screenshot({ path: join(shotsDir, 'e2e-live-01-film-start.png') });
       assert.ok(await page.locator('.film #start').evaluate((el) => el.hasAttribute('hidden')), 'no film start screen after the one click');

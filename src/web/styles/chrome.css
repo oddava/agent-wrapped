@@ -151,7 +151,8 @@
   gap: 8px;
 }
 .trust li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--a1); }
-.go { display: flex; flex-wrap: wrap; gap: 12px; width: min(100%, 680px); }
+.go { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: min(100%, 680px); }
+.go__skip { font-size: 14px; opacity: 0.7; }
 .go .field { flex: 1 1 240px; }
 .error {
   font-weight: 600;

@@ -586,45 +586,94 @@ export function identitySlide(D) {
 
 // =========================================================================================== SHARE (9:16 card, Save image, Replay)
 /** the card as a display list in 1080×1920 card units: shapes (SVG, no text) + texts (drawn as SVG text in the film, fillText in the PNG) */
+/** the card's colourways ("Customize card"); every one keeps ink-on-colour contrast for the title and solid tiles for the stats */
+export const CARD_THEME = {
+  pink: { bg: PINK, ink: INK, plate: YEL, ribbon: INK, ribbonText: YEL, tile: INK, tileText: PAPER, label: PINK, shadow: YEL, rays: PAPER, halo: YEL, ped: INK, pedText: YEL },
+  yellow: { bg: YEL, ink: INK, plate: PINK, ribbon: INK, ribbonText: YEL, tile: INK, tileText: PAPER, label: YEL, shadow: PINK, rays: PAPER, halo: PINK, ped: INK, pedText: YEL },
+  blue: { bg: INKS.blue, ink: PAPER, plate: INK, ribbon: YEL, ribbonText: INK, tile: PAPER, tileText: INK, label: INKS.blue, shadow: INK, rays: PAPER, halo: YEL, ped: INK, pedText: YEL },
+  night: { bg: DARK, ink: PAPER, plate: PINK, ribbon: PINK, ribbonText: INK, tile: NIGHT, tileText: PAPER, label: YEL, shadow: PINK, rays: INKS.violet, halo: YEL, ped: PINK, pedText: INK },
+};
 export function cardLayout(D) {
-  const I = D.identity, S_ = D.share, W = 1080, H = 1920;
+  const I = D.identity, S_ = D.share, W = 1080, H = 1920, M = 84, CW = W - 2 * M, CX = W / 2;
+  const C = CARD_THEME[D.card?.theme] || CARD_THEME.pink;
   const shapes = [], texts = [];
   const t = (x, y, str, o) => texts.push({ x, y, str, ...o });
-  shapes.push(rect(0, 0, W, H, PINK));
-  // a cell pattern band and the misregistered plate under the name
+  const rr = (x, y, w, h, r, fill, more = '') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${r}" fill="${fill}"${more}/>`;
+  // ---- ground: the plate, a faint cell pattern, and a certificate frame
+  shapes.push(rect(0, 0, W, H, C.bg));
   let cells = '';
   for (let j = 0; j < 22; j++) for (let i = 0; i < 12; i++) if ((i * 7 + j * 3) % 5 === 0) cells += cellPath(40 + i * 86, 40 + j * 86, 14, 26);
-  shapes.push(`<path d="${cells}" fill="${INK}" opacity="0.07"/>`);
-  t(70, 130, `COAUTHORED · ${D.yearStr}`, { cls: 'monob', size: 60, fill: INK });
-  const nameS = Math.min(190, fitSize(I.name, 'ax', W - 140));
-  t(70, 300, I.chrono || 'Provisional', { cls: 'ax112', size: 72, fill: INK });
-  t(78, 300 + nameS * 0.95 + 8, I.name, { cls: 'ax', size: nameS, fill: YEL, ls: -0.02 });
-  t(70, 300 + nameS * 0.95, I.name, { cls: 'ax', size: nameS, fill: INK, ls: -0.02 });
-  const tl = wrap(I.tagline, I.tagline.length > 28 ? 2 : 1);
-  const ts = Math.min(64, fitAll(tl, 'ax112', W - 140));
-  const tY = 300 + nameS * 0.95 + ts * 1.5;
-  tl.forEach((l, i) => t(70, tY + i * ts * 1.15, l, { cls: 'ax112', size: ts, fill: INK }));
-  // the collectible
-  const id = I.lead, cw = I.chrono ? CHRONO[I.chrono] : undefined;
-  const acc = id === 'fork' ? ['baton', 'bowtie'] : I.provisional ? ['shoshinsha', 'bowtie'] : ['bowtie'];
-  const charTop = tY + (tl.length - 1) * ts * 1.15 + 40, statsTop = 1180;
-  const sc = Math.min(2.4, (statsTop - 40 - charTop) / CAST[id].height);
-  shapes.push(agent(id, { x: W * 0.72, y: statsTop - 30, s: sc, acc, colorway: cw, cu: true, flip: true, turn: 0.2, armR: 150, armL: id === 'fork' ? 30 : 150, expr: 'smug' }));
-  shapes.push(rect(70, statsTop - 30, W - 140, 8, INK));
-  // stats: the value big on the left, its label (≤ 2 lines) on the right; no dates, no times (src/report/share.ts defaults)
-  // opt-in word stats (v2.1) join the default stats; never private phrases, never the safety counts
-  const allStats = [...S_.stats, ...(D.shareExtra || [])];
-  const rowH = Math.min(150, (1730 - statsTop) / Math.max(1, allStats.length));
-  allStats.forEach((st, i) => {
-    const y = statsTop + i * rowH + rowH * 0.62;
-    const vs = Math.min(104, rowH * 0.66), lx = Math.max(470, 70 + measure(st.value, 'ax', vs, -0.02) + 48);
-    t(70, y, st.value, { cls: 'ax', size: vs, fill: INK, ls: -0.02 });
-    const ll = st.label.length > 12 ? wrap(st.label, 2) : [st.label];
-    const lsz = Math.min(60, ...ll.map((l) => fitSize(l, 'monob', W - 70 - lx)));
-    ll.forEach((l, j) => t(lx, y - (ll.length - 1) * lsz * 1.08 + j * lsz * 1.08, l, { cls: 'monob', size: lsz, fill: INK }));
+  shapes.push(`<path d="${cells}" fill="${C.ink}" opacity="0.06"/>`);
+  shapes.push(rr(30, 30, W - 60, H - 60, 40, 'none', ` stroke="${C.ink}" stroke-width="6"`));
+  const behind = shapes.length; // the sunburst is inserted here, under the title and the tiles
+  // ---- header: wordmark, and the name or handle the user typed (else the year)
+  t(M, 128, 'COAUTHORED', { cls: 'monob', size: 40, fill: C.ink });
+  const who = D.card?.handle || '';
+  t(W - M, 128, who || D.yearStr, { cls: 'monob', size: who ? Math.min(40, fitSize(who, 'monob', CW * 0.5)) : 40, fill: C.ink, anchor: 'end' });
+  // ---- the award ribbon
+  const kick = `YOUR ${D.yearStr} TITLE`, ks = 32, kw = measure(kick, 'monob', ks) + 72;
+  shapes.push(rr(CX - kw / 2, 182, kw, 66, 33, C.ribbon));
+  t(CX, 182 + 45, kick, { cls: 'monob', size: ks, fill: C.ribbonText, anchor: 'middle' });
+  // ---- the title: chronotype, name (one or two lines, on a misregistered plate), tagline
+  let y = 300;
+  if (I.chrono || I.provisional) {
+    const c = I.chrono || 'Provisional', cs = Math.min(64, fitSize(c, 'ax112', CW));
+    y += cs; t(CX, y, c, { cls: 'ax112', size: cs, fill: C.ink, anchor: 'middle' });
+  }
+  let nl = [I.name], ns = Math.min(168, fitSize(I.name, 'ax', CW, -0.02));
+  if (ns < 118 && I.name.includes(' ')) { nl = wrap(I.name, 2); ns = Math.min(150, fitAll(nl, 'ax', CW, -0.02)); }
+  y += 18;
+  nl.forEach((l) => {
+    y += ns * 0.92;
+    t(CX + 8, y + 8, l, { cls: 'ax', size: ns, fill: C.plate, ls: -0.02, anchor: 'middle' });
+    t(CX, y, l, { cls: 'ax', size: ns, fill: C.ink, ls: -0.02, anchor: 'middle' });
   });
-  t(70, 1818, 'coauthored', { cls: 'monob', size: 60, fill: INK });
-  t(70, 1884, 'npx coauthored', { cls: 'monob', size: 60, fill: INK });
+  const tl = wrap(I.tagline, I.tagline.length > 26 ? 2 : 1), ts = Math.min(46, fitAll(tl, 'ax112', CW));
+  y += Math.max(26, ns * 0.22); // room for the name's descenders and its plate
+  tl.forEach((l) => { y += ts * 1.22; t(CX, y, l, { cls: 'ax112', size: ts, fill: C.ink, anchor: 'middle' }); });
+  const heroTop = y + 40;
+  // ---- the stats: tiles, two to a row, a lone last tile spans the row; value big, label under it, never overlapping
+  // the user's picks from "Customize card" (never private phrases, never the safety counts), else the default stats
+  const all = (D.card?.stats || [...S_.stats, ...(D.shareExtra || [])]).slice(0, 6);
+  const gap = 24, tileH = 180, tileW = (CW - gap) / 2, rows = Math.ceil(all.length / 2);
+  const statsTop = 1752 - rows * tileH - Math.max(0, rows - 1) * gap;
+  all.forEach((st, i) => {
+    const r = Math.floor(i / 2), c = i % 2, span = i === all.length - 1 && all.length % 2 === 1;
+    const x = M + c * (tileW + gap), ty = statsTop + r * (tileH + gap), w = span ? CW : tileW, inner = w - 64;
+    shapes.push(rr(x + 10, ty + 10, w, tileH, 28, C.shadow), rr(x, ty, w, tileH, 28, C.tile));
+    const vs = Math.min(84, fitSize(st.value, 'ax', inner, -0.02));
+    t(x + 32, ty + 32 + vs * 0.78, st.value, { cls: 'ax', size: vs, fill: C.tileText, ls: -0.02 });
+    const label = /^[A-Z][a-z]/.test(st.label) ? st.label[0].toLowerCase() + st.label.slice(1) : st.label;
+    let ll = [label], lz = Math.min(30, fitSize(label, 'monob', inner));
+    if (lz < 24 && label.includes(' ')) { ll = wrap(label, 2); lz = Math.min(28, fitAll(ll, 'monob', inner)); }
+    ll.forEach((l, j) => t(x + 32, ty + tileH - 30 - (ll.length - 1 - j) * lz * 1.2, l, { cls: 'monob', size: lz, fill: C.label }));
+  });
+  // ---- the trophy: a sunburst, a podium engraved with the year, the lead character on top
+  // with few stats the band is tall: the trophy keeps its size and sits in the middle of it
+  const room = statsTop - 24 - heroTop, trophyH = Math.min(room, 660);
+  const pedTop = statsTop - 150 - (room - trophyH) / 2, heroH = pedTop - heroTop - (room - trophyH) / 2;
+  const id = I.lead, cw = I.chrono ? CHRONO[I.chrono] : undefined, cast = CAST[id];
+  const sc = Math.max(0.6, Math.min(2.3, (heroH - 20) / cast.height, 400 / cast.height, 380 / cast.width));
+  // the halo sits behind the character; the rays reach past it, and end near the tagline where there's room
+  const cy = pedTop - cast.height * sc * 0.5, halo = Math.min(cast.height * sc * 0.58, (cy - heroTop) * 0.8);
+  const R = Math.max(halo * 1.5, Math.min(520, cy - heroTop + 4));
+  const bodyColor = cw ? cw.color : cast.color;
+  const haloFill = bodyColor === C.halo ? (C.halo === PAPER ? YEL : PAPER) : C.halo; // never a halo the colour of the character
+  let rays = '';
+  for (let k = 0; k < 18; k++) {
+    const a0 = (k / 18) * Math.PI * 2, a1 = a0 + Math.PI / 36;
+    rays += `M${CX.toFixed(1)} ${cy.toFixed(1)}L${(CX + R * Math.cos(a0)).toFixed(1)} ${(cy + R * Math.sin(a0)).toFixed(1)}L${(CX + R * Math.cos(a1)).toFixed(1)} ${(cy + R * Math.sin(a1)).toFixed(1)}Z`;
+  }
+  // clipped to the band between the tagline and the tiles, so no ray crosses a word
+  const band = `<clipPath id="card-band"><rect x="36" y="${(heroTop - 12).toFixed(1)}" width="${W - 72}" height="${(statsTop - 12 - heroTop).toFixed(1)}"/></clipPath>`;
+  shapes.splice(behind, 0, `${band}<g clip-path="url(#card-band)"><path d="${rays}" fill="${C.rays}" opacity="0.5"/><circle cx="${CX}" cy="${cy.toFixed(1)}" r="${halo.toFixed(1)}" fill="${haloFill}"/></g>`);
+  shapes.push(rr(CX - 250, pedTop, 500, 30, 10, C.ped), `<path d="M${CX - 220} ${pedTop + 30}h440l26 96h-492z" fill="${C.ped}"/>`);
+  t(CX, pedTop + 104, D.yearStr, { cls: 'ax', size: 58, fill: C.pedText, anchor: 'middle', ls: 0.04 });
+  const acc = id === 'fork' ? ['baton', 'bowtie'] : I.provisional ? ['shoshinsha', 'bowtie'] : ['bowtie'];
+  shapes.push(agent(id, { x: CX, y: pedTop + 14 * sc, s: sc, acc, colorway: cw, cu: true, flip: true, turn: 0.2, armR: 150, armL: id === 'fork' ? 30 : 150, expr: 'smug' }));
+  // ---- footer
+  t(M, 1846, 'npx coauthored', { cls: 'monob', size: 40, fill: C.ink });
+  t(W - M, 1846, 'made with my agents', { cls: 'mono', size: 30, fill: C.ink, anchor: 'end' });
   return { W, H, shapes: shapes.join(''), texts };
 }
 export function shareSlide(D) {
@@ -639,7 +688,7 @@ export function shareSlide(D) {
     frame(τ, L, M) {
       const { P, W, H } = L, tq = q2(τ, M);
       const { items, add } = bag();
-      const key = JSON.stringify(D.shareExtra || []);
+      const key = JSON.stringify([D.shareExtra || [], D.card || null]);
       if (!cache || cache.key !== key) cache = { ...cardLayout(D), key };
       const C = cache;
       const ch = P ? Math.min(H * 0.72, (W * 0.84) * (16 / 9)) : H * 0.9;

@@ -96,7 +96,7 @@ export async function loadFacts(url, opts) {
 import { estimate } from './content.js';
 import { CREW } from './crew-copy.js';
 const pct = (x) => Math.round(x * 100);
-const SHARE_LABEL = { sessions: 'sessions', launches: 'subagents launched', written: 'tokens written', 'cache-share': 'reads from cache', streak: 'longest streak', parallelism: 'parallelism' };
+const SHARE_LABEL = { sessions: 'sessions', launches: 'subagents launched', written: 'tokens written', 'cache-share': 'reads from cache', streak: 'longest streak', parallelism: 'parallelism', 'solar-noon': 'my peak prompt time', 'api-equivalent': 'at API list prices' };
 // tool family → its character; the verb ("ran commands", …) is the bank's (crew-copy.js)
 const FAMILY = { execute: 'bash', modify: 'patch', investigate: 'grep', plan: 'todo', delegate: 'fork', research: 'curl' };
 const LEAD = { conductor: 'fork', architect: 'todo', 'pair-programmer': 'patch', archaeologist: 'grep', surgeon: 'patch', 'shell-whisperer': 'bash', 'deep-diver': 'grep', nomad: 'curl', metronome: 'todo', sprinter: 'bash', 'free-radical': 'curl', rookie: 'patch' };
@@ -181,8 +181,11 @@ export function factsV2(r, { hoursStr, md }) {
   }
   // ---- share card: default share policy (src/report/share.ts): non-sensitive default stats; no dates, no times
   // src/web: a stat that rounds to nothing ("≈ 0 hours") is dropped, never shown as 0; "1 session", not "1 sessions"
-  const stats = (r.shareableStats || []).filter((s) => s.defaultSelected && !s.sensitiveByDefault && !(s.id === 'active-time' && hoursStr === '0')).slice(0, 4)
-    .map((s) => (s.id === 'active-time' ? { label: 'hours with agents', value: `≈ ${hoursStr}` } : { label: s.id === 'sessions' && s.value === '1' ? 'session' : SHARE_LABEL[s.id] || s.label, value: s.epistemic === 'estimated' && !s.value.includes('≈') ? `≈ ${s.value}` : s.value }));
-  out.share = { stats, closing: `That was your ${(r.capturedWindow?.startDate || '2026').slice(0, 4)} with agents. Same time next year.` };
+  const card = (s) => (s.id === 'active-time' ? { id: s.id, label: 'hours with agents', value: `≈ ${hoursStr}` } : { id: s.id, label: s.id === 'sessions' && s.value === '1' ? 'session' : SHARE_LABEL[s.id] || s.label, value: s.epistemic === 'estimated' && !s.value.includes('≈') ? `≈ ${s.value}` : s.value });
+  const usable = (r.shareableStats || []).filter((s) => !(s.id === 'active-time' && hoursStr === '0'));
+  const stats = usable.filter((s) => s.defaultSelected && !s.sensitiveByDefault).slice(0, 4).map(card);
+  // "Customize card": every shareable stat can be picked; the sensitive ones (a clock time, a dollar figure) start unticked
+  const pool = usable.map(card);
+  out.share = { stats, pool, closing: `That was your ${(r.capturedWindow?.startDate || '2026').slice(0, 4)} with agents. Same time next year.` };
   return out;
 }

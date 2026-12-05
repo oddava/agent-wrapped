@@ -17,7 +17,7 @@ try {
     const page = await ctx.newPage();
     try {
       await page.goto(url);
-      await page.waitForSelector('button:has-text("Start with word stats")');
+      await page.waitForSelector('button:has-text("Unwrap my")');
       await page.waitForTimeout(2200);
       await page.screenshot({ path: join(OUT, `checkin-${w}x${h}.png`), fullPage: true });
     } finally { await ctx.close(); child.kill(); }

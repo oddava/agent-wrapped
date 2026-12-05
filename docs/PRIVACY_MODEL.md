@@ -16,7 +16,7 @@
 3. **Separate Consent for Source Access and Word Counting:**
    - Discovery enumerates only bounded default harness roots using directory/file `stat` metadata.
    - No session file or SQLite database is opened for content reading until the user explicitly confirms the approved candidate list (tearing the Chain-of-Custody seal in the browser, typing `RELEASE` in `--terminal`, or passing `--confirm` in non-interactive automation).
-   - Word counting defaults off and is terminal-only until the browser ships consent and review controls. An independent `COUNT` prompt or the pair `--content --confirm-content` enables it after metadata consent. Browser content endpoints return 404.
+   - In the browser, word counting is on by default (the "Unwrap" button); "Skip word stats" starts a metadata-only scan. Counting happens in memory in the worker; only counts reach the page. In the terminal it defaults off. An independent `COUNT` prompt or the pair `--content --confirm-content` enables it after metadata consent. Browser content endpoints return 404.
    - Zone 1 analyzes recovered prompt and assistant prose locally. It sends a validated aggregate of allowlisted lexicon terms, emoji and numbers. Only individually kept phrases cross IPC for export. Short-lived text buffers support formats that reconcile patches, snapshots or authorship before analysis.
    - `--include-private-phrases` requires a TTY. The review runs inside the worker, so unreviewed candidates never cross IPC.
      - The count prints first; the review runs on the alternate screen buffer, so revealed terms do not stay in the scrollback.

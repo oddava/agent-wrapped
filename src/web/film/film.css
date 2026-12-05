@@ -148,6 +148,14 @@ svg.measure { position: absolute; left: -9999px; top: 0; visibility: hidden; }
 .film .ws__swear { margin-top: 10px; padding-top: 10px; border-top: 2px solid rgba(22,22,26,0.15); }
 .film .ws__close { margin-top: 12px; }
 .film .ws__caption { margin: 10px 0 0; font-size: 15px; line-height: 1.35; font-weight: 600; }
+.film .ws__h { margin: 14px 0 8px; font-weight: 800; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: baseline; gap: 8px; }
+.film .cz__count { font-family: Martian; font-weight: 700; letter-spacing: 0; opacity: 0.6; }
+.film .cz__themes { display: flex; gap: 10px; }
+.film .cz__swatch { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #16161A; padding: 0; cursor: pointer; }
+.film .cz__swatch[aria-checked="true"] { box-shadow: 0 0 0 3px #F4F1EA, 0 0 0 6px #16161A; }
+.film .cz__swatch--pink { background: #FF48B0; } .film .cz__swatch--yellow { background: #FFE800; } .film .cz__swatch--blue { background: #0078BF; } .film .cz__swatch--night { background: #0B0C1C; }
+.film .cz__handle { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border: 2px solid #16161A; border-radius: 12px; background: #fff; color: #16161A; font: 600 16px Archivo; }
+.film .ws__list input:disabled + span { opacity: 0.45; }
 
 /* ---- integration (src/web): the film owns the whole viewport and resets what the app's base styles set */
 .film { z-index: 1; background: var(--bg); color: var(--fg); overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }

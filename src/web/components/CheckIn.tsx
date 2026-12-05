@@ -5,34 +5,9 @@ import { contentLine } from '../film/copy.js';
 import type { ContentChoice, ScanProgress } from '../types.js';
 import { Brand, Grain } from './ui.js';
 
-interface SampleLexiconRow {
-  id: string;
-  total: number;
-  topTerms: Array<{ term: string; display?: string; count: number }>;
-}
-
-/** Sample chips from the server's fictional sample (`/api/content/sample`): nothing on this machine is read for it. */
-function sampleChips(sample: unknown): string[] {
-  const lex = (sample as { lexicon?: unknown } | null)?.lexicon;
-  if (!Array.isArray(lex)) return [];
-  const rows = lex as SampleLexiconRow[];
-  return ['please', 'thanks', 'why', 'agent-agree']
-    .map((id) => rows.find((r) => r && r.id === id))
-    .filter((r): r is SampleLexiconRow => !!r && typeof r.total === 'number' && r.total > 0 && Array.isArray(r.topTerms))
-    .map((r) => {
-      const t = [...r.topTerms].sort((a, b) => b.count - a.count)[0];
-      return `“${String(t?.display || t?.term || r.id).replace(/'/g, '’')}” ×${r.total.toLocaleString('en-US')}`;
-    });
-}
-
-// the word-count lines are the content copy bank's (content-consent-*); this screen is where the seal is shown
-const SEAL = { 'ui.contentSealShown': true, 'ui.isDemo': false, 'ui.phase2Enabled': true, 'cfact.on': true };
-const seal = (beat: string) => contentLine(beat, SEAL) ?? '';
-
 /**
- * Source approval and the start, in one click. With browser word counting on offer (session.contentUi), two equal
- * buttons, neither pre-selected: "Start with word stats" and "Start without"; each names what it does, and the click
- * starts the scan with that choice. Otherwise one start button. Sample text and presentation mode are small links.
+ * Source approval and the start, in one click. Word stats are counted by default when the server offers them
+ * (session.contentUi): one "Unwrap" button, and a quiet "Skip word stats" link for a metadata-only film.
  */
 export function CheckIn(props: {
   plan: DiscoveryPlan;
@@ -46,16 +21,12 @@ export function CheckIn(props: {
 }) {
   const { plan } = props;
   const [picked, setPicked] = useState<Set<string>>(() => new Set(plan.candidates.map((c) => c.candidateId)));
-  const [handle, setHandle] = useState('');
-  const [presentation, setPresentation] = useState(false);
-  const [chips, setChips] = useState<string[] | null>(null);
   const words = !!props.contentUi && !props.isDemo;
   const go = (count: boolean) => {
     if (picked.size === 0) return;
-    props.onStart([...picked], handle, { count, presentation: count && presentation });
+    props.onStart([...picked], '', { count, presentation: false });
   };
   const none = plan.candidates.length === 0;
-  const risky = plan.candidates.filter((c) => c.hasCredentialRiskWarning && picked.has(c.candidateId));
 
   const toggle = (id: string) =>
     setPicked((s) => {
@@ -107,76 +78,23 @@ export function CheckIn(props: {
           <p className="line rise rise--3">We looked in the usual places for Claude Code, Codex, Gemini CLI, Cursor and friends. Nothing yet.</p>
         )}
 
-        {risky.length ? (
-          <p className="fine rise rise--4">
-            Heads up: {risky.map((c) => c.displayName).join(', ')} keeps a database that may also hold credentials. We read a private copy, skip those columns entirely, and delete the copy after.
-          </p>
-        ) : null}
-
         {!none ? (
           <form
             className="go rise rise--5"
             onSubmit={(e) => {
               e.preventDefault();
-              // Enter in the name field: with two choices on screen it picks neither; with one, it starts
-              if (!words) go(false);
+              go(words);
             }}
           >
-            <input
-              className="field"
-              type="text"
-              maxLength={24}
-              autoComplete="off"
-              spellCheck={false}
-              placeholder="Your name or @handle (optional)"
-              aria-label="Your name or handle, optional"
-              value={handle}
-              onChange={(e) => setHandle(e.target.value)}
-            />
+            <button type="submit" className="cta cta--xl" disabled={picked.size === 0}>
+              Unwrap my {plan.year} <span aria-hidden="true">→</span>
+            </button>
             {words ? (
-              <div className="go__pair" role="group" aria-label={seal('content-consent-title')}>
-                <button type="button" className="cta cta--xl" disabled={picked.size === 0} onClick={() => go(true)}>
-                  {seal('content-consent-start-with')}
-                </button>
-                <button type="button" className="cta cta--xl" disabled={picked.size === 0} onClick={() => go(false)}>
-                  {seal('content-consent-start-without')}
-                </button>
-              </div>
-            ) : (
-              <button type="submit" className="cta cta--xl" disabled={picked.size === 0}>
-                Unwrap my {plan.year} <span aria-hidden="true">→</span>
+              <button type="button" className="link go__skip" disabled={picked.size === 0} onClick={() => go(false)}>
+                Skip word stats
               </button>
-            )}
-          </form>
-        ) : null}
-        {!none && words ? (
-          <div className="go__words rise rise--5">
-            <p className="go__lines">{seal('content-consent-detail')}</p>
-            <p className="go__links">
-              {props.sample ? (
-                <button
-                  type="button"
-                  className="link"
-                  onClick={() => void props.sample!().then((s) => setChips(sampleChips(s)), () => setChips([]))}
-                >
-                  {seal('content-consent-try')}
-                </button>
-              ) : null}
-              <button type="button" className="link" aria-pressed={presentation} onClick={() => setPresentation((p) => !p)} title={seal('content-presentation-detail')}>
-                {seal('content-presentation-toggle')}
-                {presentation ? ': on' : ''}
-              </button>
-            </p>
-            {chips && chips.length ? (
-              <ul className="go__sample" aria-label={seal('content-consent-try')}>
-                {chips.map((c) => (
-                  <li key={c} className="tag">
-                    {c}
-                  </li>
-                ))}
-              </ul>
             ) : null}
-          </div>
+          </form>
         ) : null}
         {none && props.onDemo ? (
           <button type="button" className="cta cta--xl rise rise--5" onClick={props.onDemo}>
@@ -184,7 +102,7 @@ export function CheckIn(props: {
           </button>
         ) : null}
         {none && !props.onDemo ? (
-          <button type="button" className="cta cta--xl rise rise--5" onClick={() => props.onStart([], handle, { count: false, presentation: false })}>
+          <button type="button" className="cta cta--xl rise rise--5" onClick={() => props.onStart([], '', { count: false, presentation: false })}>
             Unwrap anyway <span aria-hidden="true">→</span>
           </button>
         ) : null}

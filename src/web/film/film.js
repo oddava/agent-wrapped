@@ -28,7 +28,8 @@ import { CATEGORIES } from '../../report/content/lexicons.ts';
 import { shareableContentStats } from '../../report/share.ts';
 import { makeContent, planAct, shareCaption } from './content.js';
 import { createPhraseReview } from './content-api.js';
-import { mountSeal, mountDrawer, mountWordStats } from './content-ui.js';
+import { mountSeal, mountDrawer } from './content-ui.js';
+import { mountCustomize } from './customize.js';
 import { v2Line } from './copy.js';
 import './film.css';
 
@@ -55,10 +56,10 @@ const TEMPLATE = (year, receipt) => `
     </div>
     <div class="actions" id="actions">
       <button type="button" class="act act--primary" id="save" hidden>Save image</button>
-      <button type="button" class="act" id="words" hidden aria-expanded="false" aria-controls="wordstats">Word stats</button>
+      <button type="button" class="act" id="words" hidden aria-expanded="false" aria-controls="wordstats">Customize card</button>
       <button type="button" class="act" id="replay" hidden>Replay</button>
     </div>
-    <div class="wordstats" id="wordstats" role="group" aria-label="Word stats on your card" data-no-tap hidden></div>
+    <div class="wordstats" id="wordstats" role="group" aria-label="Customize your card" data-no-tap hidden></div>
     <section class="drawer" id="drawer" aria-label="Your phrases" hidden></section>
     <div class="tapfx" id="tapfx" aria-hidden="true"></div>
     <div class="paused-badge" id="paused-badge" aria-hidden="true" hidden>Paused</div>
@@ -449,7 +450,7 @@ export function mountFilm(root, opts) {
     const showDrawer = !!s.drawer && st.drawerDone == null && τ >= 0;
     if (drawerEl.hidden === showDrawer) { drawerEl.hidden = !showDrawer; if (showDrawer && lastInputKeyboard) later(() => CS.drawer?.focusFirst(), 80); }
     const showReplay = !!s.last && τ >= s.settle(st) - 0.3;
-    if (replayBtn.hidden === showReplay) { replayBtn.hidden = !showReplay; saveBtn.hidden = !showReplay || !s.share; wordsBtn.hidden = !showReplay || !s.share || !D.act?.on || !shareableContentStats(D.report.content, true).length; if (!showReplay) { wordsEl.hidden = true; wordsBtn.setAttribute('aria-expanded', 'false'); } }
+    if (replayBtn.hidden === showReplay) { replayBtn.hidden = !showReplay; saveBtn.hidden = !showReplay || !s.share; wordsBtn.hidden = !showReplay || !s.share; if (!showReplay) { wordsEl.hidden = true; wordsBtn.setAttribute('aria-expanded', 'false'); } }
     if (showReplay && f.buttons) {
       const b = f.buttons;
       actionsEl.style.left = `${(b.x * kScale).toFixed(1)}px`; actionsEl.style.top = `${(b.y * kScale).toFixed(1)}px`; actionsEl.style.width = `${(b.w * kScale).toFixed(1)}px`;
@@ -487,7 +488,15 @@ export function mountFilm(root, opts) {
       mountSeal($('seal'), { bank: contentBank, content: D.report.content, isDemo: true, initial: CS.consent, presentation: CS.presentation, onChange: ({ consent, presentation }) => { CS.consent = consent; CS.presentation = presentation; CS.kept = { phrases: [], words: [], openers: [] }; CS.review = newReview(); replan(); } });
     }
     CS.drawer = mountDrawer(drawerEl, { bank: contentBank, review: { list: (...a) => CS.review.list(...a), reveal: (...a) => CS.review.reveal(...a), keep: (...a) => CS.review.keep(...a), hide: (...a) => CS.review.hide(...a), hideAll: (...a) => CS.review.hideAll(...a), finalize: () => CS.review.finalize(), kept: () => CS.review.kept() }, onDone: (kept) => finishDrawer(kept), announce: (t) => say(t) });
-    if (D.report.content) CS.words = mountWordStats(wordsEl, { stats: (sw) => shareableContentStats(D.report.content, sw), onChange: (sel) => { D.shareExtra = sel.map((x) => ({ label: x.label, value: x.value })); }, labels: { title: 'Word stats on your card', swear: 'Include the swear jar (censored)', close: 'Done' }, caption: (ids2, sw) => shareCaption(CE, D.act, ids2, sw) });
+    // "Customize card": colour, a name or handle, and up to six stats (report stats, plus word stats when they were counted)
+    D.card = { theme: 'pink', handle: '', stats: null };
+    CS.words = mountCustomize(wordsEl, {
+      pool: () => D.share.pool || D.share.stats,
+      words: (sw) => (D.report.content && D.act?.on ? shareableContentStats(D.report.content, sw) : []),
+      initial: { theme: 'pink', handle: '', picked: D.share.stats.map((s) => s.id) },
+      onChange: (c) => { D.card = { theme: c.theme, handle: c.handle, stats: c.stats }; D.shareExtra = []; },
+      caption: (ids2, sw) => (ids2.length ? shareCaption(CE, D.act, ids2, sw) : null),
+    });
     defs.innerHTML = DEFS();
     const want = SL.findIndex((s) => s.id === q.get('slide'));
     st.idx = want >= 0 ? want : 0;
