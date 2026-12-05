@@ -2,6 +2,10 @@
 
 **Your 2026 Coding Wrapped — 100% local, privacy-first, and zero-config.**
 
+![Three Coauthored share cards: a blue Twilight Nomad, a pink Nocturnal Conductor and a yellow Daylight Archaeologist, each with its character on a 2026 podium and stat tiles](docs/images/coauthored-cards.png)
+
+<sub>Share cards from the built-in demo profiles (fictional data).</sub>
+
 Run one command. Tap through your year with AI coding agents as a minimal, kinetic, full-screen story with bold color worlds, interactive reveals, honest receipts, and share-ready posters — **offline-capable, zero accounts, zero API keys, zero uploads.**
 
 ```bash

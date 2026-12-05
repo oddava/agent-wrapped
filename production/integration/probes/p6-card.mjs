@@ -21,7 +21,7 @@ for (const profile of Object.keys(themes)) {
     if (custom) {
       await p.click('#words');
       await p.click(`#wordstats [data-theme="${themes[profile]}"]`);
-      await p.fill('#cz-handle', '@sample_dev');
+      await p.fill('#cz-handle', '@you');
       // the panel re-renders on every change, so pick each box fresh
       for (let k = 0; k < 2; k++) {
         const box = p.locator('#wordstats [data-id^="w:"]:not(:checked):not(:disabled)').first();
