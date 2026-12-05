@@ -1,12 +1,52 @@
 import { basename, join } from 'node:path';
-import { contentExcluded, DeferredContent, textParts } from './content.js';
-import { count, defineAdapter, fileSession, hasCounts, obj, parseJson, profileDirs, str, timestamp, tokens } from './shared.js';
+import { CONTENT_EXCLUDED_FLAGS, contentExcluded, DeferredContent, textParts } from './content.js';
+import { count, defineAdapter, fileSession, hasCounts, obj, parseJson, pick, profileDirs, str, timestamp, tokens } from './shared.js';
 import type { Row } from './shared.js';
 
 const axes = ['input_tokens', 'cached_input_tokens', 'cache_write_input_tokens', 'output_tokens', 'reasoning_output_tokens'] as const;
 const isUsage = (value: Row) => hasCounts(value, ['input_tokens', 'output_tokens']);
 const values = (row: Row) => axes.map(axis => count(row[axis]));
 const equals = (a: number[], b: number[]) => a.every((value, i) => value === b[i]);
+
+/** Whether a tool call failed, read from its output: a success flag, an exit code, or an exit line. Undefined if unknown. */
+export function codexToolFailed(output: unknown): boolean | undefined {
+  const parsed = obj(parseJson(output));
+  const meta = obj(parsed.metadata);
+  const exitCode = typeof parsed.exit_code === 'number' ? parsed.exit_code
+    : typeof meta.exit_code === 'number' ? meta.exit_code : undefined;
+  if (typeof parsed.success === 'boolean') return !parsed.success;
+  if (exitCode !== undefined && Number.isFinite(exitCode)) return exitCode !== 0;
+  if (typeof output !== 'string') return undefined;
+  const match = /(?:^|[\r\n])(?:Process exited with code|Exit code:?)\s*(-?\d+)\b/i.exec(output);
+  return match ? Number(match[1]) !== 0 : undefined;
+}
+
+// Parse threads hand parse() a slimmed copy of each row: only the fields it reads below. Tool output is replaced by
+// the outcome codexToolFailed() reads from it, and prose and tool arguments are kept only for word stats. Keep these
+// lists in sync with parse(); test/ingest-parallel.test.ts checks that both paths produce the same dataset.
+const ROW_KEYS = ['type', 'timestamp', 'payload', 'ordinal', 'id', 'origin_thread_id', ...CONTENT_EXCLUDED_FLAGS];
+const PAYLOAD_KEYS = ['id', 'session_id', 'thread_id', 'cwd', 'model_provider', 'model', 'source', 'parent_thread_id',
+  'parent_session_id', 'forked_from_id', 'forked_from', 'forked_from_ordinal_exclusive', 'ordinal', 'origin_thread_id',
+  'source_thread_id', 'turn_id', 'timestamp', 'type', 'usage', 'response_id', 'info', 'fill_to_context_window', 'role',
+  'trigger', 'name', 'call_id', ...CONTENT_EXCLUDED_FLAGS];
+const CONTENT_PAYLOAD_KEYS = ['message', 'content', 'arguments', 'input', 'action'];
+
+export function slimCodexRecord(record: unknown, content: boolean): unknown {
+  if (record === null || typeof record !== 'object' || Array.isArray(record)) return record;
+  const slim = pick(record as Row, ROW_KEYS);
+  const payload = slim.payload;
+  if (payload !== null && typeof payload === 'object' && !Array.isArray(payload)) {
+    const source = payload as Row;
+    const kept = pick(source, PAYLOAD_KEYS);
+    if (content) pick(source, CONTENT_PAYLOAD_KEYS, kept);
+    if (Object.hasOwn(source, 'output')) {
+      const failed = codexToolFailed(source.output);
+      if (failed !== undefined) kept.output = JSON.stringify({ success: !failed });
+    }
+    slim.payload = kept;
+  }
+  return slim;
+}
 
 interface UsageRow {
   ts: number; id?: string; turn?: string; model?: unknown; provider?: unknown; data: Row; scope?: string;
@@ -131,18 +171,8 @@ export const codexCliAdapter = defineAdapter({
           } else if (['function_call_output', 'custom_tool_call_output'].includes(String(p.type))) {
             const callId = str(p.call_id);
             if (callId) {
-              const parsed = obj(parseJson(p.output));
-              const meta = obj(parsed.metadata);
-              const exitCode = typeof parsed.exit_code === 'number' ? parsed.exit_code
-                : typeof meta.exit_code === 'number' ? meta.exit_code : undefined;
-              if (typeof parsed.success === 'boolean') {
-                outcomes.set(callId, !parsed.success);
-              } else if (exitCode !== undefined && Number.isFinite(exitCode)) {
-                outcomes.set(callId, exitCode !== 0);
-              } else if (typeof p.output === 'string') {
-                const match = /(?:^|[\r\n])(?:Process exited with code|Exit code:?)\s*(-?\d+)\b/i.exec(p.output);
-                if (match) outcomes.set(callId, Number(match[1]) !== 0);
-              }
+              const failed = codexToolFailed(p.output);
+              if (failed !== undefined) outcomes.set(callId, failed);
             }
           }
         }

@@ -133,7 +133,9 @@ export function createAdaptive(ctx, bank, { muted = false, limiter: useLimiter =
     /** start (or restart) the song: bar 0 at `when` */
     start(when) { stopVoice(voice, when, 0.06); voice = null; for (const c of slideCues) try { c.stop(); } catch {} slideCues = []; T0 = when; log.push({ start: +when.toFixed(4) }); },
     /** a slide change; returns { zero, sectionChange } — zero is when the slide's key hit lands (τ = 0) */
-    goto(id, now) {
+    /** maxWait: the longest the picture may wait for the music (seconds). A new section still enters on the bar line,
+     *  but when that is further away the slide (and its key hit) starts on the next beat instead. */
+    goto(id, now, { maxWait = Infinity } = {}) {
       for (const c of slideCues) try { c.stop(); } catch {}
       slideCues = [];
       const c = confOf(id);
@@ -154,9 +156,10 @@ export function createAdaptive(ctx, bank, { muted = false, limiter: useLimiter =
         }
         log.push({ layers: id, at: +zero.toFixed(4) });
       }
-      if (c.accent) this.cue(c.accent, zero);
-      log.push({ slide: id, zero: +zero.toFixed(4), sectionChange });
-      return { zero, sectionChange };
+      const picture = zero - now > maxWait ? nextGrid(now + 0.02, BEAT) : zero;
+      if (c.accent) this.cue(c.accent, picture);
+      log.push({ slide: id, zero: +picture.toFixed(4), ...(picture !== zero ? { music: +zero.toFixed(4) } : {}), sectionChange });
+      return { zero: picture, sectionChange };
     },
     /** a one-shot tied to the current slide (cancelled if the slide changes before it plays) */
     cue(name, when) {

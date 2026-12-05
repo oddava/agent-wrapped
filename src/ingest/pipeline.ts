@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import type { ApiStatusResponse, TerminalSourceEntry } from '../report/types.js';
 import { getAdapter } from './adapters/index.js';
 import { emptyResult, eventKeys, requestGroups, requestQualities, sessionWindows } from './adapters/shared.js';
+import { JsonlParsePool } from './parse-pool.js';
 import { IngestError } from './safe-fs.js';
 import { parseTimezones, parseWindows, yearWindow } from './time-window.js';
 import type { AdapterParseContext, CandidateLocation, NormalizedAgentRequest, NormalizedDataset, NormalizedSession } from './types.js';
@@ -22,6 +23,8 @@ export interface IngestOptions {
   stagingDir?: string;
   onProgress?: (progress: IngestProgress) => void;
   signal?: AbortSignal;
+  /** Parse threads for Claude Code and Codex logs. Defaults to a few for large scans; 0 parses on this thread. */
+  parseThreads?: number;
 }
 
 export async function ingestApprovedCandidates(options: IngestOptions): Promise<{
@@ -49,6 +52,10 @@ export async function ingestApprovedCandidates(options: IngestOptions): Promise<
     : await fs.mkdtemp(join(await fs.realpath(tmpdir()), 'coauthored-'));
   const hmacSecret = randomBytes(32);
   const contentFor = options.content && contentSink(options.content, hmacSecret, window);
+  const pooledBytes = locations.filter(location => approved.has(location.candidateId) && JsonlParsePool.handles(location.harness))
+    .reduce((total, location) => total + location.totalBytes, 0);
+  const threads = options.parseThreads ?? JsonlParsePool.threadsFor(pooledBytes);
+  const parsePool = threads > 0 ? new JsonlParsePool(threads) : undefined;
   try {
     if (ownsStaging) await fs.chmod(stagingDir, 0o700);
     for (const location of locations) {
@@ -67,6 +74,7 @@ export async function ingestApprovedCandidates(options: IngestOptions): Promise<
       const ctx: AdapterParseContext = {
         candidate: location, hmacSecret, stagingDir, signal, crossCandidateEvents,
         ...(contentFor ? { content: contentFor(harness) } : {}),
+        ...(parsePool ? { parsePool } : {}),
         onProgress: reportProgress,
       };
       parseTimezones.set(ctx, timezone);
@@ -148,6 +156,7 @@ export async function ingestApprovedCandidates(options: IngestOptions): Promise<
     }
     return { dataset, terminalLedger };
   } finally {
+    await parsePool?.close();
     hmacSecret.fill(0);
     if (ownsStaging) {
       await fs.rm(stagingDir, { recursive: true, force: true, maxRetries: 3 });
