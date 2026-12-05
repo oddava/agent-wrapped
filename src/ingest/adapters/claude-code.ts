@@ -1,7 +1,7 @@
 import { basename, dirname, join } from 'node:path';
 import { normalizeContentText } from '../../report/content/redact.js';
 import { contentExcluded, textParts } from './content.js';
-import { arr, count, defineAdapter, fileSession, hasCounts, obj, segments, str, timestamp, tokens } from './shared.js';
+import { arr, count, defineAdapter, fileSession, hasCounts, obj, profileDirs, segments, str, timestamp, tokens } from './shared.js';
 
 type OwnerIdentity = { session: string; cwd?: string; child: boolean; parent?: string; rank: number };
 type Owner = { identity: OwnerIdentity; ts: number };
@@ -9,7 +9,7 @@ const usageFields = ['input_tokens', 'output_tokens', 'cache_read_input_tokens',
 
 export const claudeCodeAdapter = defineAdapter({
   id: 'claude-code', displayName: 'Claude Code', tier: 1, defaultRetentionDays: 30,
-  roots: ({ env, homeDir }) => [join(env.CLAUDE_CONFIG_DIR || join(homeDir, '.claude'), 'projects')],
+  roots: ({ env, homeDir }) => profileDirs(homeDir, '.claude', env.CLAUDE_CONFIG_DIR).map((dir) => join(dir, 'projects')),
   matches(path) {
     const parts = segments(path);
     return parts.includes('projects') && /\.jsonl$/i.test(path) &&

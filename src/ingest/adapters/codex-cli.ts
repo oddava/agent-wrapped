@@ -1,6 +1,6 @@
 import { basename, join } from 'node:path';
 import { contentExcluded, DeferredContent, textParts } from './content.js';
-import { count, defineAdapter, fileSession, hasCounts, obj, parseJson, str, timestamp, tokens } from './shared.js';
+import { count, defineAdapter, fileSession, hasCounts, obj, parseJson, profileDirs, str, timestamp, tokens } from './shared.js';
 import type { Row } from './shared.js';
 
 const axes = ['input_tokens', 'cached_input_tokens', 'cache_write_input_tokens', 'output_tokens', 'reasoning_output_tokens'] as const;
@@ -15,10 +15,8 @@ interface UsageRow {
 
 export const codexCliAdapter = defineAdapter({
   id: 'codex-cli', displayName: 'Codex CLI', tier: 1, defaultRetentionDays: null,
-  roots: ({ env, homeDir }) => {
-    const home = env.CODEX_HOME || join(homeDir, '.codex');
-    return [join(home, 'sessions'), join(home, 'archived_sessions')];
-  },
+  roots: ({ env, homeDir }) => profileDirs(homeDir, '.codex', env.CODEX_HOME)
+    .flatMap((home) => [join(home, 'sessions'), join(home, 'archived_sessions')]),
   matches(path) {
     return /^rollout[-_].*\.jsonl$/i.test(basename(path));
   },

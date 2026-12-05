@@ -523,3 +523,28 @@ test('P0 fixes: safePath allows ancestor junction above root, 8 MiB lines, callb
   assert.ok(dataset.agentRequests.every(r => r.modelId !== 'unknown'));
   assert.equal(dataset.agentRequests.find(r => r.modelId === 'gpt-oss-120b')?.provider, 'together');
 });
+
+test('default discovery finds sibling Claude Code and Codex profiles (CLAUDE_CONFIG_DIR / CODEX_HOME wrappers)', async ctx => {
+  const root = await fixture(ctx);
+  const row = (session: string) => jsonl([
+    { timestamp: t, type: 'user', sessionId: session, uuid: `${session}-u`, message: { content: secret } },
+    { timestamp: t, type: 'assistant', sessionId: session, uuid: `${session}-a`,
+      message: { id: `${session}-m`, model: 'claude-opus-4-6', stop_reason: 'end_turn', content: [], usage: { input_tokens: 10, output_tokens: 700 } } },
+  ]);
+  await write(root, '.claude/projects/project/default.jsonl', row('default'));
+  await write(root, '.claude_second/projects/project/second.jsonl', row('second'));
+  await write(root, '.claude-work/projects/project/work.jsonl', row('work'));
+  await write(root, 'custom/projects/project/env.jsonl', row('env'));
+  await write(root, '.claude.json', '{}');
+  await write(root, '.claude.bak/projects/project/stale.jsonl', row('stale'));
+  await write(root, '.claudette/projects/project/other.jsonl', row('other'));
+  await write(root, '.codex-work/sessions/2026/03/01/rollout-2026-03-01T00-00-00-x.jsonl', '\n');
+  const options = { year, timezone, homeDir: root, env: { CLAUDE_CONFIG_DIR: join(root, 'custom'), CODEX_HOME: join(root, '.codex-work') } };
+  const { locations } = await discoverRecorders(options);
+  const claude = locations.filter(location => location.harness === 'claude-code');
+  assert.equal(claude.length, 4, 'env dir, .claude, .claude_second and .claude-work; not .claude.bak or .claudette');
+  assert.equal(locations.filter(location => location.harness === 'codex-cli').length, 1, 'CODEX_HOME and the sibling scan reach .codex-work once');
+  const { dataset } = await ingestApprovedCandidates({ ...options, locations: claude, approvedCandidateIds: claude.map(l => l.candidateId) });
+  assert.equal(dataset.sessions.length, 4);
+  assert.ok(!JSON.stringify(dataset).includes(secret));
+});

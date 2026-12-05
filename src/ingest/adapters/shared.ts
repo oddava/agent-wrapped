@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+import { readdirSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { toolArgumentText } from './content.js';
 import { INJECTED_USER_TEXT } from '../../report/content/policy.js';
@@ -56,6 +57,36 @@ export function timestamp(...values: unknown[]): number | undefined {
 }
 
 type DiscoverOptions = Parameters<HarnessAdapter['discover']>[0];
+
+/**
+ * Profile folders of one harness in the home directory: the one an env var names, the default (`.claude`), and
+ * sibling profiles such as `.claude_second` or `.claude-work` that wrappers create with CLAUDE_CONFIG_DIR or
+ * CODEX_HOME. Only directory names in the home folder are listed here; nothing inside them is read.
+ * The same folder reached twice (through the env var or a link) is kept once, by its real path.
+ */
+export function profileDirs(homeDir: string, base: string, fromEnv?: string): string[] {
+  const found = [fromEnv, join(homeDir, base)];
+  const prefix = base.toLowerCase();
+  try {
+    for (const entry of readdirSync(homeDir, { withFileTypes: true })) {
+      const name = entry.name.toLowerCase();
+      if (!entry.isDirectory() || name.length > prefix.length + 40 || !name.startsWith(prefix)) continue;
+      const rest = name.slice(prefix.length);
+      if (/^[-_.][a-z0-9][a-z0-9_.-]*$/.test(rest) && !/\.(json|bak|old|tmp|lock)$/.test(rest)) found.push(join(homeDir, entry.name));
+    }
+  } catch {
+    // An unreadable home folder leaves the env var and the default.
+  }
+  const seen = new Set<string>();
+  return found.filter((dir): dir is string => {
+    if (!dir) return false;
+    let key = dir.toLowerCase();
+    try { key = realpathSync.native(dir).toLowerCase(); } catch { /* missing: kept, discovery skips it */ }
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 export type Matcher = (path: string, root: string) => boolean;
 type SourceLocation = CandidateLocation & { sourceFiles?: string[]; walkLimited?: boolean };
 type AdapterSpec = Omit<HarnessAdapter, 'discover' | 'parse' | 'version'> & {
