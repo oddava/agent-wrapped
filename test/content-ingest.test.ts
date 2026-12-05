@@ -345,6 +345,25 @@ test('a thrown content sink keeps the actual worker metadata report available', 
   assert.doesNotMatch(JSON.stringify(report), /didn['’]t look/);
 });
 
+test('a result larger than the IPC pipe buffer reaches the parent before the worker disconnects (issue #2)', async t => {
+  const { write, discover, root } = await synthetic(t);
+  await write('.claude/projects/proj/log.jsonl', jsonl({
+    type: 'user', sessionId: 'large', uuid: 'one', timestamp, message: { content: user },
+  }));
+  const { locations } = await discover();
+  // Real reports reach ~100 KB on large histories. Pad the result message well past every platform's pipe buffer
+  // (64 KiB on macOS and Linux, more on Windows) so the real worker must wait for the write before disconnecting.
+  const workerPath = join(root, 'large-result.mjs');
+  const worker = new URL('../src/ingest/worker.js', import.meta.url).href;
+  await fs.writeFile(workerPath, `const send = process.send.bind(process);\n` +
+    `process.send = (message, ...rest) => send(message?.tag === 'result' ? { ...message, padding: 'x'.repeat(4 << 20) } : message, ...rest);\n` +
+    `await import(${JSON.stringify(worker)});\n`);
+  const { report } = await runIngestWorker({
+    workerPath, year, timezone, locations, approvedCandidateIds: locations.map(row => row.candidateId),
+  });
+  assert.equal(report.totals.humanPrompts, 1);
+});
+
 test('R2: session folders and tool-argument paths veto open vocabulary', async t => {
   const run = async (withIdentifiers: boolean) => {
     const { write, discover, stagingDir } = await synthetic(t);
