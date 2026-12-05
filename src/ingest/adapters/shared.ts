@@ -25,6 +25,11 @@ export const arr = (value: unknown): unknown[] => Array.isArray(value) ? value :
 export const count = (value: unknown): number => typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? value : 0;
 export const hasCounts = (value: Row, fields: string[]) => fields.some(field => typeof value[field] === 'number' && Number.isSafeInteger(value[field]) && value[field] >= 0);
 export const segments = (path: string) => path.toLowerCase().split(/[\\/]/);
+/** Copies the listed own keys of a parsed record (used to slim records in parse threads). */
+export function pick(source: Row, keys: readonly string[], into: Row = {}): Row {
+  for (const key of keys) if (Object.hasOwn(source, key)) into[key] = source[key];
+  return into;
+}
 
 export function parseJson(value: unknown): unknown {
   if (value instanceof Uint8Array) {
@@ -153,6 +158,7 @@ export function defineAdapter(spec: AdapterSpec): HarnessAdapter {
       state.result.summary.filesSeen = files.length;
       if (source.walkLimited || walking?.limited) state.result.summary.failureCodes.push('WALK_LIMIT');
       if (!files.length) state.result.summary.failureCodes.push('NO_SOURCE_FILES');
+      state.plannedFiles = files;
       await spec.parse(state, files);
       state.progress();
       return state.finish();
@@ -459,7 +465,24 @@ export class ParseState {
     };
   }
 
+  /** The adapter's files in the order parse() reads them, so a parse pool can work ahead. */
+  plannedFiles: readonly string[] = [];
+  private plannedIndex?: Map<string, number>;
+
   jsonl(path: string, visit: (row: Row, ordinal: number) => void) {
+    const pool = this.ctx.parsePool;
+    if (pool?.handles(this.harness)) {
+      const root = this.ctx.candidate.canonicalPath;
+      const content = Boolean(this.ctx.content);
+      this.plannedIndex ??= new Map(this.plannedFiles.map((file, index) => [file, index]));
+      const at = this.plannedIndex.get(path);
+      pool.prefetch(path, root, this.harness, content);
+      if (at !== undefined) {
+        for (const next of this.plannedFiles.slice(at + 1, at + 1 + pool.threads)) pool.prefetch(next, root, this.harness, content);
+      }
+      return this.file(path, async add => add(await pool.consume(path, root, this.harness, content,
+        (value, ordinal) => visit(obj(value), ordinal), this.lineOptions().onBytesProcessed, this.ctx.signal)));
+    }
     return this.file(path, async add => add(await streamJsonlRecords(path, {
       ...this.lineOptions(),
       onRecord: (value, ordinal) => visit(obj(value), ordinal),

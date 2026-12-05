@@ -4,7 +4,8 @@ import type { BigIntStats } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 
 export const MAX_LINE_BYTES = 8 * 1024 * 1024;
-const CHUNK_BYTES = 64 * 1024;
+// Large reads, one always in flight while the previous chunk is split into lines (see streamLines).
+const CHUNK_BYTES = 1024 * 1024;
 
 export class IngestError extends Error {
   constructor(readonly code: string, readonly bytesRead = 0) {
@@ -146,7 +147,7 @@ async function streamLines(path: string, opts: LineOptions, visit: (line: string
   const limit = opts.maxLineBytes ?? MAX_LINE_BYTES;
   if (!Number.isSafeInteger(limit) || limit < 1) throw new RangeError('INVALID_LINE_LIMIT');
   const cap = Math.min(MAX_LINE_BYTES, limit);
-  const chunk = Buffer.allocUnsafe(CHUNK_BYTES);
+  const chunks = [Buffer.allocUnsafe(CHUNK_BYTES), Buffer.allocUnsafe(CHUNK_BYTES)];
   const { handle, stat } = await openRegularFile(path, opts.root);
   const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
   let pending: Buffer | undefined;
@@ -171,20 +172,33 @@ async function streamLines(path: string, opts: LineOptions, visit: (line: string
     used = 0;
     oversized = false;
   };
+  const size = Number(stat.size);
+  let turn = 0;
+  // Starts the read of the next chunk into the buffer that is not being split. The no-op catch marks the promise as
+  // handled, so a read abandoned by an abort or a visitor error cannot surface as an unhandled rejection.
+  const readAt = (position: number) => {
+    const buffer = chunks[turn++ % 2]!;
+    const read = handle.read(buffer, 0, Math.min(buffer.length, size - position), position).then(result => result.bytesRead);
+    read.catch(() => {});
+    return { buffer, read };
+  };
+  let next = size > 0 ? readAt(0) : undefined;
   try {
-    const size = Number(stat.size);
-    while (stats.bytesRead < size) {
+    while (next && stats.bytesRead < size) {
       opts.signal?.throwIfAborted();
+      const { buffer, read } = next;
+      next = undefined;
       let bytesRead: number;
       try {
-        ({ bytesRead } = await handle.read(chunk, 0, Math.min(chunk.length, size - stats.bytesRead), null));
+        bytesRead = await read;
       } catch (error) {
         if (opts.signal?.aborted) throw error;
         throw new IngestError('READ_FAILED', stats.bytesRead);
       }
       if (!bytesRead) break;
       stats.bytesRead += bytesRead;
-      const data = chunk.subarray(0, bytesRead);
+      if (stats.bytesRead < size) next = readAt(stats.bytesRead);
+      const data = buffer.subarray(0, bytesRead);
       for (let start = 0; start < bytesRead; ) {
         const newline = data.indexOf(10, start);
         const end = newline < 0 ? bytesRead : newline;
@@ -211,6 +225,7 @@ async function streamLines(path: string, opts: LineOptions, visit: (line: string
     if (used || oversized) finish(oversized ? undefined : pending!.subarray(0, used));
     return stats;
   } finally {
+    if (next) await next.read.catch(() => {});
     await handle.close();
   }
 }

@@ -126,6 +126,17 @@ export interface AdapterParseContext {
   crossCandidateEvents?: boolean;
   onProgress?: (filesDone: number, filesTotal: number, eventsProcessed: number, bytesProcessed: number) => void;
   signal?: AbortSignal;
+  /** Parses JSONL files ahead on worker threads, for the adapters it handles. */
+  parsePool?: ParsePool;
+}
+
+/** Parses JSONL files ahead on worker threads (implemented by JsonlParsePool in parse-pool.ts). */
+export interface ParsePool {
+  readonly threads: number;
+  handles(harness: string): boolean;
+  prefetch(path: string, root: string, harness: string, content: boolean): void;
+  consume(path: string, root: string, harness: string, content: boolean, visit: (record: unknown, ordinal: number) => void,
+    onBytesProcessed?: (bytes: number) => void, signal?: AbortSignal): Promise<{ bytesRead: number; linesSeen: number; linesSkipped: number }>;
 }
 
 export interface AdapterParseResult {

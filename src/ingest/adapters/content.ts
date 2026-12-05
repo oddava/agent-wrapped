@@ -25,11 +25,12 @@ export function textParts(value: unknown, type?: 'text' | 'input_text' | 'output
   return lines.length ? lines.join('\n') : undefined;
 }
 
+/** Flags that keep a row's prose out of word stats. Parse threads keep these keys when they slim a record. */
+export const CONTENT_EXCLUDED_FLAGS = ['isMeta', 'is_meta', 'isSynthetic', 'isCompactSummary', 'isVisibleInTranscriptOnly',
+  'isSummary', 'summary', 'isReplay', 'is_replay', 'is_automated', 'isSubagent', 'isSubtask'] as const;
+
 export function contentExcluded(...rows: Record<string, unknown>[]): boolean {
-  return rows.some(row => row.isMeta === true || row.is_meta === true || row.isSynthetic === true ||
-    row.isCompactSummary === true || row.isVisibleInTranscriptOnly === true || row.isSummary === true ||
-    row.summary === true || row.isReplay === true ||
-    row.is_replay === true || row.is_automated === true || row.isSubagent === true || row.isSubtask === true);
+  return rows.some(row => CONTENT_EXCLUDED_FLAGS.some(flag => row[flag] === true));
 }
 
 // R2: tool arguments are read only to feed the open-vocabulary veto with path, file, host and address words. Fields

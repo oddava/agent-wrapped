@@ -54,7 +54,20 @@ register('together', 'gpt-oss', 'gpt-oss-120b', 'GPT-OSS 120B', 131_072, '2025-0
 
 const nativeProviders = new Set(['anthropic', 'openai', 'google', 'deepseek', 'together']);
 
+// Called for every request; a year holds only a handful of distinct model strings.
+const modelKeys = new Map<string, string>();
+
 export function modelKey(raw: string): string {
+  let key = modelKeys.get(raw);
+  if (key === undefined) {
+    key = computeModelKey(raw);
+    if (modelKeys.size >= 4096) modelKeys.clear();
+    modelKeys.set(raw, key);
+  }
+  return key;
+}
+
+function computeModelKey(raw: string): string {
   const id = raw.trim().toLowerCase()
     .replace(/^openrouter\//, '')
     .replace(/^(models\/|(?:anthropic|openai|google|deepseek|together)\/)/, '')

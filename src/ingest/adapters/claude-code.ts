@@ -1,11 +1,43 @@
 import { basename, dirname, join } from 'node:path';
 import { normalizeContentText } from '../../report/content/redact.js';
-import { contentExcluded, textParts } from './content.js';
-import { arr, count, defineAdapter, fileSession, hasCounts, obj, profileDirs, segments, str, timestamp, tokens } from './shared.js';
+import { CONTENT_EXCLUDED_FLAGS, contentExcluded, textParts } from './content.js';
+import { arr, count, defineAdapter, fileSession, hasCounts, obj, pick, profileDirs, segments, str, timestamp, tokens } from './shared.js';
 
 type OwnerIdentity = { session: string; cwd?: string; child: boolean; parent?: string; rank: number };
 type Owner = { identity: OwnerIdentity; ts: number };
 const usageFields = ['input_tokens', 'output_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens'];
+
+// Parse threads hand parse() a slimmed copy of each row: only the fields it reads below. Most of a Claude Code log
+// is tool output, thinking text and request blobs that parse() never looks at. Keep these lists in sync with parse();
+// test/ingest-parallel.test.ts checks that both paths produce the same dataset.
+const ROW_KEYS = ['type', 'subtype', 'timestamp', 'sessionId', 'uuid', 'cwd', 'isSidechain', 'agentId', 'parentSessionId',
+  'requestId', 'compactMetadata', ...CONTENT_EXCLUDED_FLAGS];
+const ASSISTANT_MESSAGE_KEYS = ['id', 'usage', 'stop_reason', 'model', ...CONTENT_EXCLUDED_FLAGS];
+
+function slimBlock(block: unknown, content: boolean): unknown {
+  if (block === null || typeof block !== 'object' || Array.isArray(block)) return block;
+  const row = block as Record<string, unknown>;
+  if (row.type === 'text') return row;
+  if (row.type === 'tool_result') return pick(row, ['type', 'tool_use_id', 'is_error']);
+  if (row.type === 'tool_use') return pick(row, content ? ['type', 'name', 'id', 'input'] : ['type', 'name', 'id']);
+  return pick(row, ['type']);
+}
+
+export function slimClaudeRecord(record: unknown, content: boolean): unknown {
+  if (record === null || typeof record !== 'object' || Array.isArray(record)) return record;
+  const row = record as Record<string, unknown>;
+  const slim = pick(row, ROW_KEYS);
+  const message = row.message;
+  if ((row.type === 'user' || row.type === 'assistant') && message !== null && typeof message === 'object' && !Array.isArray(message)) {
+    const source = message as Record<string, unknown>;
+    const kept = pick(source, row.type === 'assistant' ? ASSISTANT_MESSAGE_KEYS : CONTENT_EXCLUDED_FLAGS);
+    if (Object.hasOwn(source, 'content')) {
+      kept.content = Array.isArray(source.content) ? source.content.map(block => slimBlock(block, content)) : source.content;
+    }
+    slim.message = kept;
+  }
+  return slim;
+}
 
 export const claudeCodeAdapter = defineAdapter({
   id: 'claude-code', displayName: 'Claude Code', tier: 1, defaultRetentionDays: 30,
