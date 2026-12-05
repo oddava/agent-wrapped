@@ -47,10 +47,16 @@ function abandon(code: number): void {
 process.on('disconnect', () => abandon(1));
 for (const name of ['SIGTERM', 'SIGINT', 'SIGHUP'] as const) process.on(name, () => abandon(130));
 
-function send(message: WorkerOutboundMessage): void {
-  if (typeof process.send === 'function' && process.connected) {
-    process.send(message);
-  }
+// process.send only queues the write. Await it before disconnecting: a large result still in the pipe buffer is
+// dropped by process.disconnect(), and the parent sees a clean exit with no result (WORKER_NO_RESULT, issue #2).
+function send(message: WorkerOutboundMessage): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof process.send === 'function' && process.connected) {
+      process.send(message, () => resolve());
+    } else {
+      resolve();
+    }
+  });
 }
 
 process.on('message', (raw: unknown) => {
@@ -79,7 +85,7 @@ process.on('message', (raw: unknown) => {
         content,
         signal: controller.signal,
         onProgress: (progress) => {
-          send({ tag: 'progress', progress });
+          void send({ tag: 'progress', progress });
         },
       });
       controller.signal.throwIfAborted();
@@ -96,11 +102,11 @@ process.on('message', (raw: unknown) => {
       }
       let reviewed: ReviewedPhrases | undefined;
       if (msg.reviewPrivatePhrases && report.content) {
-        send({ tag: 'review-ready' });
+        void send({ tag: 'review-ready' });
         reviewed = await reviewTerminalPhrases(report, { signal: controller.signal });
       }
       if (report.content) delete report.content.private;
-      send({ tag: 'result', report, terminalLedger, ...(reviewed ? { reviewed } : {}) });
+      await send({ tag: 'result', report, terminalLedger, ...(reviewed ? { reviewed } : {}) });
       process.exitCode = 0;
     } catch (error) {
       const code =
@@ -109,7 +115,7 @@ process.on('message', (raw: unknown) => {
           : error instanceof Error && /^[A-Z0-9_]{3,64}$/.test(error.message)
             ? error.message
             : 'INGEST_FAILED';
-      send({ tag: 'error', code });
+      await send({ tag: 'error', code });
       process.exitCode = 1;
     } finally {
       finished = true;
