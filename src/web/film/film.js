@@ -237,8 +237,9 @@ export function mountFilm(root, opts) {
       st.zero = nb - τs;
       for (const c of s.cues?.(st) || []) if (c.at > prevτ && c.at <= τs) engine.oneshot(c.name, nb); // a skipped hit still lands
     } else if (engine) {
-      // a slide change: same section → next beat; new section → next bar line, where the slide's key hit lands
-      const g = engine.goto(s.id, now);
+      // a slide change: same section → next beat; new section → the music enters on the next bar line. The picture
+      // waits at most one beat for it: waiting for the bar (up to 1.3 s) showed a count-in that read as loading.
+      const g = engine.goto(s.id, now, { maxWait: BEAT + 0.05 });
       st.zero = g.zero - τs;
       for (const c of s.cues?.(st) || []) if (c.at >= τs) engine.cue(c.name, st.zero + c.at);
     } else st.zero = now + 0.02 - τs;
